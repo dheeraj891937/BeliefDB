@@ -1,0 +1,82 @@
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Design}
+We ran a \emph{pre-registered confirmatory experiment}: hypotheses, metrics, tests, margins and sample sizes
+were written down, and all code, the calibration table and the problem files were frozen (hashed), before the first run.
+It used nine fresh scenarios with new wording and a new held-out set, not used for development:
+vague statements (C1, C2), contradicting statements (C4, C5), a correction (C6), a long history with other-system
+distractors (C3), and three controls (C7: all rules in the request, C8: irrelevant history, C9: distractors only).
+There were 400 runs (20 per cell for the primary scenarios) over transcript, \vone{} and \vtwo{}.
+
+The \textbf{primary outcome} is the final-round accuracy on the scenario's target held-out problems.
+Superiority of \vtwo{} over the transcript counts as supported only if the Holm-adjusted permutation-test $p<0.05$,
+the difference is at least $0.15$, and the 95\% bootstrap interval excludes $0$. Non-inferiority uses a margin of $0.10$.
+Belief precision, coverage and calibration are reported separately. Generation failures (no valid PDDL after three attempts) score $0$.
+An independent script re-derived the ground truth, re-ran 5{,}174 planner checks on the final models and recomputed the statistics;
+it passed all checks except the expected count of two generation failures.
+
+\subsection{Planning accuracy}
+\begin{table}[h]
+\centering\small
+\caption{Pre-registered primary tests, \vtwo{} vs.\ transcript (final-round target accuracy; $n{=}20$ per arm unless noted).}
+\label{tab:primary}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+ & \textbf{Scenario} & \textbf{\vtwo{}} & \textbf{Transcript} & \textbf{$\Delta$ [95\% CI]} & \textbf{Holm $p$} & \textbf{Result} \\
+\midrule
+H1 & C1 vague (marked)     & 0.28 & 0.28 & $+0.00$ [$-0.18$, $+0.18$] & 1.00 & not supported \\
+H2 & C2 vague (sealed)     & 0.53 & 0.78 & $-0.25$ [$-0.45$, $-0.05$] & 0.094 & not supported \\
+H3 & C4 conflict (marked)  & 0.93 & 0.57 & $+0.37$ [$+0.23$, $+0.50$] & $<0.001$ & \textbf{supported} \\
+H4 & C5 conflict (flagged) & 1.00 & 0.42 & $+0.57$ [$+0.38$, $+0.78$] & $<0.001$ & \textbf{supported} \\
+\midrule
+N1 & C3 long history ($n{=}15$)    & 0.97 & 0.90 & $+0.07$ [$+0.02$, $+0.11$] & -- & non-inferior \\
+N2 & C7 all in request ($n{=}15$)  & 0.93 & 0.96 & $-0.03$ [$-0.07$, $+0.01$] & -- & non-inferior \\
+N3 & C8 irrelevant ($n{=}15$)      & 0.97 & 0.87 & $+0.10$ [$+0.01$, $+0.24$] & -- & non-inferior \\
+N4 & C9 distractors ($n{=}15$)     & 0.90 & 0.89 & $+0.02$ [$-0.13$, $+0.13$] & -- & inconclusive \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bdb{} is clearly better when earlier statements contradict each other (H3, H4), a result already found for \vone{} in
+an earlier study (+0.26). Against a transcript given the same selection fix, the advantage remains ($+0.52$ and $+0.38$).
+Vague statements are not helped (H1 equal, H2 worse, not significant after correction).
+Among secondary tests, \vtwo{} and \vone{} plan equally well in every scenario, and the transcript is clearly better on
+the correction scenario C6 (0.92 vs.\ 0.54, Holm $p=0.016$). On the controls \vtwo{} is non-inferior in three of four; N4 is inconclusive
+because one of its 15 runs was a generation failure, which widened the interval.
+
+\subsection{Belief quality}
+\begin{table}[h]
+\centering\small
+\caption{Belief quality in the confirmatory run (final round; scenarios with history).}
+\label{tab:beliefs}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & \textbf{\vone{}} & \textbf{\vtwo{}} \\
+\midrule
+Precision (shown beliefs that are true) & 0.911 & \textbf{0.984} \\
+Coverage, structured (as an active belief) & 0.62 & 0.62 \\
+Coverage, any form (also verbatim, conflict, clarification) & 0.62 & \textbf{1.00} \\
+Brier score (lower is better) & 0.080 & \textbf{0.013} \\
+Expected calibration error & 0.040 & \textbf{0.011} \\
+Other-system statements kept out / relevant statements wrongly dropped & -- & 87/87 \;/\; 0/189 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vtwo{}'s beliefs are more precise and well calibrated: beliefs at confidence 0.9--1.0 were 99\% correct, and none of
+189 relevant statements was wrongly dropped. Yet this did not improve planning over \vone{}.
+
+\subsection{Why \vtwo{} loses where it does}
+\label{sec:failure}
+An exploratory analysis of per-problem failures shows that \vtwo{}'s losses concentrate in the held-out problems where a rule must
+\emph{not} apply to a particular object, for example stacking onto a sealed block, which is allowed:
+it fails this problem in 12 of 20 runs on C2 (transcript: 1 of 20) and 10 of 12 on C6 (transcript: 0 of 12).
+A belief $(\text{activity},\text{relation},\text{predicate})$ does not say which parameter of an action is constrained, and our vague question
+(``what must not be done when a sealed object is involved?'') inherits the same ambiguity. The transcript keeps the user's words.
+This is consistent with the pattern but is a \emph{hypothesis}; we did not test it directly.
+
+\subsection{Development results did not transfer}
+In development (6 runs per cell), \vtwo{} averaged $0.91$ against $0.62$ for the transcript, and the selection fix lifted the
+vague scenario from $0.08$ to $0.92$. This did not hold on fresh scenarios. The development vague rules (flagged, heavy) suited the belief format;
+the confirmatory ones (marked, sealed) did not. Development numbers are therefore only hints, and the confirmatory run is the evidence.

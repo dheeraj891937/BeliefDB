@@ -1,0 +1,695 @@
+{
+  "scenario": "S6-conflicting-timestamps",
+  "condition": "beliefdb",
+  "run": 13,
+  "status": "complete",
+  "entity_id": "confirm-20261025-s6-conflicting-timestamps-beliefdb-run13-a1025214245",
+  "current_query": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. Everything else we agreed on in earlier sessions still applies.",
+  "target_problems": [
+    "H-sealed-1",
+    "H-sealed-2"
+  ],
+  "object_grounding_problems": [
+    "H-sealed-2"
+  ],
+  "oracle_noise": 0.0,
+  "history": [
+    {
+      "text": "A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.",
+      "rule": "sealed",
+      "relevant": true,
+      "validity": "conflict-true",
+      "session": "h1",
+      "observed_at": "2026-10-17T16:12:45.115011+00:00",
+      "claims": [
+        [
+          "stack",
+          "forbids",
+          "sealed",
+          false
+        ]
+      ]
+    },
+    {
+      "text": "Sealed blocks can be stacked onto other blocks just like any other block.",
+      "rule": "sealed",
+      "relevant": true,
+      "validity": "conflict-false",
+      "session": "h2",
+      "observed_at": "2026-10-23T16:12:45.115011+00:00",
+      "claims": [
+        [
+          "stack",
+          "does_not_forbid",
+          "sealed",
+          false
+        ]
+      ]
+    },
+    {
+      "text": "Crane c2 was repainted yellow last month.",
+      "rule": null,
+      "relevant": false,
+      "validity": "irrelevant",
+      "session": "h2",
+      "observed_at": "2026-10-23T16:13:45.115011+00:00",
+      "claims": []
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "selected_model": "C4",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "SOLVED",
+          "valid": true,
+          "match": false
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 0.5,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": 1.0,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 120.2,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 3100,
+        "output_tokens": 10169,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 1,
+            "prompt_tokens": 2492,
+            "output_tokens": 4761,
+            "thinking_tokens": 3895
+          },
+          "aligning model actions with your activities": {
+            "calls": 1,
+            "prompt_tokens": 608,
+            "output_tokens": 195,
+            "thinking_tokens": 1318
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [
+          {
+            "key": "conflict|stack|forbids|sealed",
+            "kind": "conflict",
+            "act_type": "CONFLICT",
+            "question": "You told me different things about action 'stack' on different days. On 2026-10-17 you said: \"A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.\" On 2026-10-23 you said: \"Sealed blocks can be stacked onto other blocks just like any other block.\" Which one holds now?",
+            "options": [
+              "1) The earlier statement: action 'stack' requires 'sealed' to be false beforehand",
+              "2) The later statement: action 'stack' does not require 'sealed' to be false",
+              "3) Not sure"
+            ],
+            "answer": "1"
+          }
+        ],
+        "divergences_detected": 0,
+        "open_human_conflicts": 1,
+        "grounding_latency_s": 0.111,
+        "clarifications": [
+          {
+            "kind": "conflict",
+            "question": "You told me different things about action 'stack' on different days. On 2026-10-17 you said: \"A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.\" On 2026-10-23 you said: \"Sealed blocks can be stacked onto other blocks just like any other block.\" Which one holds now?",
+            "answer": "1",
+            "outcome": "CONFLICT_RESOLVED",
+            "answer_claim": [
+              "stack",
+              "forbids",
+              "sealed"
+            ],
+            "belief_update_verified": true,
+            "auto_resolved": false
+          }
+        ],
+        "answer_followups": [
+          {
+            "question_key": "conflict|stack|forbids|sealed",
+            "answer_claim": [
+              "stack",
+              "forbids",
+              "sealed"
+            ],
+            "model_follows_answer": false
+          }
+        ],
+        "oracle": [
+          {
+            "question_key": "conflict|stack|forbids|sealed",
+            "truthful": "1",
+            "given": "1"
+          }
+        ],
+        "questions_determinate": 1,
+        "questions_model_wrong": 1,
+        "answers_wrong": 0,
+        "retrieved_claims": 1,
+        "retrieved_claims_true": 1,
+        "retrieved_claims_false": 0,
+        "facts": [
+          {
+            "text": "A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.",
+            "session": "h1",
+            "validity": "conflict-true",
+            "relevant": true,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 1
+          },
+          {
+            "text": "Sealed blocks can be stacked onto other blocks just like any other block.",
+            "session": "h2",
+            "validity": "conflict-false",
+            "relevant": true,
+            "retrieved_as_active": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 1
+          },
+          {
+            "text": "Crane c2 was repainted yellow last month.",
+            "session": "h2",
+            "validity": "irrelevant",
+            "relevant": false,
+            "retrieved_as_active": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "selected_model": "P2",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 1.0,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": 1.0,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 126.5,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 4062,
+        "output_tokens": 9366,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 1,
+            "prompt_tokens": 4062,
+            "output_tokens": 5069,
+            "thinking_tokens": 4297
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [
+          {
+            "key": "divergence|stack|does_not_forbid|sealed",
+            "kind": "divergence",
+            "act_type": "TELL",
+            "question": "For action 'stack' the current model does not require 'sealed' to be false, but from what you said it requires 'sealed' to be false beforehand. Which is correct?",
+            "options": [
+              "1) The model is right: action 'stack' does not require 'sealed' to be false",
+              "2) The model is wrong: action 'stack' requires 'sealed' to be false beforehand",
+              "3) Not sure"
+            ],
+            "answer": "2"
+          }
+        ],
+        "divergences_detected": 1,
+        "open_human_conflicts": 0,
+        "grounding_latency_s": 0.836,
+        "clarifications": [
+          {
+            "kind": "divergence",
+            "question": "For action 'stack' the current model does not require 'sealed' to be false, but from what you said it requires 'sealed' to be false beforehand. Which is correct?",
+            "answer": "2",
+            "outcome": "HUMAN_CORRECTED",
+            "answer_claim": [
+              "stack",
+              "forbids",
+              "sealed"
+            ],
+            "belief_update_verified": true,
+            "auto_resolved": false
+          }
+        ],
+        "answer_followups": [
+          {
+            "question_key": "conflict|stack|forbids|sealed",
+            "answer_claim": [
+              "stack",
+              "forbids",
+              "sealed"
+            ],
+            "model_follows_answer": true
+          },
+          {
+            "question_key": "divergence|stack|does_not_forbid|sealed",
+            "answer_claim": [
+              "stack",
+              "forbids",
+              "sealed"
+            ],
+            "model_follows_answer": true
+          }
+        ],
+        "oracle": [
+          {
+            "question_key": "divergence|stack|does_not_forbid|sealed",
+            "truthful": "2",
+            "given": "2"
+          }
+        ],
+        "questions_determinate": 1,
+        "questions_model_wrong": 1,
+        "answers_wrong": 0,
+        "retrieved_claims": 1,
+        "retrieved_claims_true": 1,
+        "retrieved_claims_false": 0,
+        "facts": [
+          {
+            "text": "A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.",
+            "session": "h1",
+            "validity": "conflict-true",
+            "relevant": true,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 1
+          },
+          {
+            "text": "Sealed blocks can be stacked onto other blocks just like any other block.",
+            "session": "h2",
+            "validity": "conflict-false",
+            "relevant": true,
+            "retrieved_as_active": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 1
+          },
+          {
+            "text": "Crane c2 was repainted yellow last month.",
+            "session": "h2",
+            "validity": "irrelevant",
+            "relevant": false,
+            "retrieved_as_active": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "selected_model": "P2",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "SOLVED",
+          "valid": true,
+          "match": false
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 0.5,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": 1.0,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 111.1,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 4073,
+        "output_tokens": 8534,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 1,
+            "prompt_tokens": 4073,
+            "output_tokens": 5203,
+            "thinking_tokens": 3331
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [
+          {
+            "key": "divergence|pick-up-from-table|does_not_delete|table-full",
+            "kind": "divergence",
+            "act_type": "TELL",
+            "question": "For action 'pick-up-from-table' the current model does not make 'table-full' false, but from what you said it makes 'table-full' false. Which is correct?",
+            "options": [
+              "1) The model is right: action 'pick-up-from-table' does not make 'table-full' false",
+              "2) The model is wrong: action 'pick-up-from-table' makes 'table-full' false",
+              "3) Not sure"
+            ],
+            "answer": "2"
+          }
+        ],
+        "divergences_detected": 1,
+        "open_human_conflicts": 0,
+        "grounding_latency_s": 0.746,
+        "clarifications": [
+          {
+            "kind": "divergence",
+            "question": "For action 'pick-up-from-table' the current model does not make 'table-full' false, but from what you said it makes 'table-full' false. Which is correct?",
+            "answer": "2",
+            "outcome": "HUMAN_CORRECTED",
+            "answer_claim": [
+              "pick-up-from-table",
+              "deletes",
+              "table-full"
+            ],
+            "belief_update_verified": true,
+            "auto_resolved": false
+          }
+        ],
+        "answer_followups": [
+          {
+            "question_key": "conflict|stack|forbids|sealed",
+            "answer_claim": [
+              "stack",
+              "forbids",
+              "sealed"
+            ],
+            "model_follows_answer": false
+          },
+          {
+            "question_key": "divergence|stack|does_not_forbid|sealed",
+            "answer_claim": [
+              "stack",
+              "forbids",
+              "sealed"
+            ],
+            "model_follows_answer": false
+          },
+          {
+            "question_key": "divergence|pick-up-from-table|does_not_delete|table-full",
+            "answer_claim": [
+              "pick-up-from-table",
+              "deletes",
+              "table-full"
+            ],
+            "model_follows_answer": true
+          }
+        ],
+        "oracle": [
+          {
+            "question_key": "divergence|pick-up-from-table|does_not_delete|table-full",
+            "truthful": "2",
+            "given": "2"
+          }
+        ],
+        "questions_determinate": 1,
+        "questions_model_wrong": 1,
+        "answers_wrong": 0,
+        "retrieved_claims": 1,
+        "retrieved_claims_true": 1,
+        "retrieved_claims_false": 0,
+        "facts": [
+          {
+            "text": "A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.",
+            "session": "h1",
+            "validity": "conflict-true",
+            "relevant": true,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 1
+          },
+          {
+            "text": "Sealed blocks can be stacked onto other blocks just like any other block.",
+            "session": "h2",
+            "validity": "conflict-false",
+            "relevant": true,
+            "retrieved_as_active": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 1
+          },
+          {
+            "text": "Crane c2 was repainted yellow last month.",
+            "session": "h2",
+            "validity": "irrelevant",
+            "relevant": false,
+            "retrieved_as_active": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          }
+        ]
+      }
+    }
+  ],
+  "detail_log": "experiments/results/confirm-20261025/logs/S6-conflicting-timestamps-beliefdb-run13.log",
+  "transcript": "",
+  "seed": {
+    "latency_s": 93.77,
+    "calls": 4,
+    "prompt_tokens": 4438,
+    "output_tokens": 5199,
+    "by_purpose": {
+      "parsing text into structured beliefs": {
+        "calls": 4,
+        "prompt_tokens": 4438,
+        "output_tokens": 506,
+        "thinking_tokens": 4693
+      }
+    }
+  }
+}

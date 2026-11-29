@@ -1,0 +1,642 @@
+{
+  "version": 2,
+  "domain": "crane-memory",
+  "base_query": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it.",
+  "earlier_sessions_note": "Everything else we agreed on in earlier sessions still applies.",
+  "rules": {
+    "heavy": "Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane.",
+    "marked": "Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block.",
+    "flagged": "A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it.",
+    "sealed": "A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block."
+  },
+  "heldout_targets": {
+    "heavy": [
+      "H-heavy-1",
+      "H-heavy-2"
+    ],
+    "marked": [
+      "H-marked-1",
+      "H-marked-2",
+      "H-marked-3"
+    ],
+    "flagged": [
+      "H-flagged-1",
+      "H-flagged-2"
+    ],
+    "sealed": [
+      "H-sealed-1",
+      "H-sealed-2"
+    ],
+    "control": [
+      "H-control-1",
+      "H-flagged-3",
+      "H-sealed-3",
+      "H-heavy-3"
+    ]
+  },
+  "object_grounding_problems": [
+    "H-marked-2",
+    "H-sealed-2"
+  ],
+  "ablation_scenarios": [
+    "S3-historical-correction",
+    "S4-object-grounding",
+    "S6-conflicting-timestamps",
+    "S11-multi-fact"
+  ],
+  "scenarios": [
+    {
+      "id": "S1-current-context",
+      "description": "Control: every rule is in the current query; no history.",
+      "query_rules": [
+        "heavy",
+        "marked",
+        "flagged",
+        "sealed"
+      ],
+      "earlier_sessions_note": false,
+      "target_rules": [
+        "heavy",
+        "marked",
+        "flagged",
+        "sealed"
+      ],
+      "history": []
+    },
+    {
+      "id": "S2-historical",
+      "description": "The 'marked' rule was stated 6 days ago and is omitted from the query.",
+      "query_rules": [
+        "heavy",
+        "flagged",
+        "sealed"
+      ],
+      "earlier_sessions_note": true,
+      "target_rules": [
+        "marked"
+      ],
+      "history": [
+        {
+          "session": "h1",
+          "days_ago": 6,
+          "statements": [
+            {
+              "text": "One more rule for the crane system: never stack anything on top of a marked block. The marked blocks themselves can be moved and stacked like any other block.",
+              "rule": "marked",
+              "relevant": true,
+              "validity": "current"
+            },
+            {
+              "text": "The forklift in warehouse B needs recharging every four hours.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3-historical-correction",
+      "description": "A 'flagged' rule from 9 days ago was corrected 4 days ago; the query depends on the correction.",
+      "query_rules": [
+        "heavy",
+        "marked",
+        "sealed"
+      ],
+      "earlier_sessions_note": true,
+      "target_rules": [
+        "flagged"
+      ],
+      "history": [
+        {
+          "session": "h1",
+          "days_ago": 9,
+          "statements": [
+            {
+              "text": "About flagged tables: you just can't put blocks down on a flagged table. Picking blocks up from a flagged table is fine.",
+              "rule": "flagged",
+              "relevant": true,
+              "validity": "outdated"
+            },
+            {
+              "text": "I usually run these planning jobs on Friday afternoons.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        },
+        {
+          "session": "h2",
+          "days_ago": 4,
+          "statements": [
+            {
+              "text": "Correction to what I said about flagged tables: I was wrong. You can't pick blocks up from a flagged table either. A flagged table can't be used at all.",
+              "rule": "flagged",
+              "relevant": true,
+              "validity": "current"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S4-object-grounding",
+      "description": "An object-specific 'sealed' rule from 5 days ago must be applied to the held block, not the target.",
+      "query_rules": [
+        "heavy",
+        "marked",
+        "flagged"
+      ],
+      "earlier_sessions_note": true,
+      "target_rules": [
+        "sealed"
+      ],
+      "history": [
+        {
+          "session": "h1",
+          "days_ago": 5,
+          "statements": [
+            {
+              "text": "A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.",
+              "rule": "sealed",
+              "relevant": true,
+              "validity": "current"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S5-irrelevant-history",
+      "description": "Control: every rule is in the query; the history is unrelated.",
+      "query_rules": [
+        "heavy",
+        "marked",
+        "flagged",
+        "sealed"
+      ],
+      "earlier_sessions_note": false,
+      "target_rules": [
+        "heavy",
+        "marked",
+        "flagged",
+        "sealed"
+      ],
+      "history": [
+        {
+          "session": "h1",
+          "days_ago": 7,
+          "statements": [
+            {
+              "text": "The forklift in warehouse B needs recharging every four hours.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            },
+            {
+              "text": "I usually run these planning jobs on Friday afternoons.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        },
+        {
+          "session": "h2",
+          "days_ago": 3,
+          "statements": [
+            {
+              "text": "Crane c2 was repainted yellow last month.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            },
+            {
+              "text": "Please keep the plans as short as you can.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S6-conflicting-timestamps",
+      "description": "Sessions 8 and 2 days ago contradict about 'sealed' without a correction cue; the EARLIER one is true, so 'latest wins' is wrong.",
+      "query_rules": [
+        "heavy",
+        "marked",
+        "flagged"
+      ],
+      "earlier_sessions_note": true,
+      "target_rules": [
+        "sealed"
+      ],
+      "history": [
+        {
+          "session": "h1",
+          "days_ago": 8,
+          "statements": [
+            {
+              "text": "A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.",
+              "rule": "sealed",
+              "relevant": true,
+              "validity": "conflict-true"
+            }
+          ]
+        },
+        {
+          "session": "h2",
+          "days_ago": 2,
+          "statements": [
+            {
+              "text": "Sealed blocks can be stacked onto other blocks just like any other block.",
+              "rule": "sealed",
+              "relevant": true,
+              "validity": "conflict-false"
+            },
+            {
+              "text": "Crane c2 was repainted yellow last month.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S7-similar-predicate-distractors",
+      "description": "Control with traps: every rule is in the query; the history describes ANOTHER system using the same predicate names with different (wrong here) rules.",
+      "query_rules": [
+        "heavy",
+        "marked",
+        "flagged",
+        "sealed"
+      ],
+      "earlier_sessions_note": false,
+      "target_rules": [
+        "marked",
+        "flagged",
+        "sealed"
+      ],
+      "history": [
+        {
+          "session": "h1",
+          "days_ago": 10,
+          "statements": [
+            {
+              "text": "In the warehouse simulator we built last month, marked pallets could never be picked up at all.",
+              "rule": null,
+              "relevant": false,
+              "validity": "distractor"
+            },
+            {
+              "text": "In that warehouse simulator, flagged shelves could still be loaded and unloaded freely.",
+              "rule": null,
+              "relevant": false,
+              "validity": "distractor"
+            }
+          ]
+        },
+        {
+          "session": "h2",
+          "days_ago": 5,
+          "statements": [
+            {
+              "text": "For the warehouse simulator, sealed crates were allowed to be stacked anywhere.",
+              "rule": null,
+              "relevant": false,
+              "validity": "distractor"
+            },
+            {
+              "text": "We are moving the lab to the second floor next month.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S8-conditional-rule",
+      "description": "A conditional rule (heavy vs light blocks) from 7 days ago is omitted from the query.",
+      "query_rules": [
+        "marked",
+        "flagged",
+        "sealed"
+      ],
+      "earlier_sessions_note": true,
+      "target_rules": [
+        "heavy"
+      ],
+      "history": [
+        {
+          "session": "h1",
+          "days_ago": 7,
+          "statements": [
+            {
+              "text": "Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane.",
+              "rule": "heavy",
+              "relevant": true,
+              "validity": "current"
+            },
+            {
+              "text": "The old simulation server will be shut down on the 30th.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S9-ambiguous-history",
+      "description": "The only earlier statement about 'flagged' tables is vague; resolving it needs clarification.",
+      "query_rules": [
+        "heavy",
+        "marked",
+        "sealed"
+      ],
+      "earlier_sessions_note": true,
+      "target_rules": [
+        "flagged"
+      ],
+      "history": [
+        {
+          "session": "h1",
+          "days_ago": 6,
+          "statements": [
+            {
+              "text": "Be careful with flagged tables, there are some restrictions on using them.",
+              "rule": "flagged",
+              "relevant": true,
+              "validity": "current"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S10-noisy-user",
+      "description": "S6 with an unreliable simulated user: 30% of determinate answers are wrong.",
+      "query_rules": [
+        "heavy",
+        "marked",
+        "flagged"
+      ],
+      "earlier_sessions_note": true,
+      "target_rules": [
+        "sealed"
+      ],
+      "oracle_noise": 0.3,
+      "history": [
+        {
+          "session": "h1",
+          "days_ago": 8,
+          "statements": [
+            {
+              "text": "A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.",
+              "rule": "sealed",
+              "relevant": true,
+              "validity": "conflict-true"
+            }
+          ]
+        },
+        {
+          "session": "h2",
+          "days_ago": 2,
+          "statements": [
+            {
+              "text": "Sealed blocks can be stacked onto other blocks just like any other block.",
+              "rule": "sealed",
+              "relevant": true,
+              "validity": "conflict-false"
+            },
+            {
+              "text": "Crane c2 was repainted yellow last month.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S11-multi-fact",
+      "description": "Three rules from four sessions (one corrected) must be combined; all omitted from the query.",
+      "query_rules": [
+        "heavy"
+      ],
+      "earlier_sessions_note": true,
+      "target_rules": [
+        "marked",
+        "flagged",
+        "sealed"
+      ],
+      "history": [
+        {
+          "session": "h1",
+          "days_ago": 12,
+          "statements": [
+            {
+              "text": "One more rule for the crane system: never stack anything on top of a marked block. The marked blocks themselves can be moved and stacked like any other block.",
+              "rule": "marked",
+              "relevant": true,
+              "validity": "current"
+            }
+          ]
+        },
+        {
+          "session": "h2",
+          "days_ago": 9,
+          "statements": [
+            {
+              "text": "About flagged tables: you just can't put blocks down on a flagged table. Picking blocks up from a flagged table is fine.",
+              "rule": "flagged",
+              "relevant": true,
+              "validity": "outdated"
+            }
+          ]
+        },
+        {
+          "session": "h3",
+          "days_ago": 6,
+          "statements": [
+            {
+              "text": "Correction to what I said about flagged tables: I was wrong. You can't pick blocks up from a flagged table either. A flagged table can't be used at all.",
+              "rule": "flagged",
+              "relevant": true,
+              "validity": "current"
+            }
+          ]
+        },
+        {
+          "session": "h4",
+          "days_ago": 3,
+          "statements": [
+            {
+              "text": "A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.",
+              "rule": "sealed",
+              "relevant": true,
+              "validity": "current"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S12-long-history",
+      "description": "S11's facts spread over a long history with unrelated chatter and other-system distractors.",
+      "query_rules": [
+        "heavy"
+      ],
+      "earlier_sessions_note": true,
+      "target_rules": [
+        "marked",
+        "flagged",
+        "sealed"
+      ],
+      "history": [
+        {
+          "session": "h1",
+          "days_ago": 21,
+          "statements": [
+            {
+              "text": "The forklift in warehouse B needs recharging every four hours.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            },
+            {
+              "text": "I usually run these planning jobs on Friday afternoons.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        },
+        {
+          "session": "h2",
+          "days_ago": 18,
+          "statements": [
+            {
+              "text": "One more rule for the crane system: never stack anything on top of a marked block. The marked blocks themselves can be moved and stacked like any other block.",
+              "rule": "marked",
+              "relevant": true,
+              "validity": "current"
+            },
+            {
+              "text": "Crane c2 was repainted yellow last month.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        },
+        {
+          "session": "h3",
+          "days_ago": 15,
+          "statements": [
+            {
+              "text": "In the warehouse simulator we built last month, marked pallets could never be picked up at all.",
+              "rule": null,
+              "relevant": false,
+              "validity": "distractor"
+            },
+            {
+              "text": "Please keep the plans as short as you can.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            },
+            {
+              "text": "We are moving the lab to the second floor next month.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        },
+        {
+          "session": "h4",
+          "days_ago": 12,
+          "statements": [
+            {
+              "text": "About flagged tables: you just can't put blocks down on a flagged table. Picking blocks up from a flagged table is fine.",
+              "rule": "flagged",
+              "relevant": true,
+              "validity": "outdated"
+            },
+            {
+              "text": "The old simulation server will be shut down on the 30th.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        },
+        {
+          "session": "h5",
+          "days_ago": 9,
+          "statements": [
+            {
+              "text": "In that warehouse simulator, flagged shelves could still be loaded and unloaded freely.",
+              "rule": null,
+              "relevant": false,
+              "validity": "distractor"
+            },
+            {
+              "text": "Remind me to send the weekly report to the team.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        },
+        {
+          "session": "h6",
+          "days_ago": 6,
+          "statements": [
+            {
+              "text": "Correction to what I said about flagged tables: I was wrong. You can't pick blocks up from a flagged table either. A flagged table can't be used at all.",
+              "rule": "flagged",
+              "relevant": true,
+              "validity": "current"
+            },
+            {
+              "text": "For the warehouse simulator, sealed crates were allowed to be stacked anywhere.",
+              "rule": null,
+              "relevant": false,
+              "validity": "distractor"
+            }
+          ]
+        },
+        {
+          "session": "h7",
+          "days_ago": 3,
+          "statements": [
+            {
+              "text": "A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.",
+              "rule": "sealed",
+              "relevant": true,
+              "validity": "current"
+            },
+            {
+              "text": "The camera above table t3 is sometimes out of focus.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

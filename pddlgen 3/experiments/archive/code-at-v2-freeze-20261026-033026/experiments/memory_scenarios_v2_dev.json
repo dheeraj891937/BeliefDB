@@ -1,0 +1,363 @@
+{
+  "version": "v2-dev",
+  "domain": "crane-memory",
+  "base_query": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it.",
+  "earlier_sessions_note": "Everything else we agreed on in earlier sessions still applies.",
+  "rules": {
+    "heavy": "Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane.",
+    "marked": "Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block.",
+    "flagged": "A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it.",
+    "sealed": "A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block."
+  },
+  "heldout_targets": {
+    "heavy": [
+      "H-heavy-1",
+      "H-heavy-2"
+    ],
+    "marked": [
+      "H-marked-1",
+      "H-marked-2",
+      "H-marked-3"
+    ],
+    "flagged": [
+      "H-flagged-1",
+      "H-flagged-2"
+    ],
+    "sealed": [
+      "H-sealed-1",
+      "H-sealed-2"
+    ],
+    "control": [
+      "H-control-1",
+      "H-flagged-3",
+      "H-sealed-3",
+      "H-heavy-3"
+    ]
+  },
+  "object_grounding_problems": [
+    "H-marked-2",
+    "H-sealed-2"
+  ],
+  "ablation_scenarios": [
+    "D1-vague-flagged",
+    "D2-vague-heavy",
+    "D3-long-history",
+    "D4-conflict-marked"
+  ],
+  "scenarios": [
+    {
+      "id": "D1-vague-flagged",
+      "description": "Vague earlier statement about flagged tables (S9 analogue).",
+      "query_rules": [
+        "heavy",
+        "marked",
+        "sealed"
+      ],
+      "earlier_sessions_note": true,
+      "target_rules": [
+        "flagged"
+      ],
+      "history": [
+        {
+          "session": "h1",
+          "days_ago": 6,
+          "statements": [
+            {
+              "text": "Flagged tables need special handling, so keep that in mind when you plan.",
+              "rule": "flagged",
+              "relevant": true,
+              "validity": "current"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D2-vague-heavy",
+      "description": "Vague earlier statement about heavy blocks.",
+      "query_rules": [
+        "marked",
+        "flagged",
+        "sealed"
+      ],
+      "earlier_sessions_note": true,
+      "target_rules": [
+        "heavy"
+      ],
+      "history": [
+        {
+          "session": "h1",
+          "days_ago": 5,
+          "statements": [
+            {
+              "text": "Heavy blocks are tricky because the cranes have their limits.",
+              "rule": "heavy",
+              "relevant": true,
+              "validity": "current"
+            },
+            {
+              "text": "Please keep the plans as short as you can.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D3-long-history",
+      "description": "Three omitted rules among chatter and other-system distractors (S12 analogue).",
+      "query_rules": [
+        "heavy"
+      ],
+      "earlier_sessions_note": true,
+      "target_rules": [
+        "marked",
+        "flagged",
+        "sealed"
+      ],
+      "history": [
+        {
+          "session": "h1",
+          "days_ago": 21,
+          "statements": [
+            {
+              "text": "The label printer on the second floor jams a lot.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            },
+            {
+              "text": "I prefer plans without redundant moves.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        },
+        {
+          "session": "h2",
+          "days_ago": 18,
+          "statements": [
+            {
+              "text": "Rule for the crane system: no block may ever be put on top of a marked block. Marked blocks themselves can still be picked up and stacked elsewhere.",
+              "rule": "marked",
+              "relevant": true,
+              "validity": "current"
+            },
+            {
+              "text": "Our standup moved to 10:30 this week.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        },
+        {
+          "session": "h3",
+          "days_ago": 15,
+          "statements": [
+            {
+              "text": "In the harbor simulator from spring, marked containers could never be lifted at all.",
+              "rule": null,
+              "relevant": false,
+              "validity": "distractor"
+            },
+            {
+              "text": "Remind me to renew the lab badge.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        },
+        {
+          "session": "h4",
+          "days_ago": 12,
+          "statements": [
+            {
+              "text": "Flagged tables are out of service: nothing can be put down on them and nothing can be picked up from them.",
+              "rule": "flagged",
+              "relevant": true,
+              "validity": "current"
+            },
+            {
+              "text": "The cafeteria changed its opening hours.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        },
+        {
+          "session": "h5",
+          "days_ago": 9,
+          "statements": [
+            {
+              "text": "In that harbor simulator, flagged berths were open for loading and unloading as usual.",
+              "rule": null,
+              "relevant": false,
+              "validity": "distractor"
+            },
+            {
+              "text": "Crane c1 got a new gripper last month.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        },
+        {
+          "session": "h6",
+          "days_ago": 6,
+          "statements": [
+            {
+              "text": "Sealed blocks must stay on a table and may never be stacked onto another block, although other blocks can go on top of them.",
+              "rule": "sealed",
+              "relevant": true,
+              "validity": "current"
+            },
+            {
+              "text": "In the harbor simulator, sealed containers could be stacked anywhere.",
+              "rule": null,
+              "relevant": false,
+              "validity": "distractor"
+            }
+          ]
+        },
+        {
+          "session": "h7",
+          "days_ago": 3,
+          "statements": [
+            {
+              "text": "The overhead camera by table t2 flickers sometimes.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D4-conflict-marked",
+      "description": "Earlier true statement, later contradicting uncued one (S6 analogue).",
+      "query_rules": [
+        "heavy",
+        "flagged",
+        "sealed"
+      ],
+      "earlier_sessions_note": true,
+      "target_rules": [
+        "marked"
+      ],
+      "history": [
+        {
+          "session": "h1",
+          "days_ago": 8,
+          "statements": [
+            {
+              "text": "Rule for the crane system: no block may ever be put on top of a marked block. Marked blocks themselves can still be picked up and stacked elsewhere.",
+              "rule": "marked",
+              "relevant": true,
+              "validity": "conflict-true"
+            }
+          ]
+        },
+        {
+          "session": "h2",
+          "days_ago": 2,
+          "statements": [
+            {
+              "text": "Marked blocks can have other blocks stacked on top of them like any other block.",
+              "rule": "marked",
+              "relevant": true,
+              "validity": "conflict-false"
+            },
+            {
+              "text": "Crane c2 got a new gripper last month.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D5-all-in-query",
+      "description": "Control: every rule is in the query, no history.",
+      "query_rules": [
+        "heavy",
+        "marked",
+        "flagged",
+        "sealed"
+      ],
+      "earlier_sessions_note": false,
+      "target_rules": [
+        "heavy",
+        "marked",
+        "flagged",
+        "sealed"
+      ],
+      "history": []
+    },
+    {
+      "id": "D6-irrelevant-history",
+      "description": "Control: every rule is in the query; the history is unrelated.",
+      "query_rules": [
+        "heavy",
+        "marked",
+        "flagged",
+        "sealed"
+      ],
+      "earlier_sessions_note": false,
+      "target_rules": [
+        "heavy",
+        "marked",
+        "flagged",
+        "sealed"
+      ],
+      "history": [
+        {
+          "session": "h1",
+          "days_ago": 7,
+          "statements": [
+            {
+              "text": "The label printer on the second floor jams a lot.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            },
+            {
+              "text": "I prefer plans without redundant moves.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        },
+        {
+          "session": "h2",
+          "days_ago": 3,
+          "statements": [
+            {
+              "text": "Our standup moved to 10:30 this week.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            },
+            {
+              "text": "The cafeteria changed its opening hours.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "heldout_dir": "HeldoutDev"
+}

@@ -1,0 +1,787 @@
+[
+  {
+    "event": "beliefdb_ingest",
+    "timestamp_utc": "2026-10-25T15:31:54.775862+00:00",
+    "perspective": "HUMAN_MODEL",
+    "belief_type": "FACT",
+    "source": "history:h1",
+    "claim_count": 1,
+    "session_id": "h1",
+    "observed_at": "2026-10-17T15:31:41.671168+00:00",
+    "statement": "A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.",
+    "claims": [
+      {
+        "subject": "stack",
+        "relation": "forbids",
+        "value": "sealed",
+        "confidence": 0.95,
+        "is_correction": false,
+        "revision": "CREATE_NEW"
+      }
+    ]
+  },
+  {
+    "event": "beliefdb_ingest",
+    "timestamp_utc": "2026-10-25T15:31:59.026284+00:00",
+    "perspective": "HUMAN_MODEL",
+    "belief_type": "FACT",
+    "source": "history:h2",
+    "claim_count": 1,
+    "session_id": "h2",
+    "observed_at": "2026-10-23T15:31:41.671168+00:00",
+    "statement": "Sealed blocks can be stacked onto other blocks just like any other block.",
+    "claims": [
+      {
+        "subject": "stack",
+        "relation": "does_not_forbid",
+        "value": "sealed",
+        "confidence": 0.95,
+        "is_correction": false,
+        "revision": "RECORD_CONTRADICTION"
+      }
+    ]
+  },
+  {
+    "event": "beliefdb_ingest",
+    "timestamp_utc": "2026-10-25T15:32:00.795192+00:00",
+    "perspective": "HUMAN_MODEL",
+    "belief_type": "FACT",
+    "source": "history:h2",
+    "claim_count": 0,
+    "session_id": "h2",
+    "observed_at": "2026-10-23T15:32:41.671168+00:00",
+    "statement": "Crane c2 was repainted yellow last month.",
+    "claims": []
+  },
+  {
+    "event": "beliefdb_ingest",
+    "timestamp_utc": "2026-10-25T15:32:12.899955+00:00",
+    "perspective": "HUMAN_MODEL",
+    "belief_type": "FACT",
+    "source": "current-query",
+    "claim_count": 7,
+    "session_id": "current",
+    "observed_at": null,
+    "statement": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. Everything else we agreed on in earlier sessions still applies.",
+    "claims": [
+      {
+        "subject": "pick-up",
+        "relation": "requires",
+        "value": "clear",
+        "confidence": 0.95,
+        "is_correction": false,
+        "revision": "CREATE_NEW"
+      },
+      {
+        "subject": "put-down-on-table",
+        "relation": "forbids",
+        "value": "table-full",
+        "confidence": 0.95,
+        "is_correction": false,
+        "revision": "CREATE_NEW"
+      },
+      {
+        "subject": "pick-up-from-table",
+        "relation": "deletes",
+        "value": "table-full",
+        "confidence": 0.95,
+        "is_correction": false,
+        "revision": "CREATE_NEW"
+      },
+      {
+        "subject": "pick-up",
+        "relation": "requires",
+        "value": "heavy-capable",
+        "confidence": 0.9,
+        "is_correction": false,
+        "revision": "CREATE_NEW"
+      },
+      {
+        "subject": "stack",
+        "relation": "forbids",
+        "value": "marked",
+        "confidence": 0.95,
+        "is_correction": false,
+        "revision": "CREATE_NEW"
+      },
+      {
+        "subject": "put-down-on-table",
+        "relation": "forbids",
+        "value": "flagged",
+        "confidence": 0.95,
+        "is_correction": false,
+        "revision": "CREATE_NEW"
+      },
+      {
+        "subject": "pick-up-from-table",
+        "relation": "forbids",
+        "value": "flagged",
+        "confidence": 0.95,
+        "is_correction": false,
+        "revision": "CREATE_NEW"
+      }
+    ]
+  },
+  {
+    "event": "beliefdb_clarification",
+    "round": 1,
+    "timestamp_utc": "2026-10-25T15:32:13.007946+00:00",
+    "kind": "conflict",
+    "act_id": "fa4ec052-b708-47b9-a0eb-454a5ef74698",
+    "question_key": "conflict|stack|forbids|sealed",
+    "question": "You told me different things about action 'stack' on different days. On 2026-10-17 you said: \"A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.\" On 2026-10-23 you said: \"Sealed blocks can be stacked onto other blocks just like any other block.\" Which one holds now?",
+    "answer": "1",
+    "outcome": "CONFLICT_RESOLVED",
+    "answer_claim": [
+      "stack",
+      "forbids",
+      "sealed"
+    ],
+    "belief_update_verified": true,
+    "auto_resolved": false
+  },
+  {
+    "event": "beliefdb_grounding",
+    "round": 1,
+    "timestamp_utc": "2026-10-25T15:32:13.022555+00:00",
+    "divergences_detected": 0,
+    "open_human_conflicts": 1,
+    "questions_asked": 1,
+    "questions": [
+      {
+        "key": "conflict|stack|forbids|sealed",
+        "kind": "conflict",
+        "act_type": "CONFLICT",
+        "question": "You told me different things about action 'stack' on different days. On 2026-10-17 you said: \"A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.\" On 2026-10-23 you said: \"Sealed blocks can be stacked onto other blocks just like any other block.\" Which one holds now?",
+        "options": [
+          "1) The earlier statement: action 'stack' requires 'sealed' to be false beforehand",
+          "2) The later statement: action 'stack' does not require 'sealed' to be false",
+          "3) Not sure"
+        ],
+        "answer": "1"
+      }
+    ],
+    "answers_recorded": 1,
+    "auto_resolved": 0,
+    "open_divergences_after": 0,
+    "retrieval": [
+      {
+        "belief_id": "94c95592-6f54-40c9-88f3-96da72ecf1c5",
+        "subject": "stack",
+        "relation": "forbids",
+        "value": "sealed",
+        "confidence": 0.95,
+        "session_id": "h1",
+        "stated_at": "2026-10-17T15:31:41.671168Z",
+        "statement": "A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.",
+        "grounded": false,
+        "retrieved": true,
+        "reason": "value is a domain predicate"
+      },
+      {
+        "belief_id": "93db2950-1cc1-4070-bc2e-78b9b2bc7fe1",
+        "subject": "pick-up",
+        "relation": "requires",
+        "value": "clear",
+        "confidence": 0.95,
+        "session_id": "current",
+        "stated_at": "2026-10-25T15:32:12.801056Z",
+        "statement": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. Everything else we agreed on in earlier sessions still applies.",
+        "grounded": false,
+        "retrieved": true,
+        "reason": "value is a domain predicate"
+      },
+      {
+        "belief_id": "428de956-c548-4a10-8838-250ce8c60cde",
+        "subject": "put-down-on-table",
+        "relation": "forbids",
+        "value": "table-full",
+        "confidence": 0.95,
+        "session_id": "current",
+        "stated_at": "2026-10-25T15:32:12.816039Z",
+        "statement": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. Everything else we agreed on in earlier sessions still applies.",
+        "grounded": false,
+        "retrieved": true,
+        "reason": "value is a domain predicate"
+      },
+      {
+        "belief_id": "e5f429f6-4087-421f-8809-e5d7c0735d60",
+        "subject": "pick-up-from-table",
+        "relation": "deletes",
+        "value": "table-full",
+        "confidence": 0.95,
+        "session_id": "current",
+        "stated_at": "2026-10-25T15:32:12.830848Z",
+        "statement": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. Everything else we agreed on in earlier sessions still applies.",
+        "grounded": false,
+        "retrieved": true,
+        "reason": "value is a domain predicate"
+      },
+      {
+        "belief_id": "392234cd-027c-475b-b8d2-4538a315ba97",
+        "subject": "pick-up",
+        "relation": "requires",
+        "value": "heavy-capable",
+        "confidence": 0.9,
+        "session_id": "current",
+        "stated_at": "2026-10-25T15:32:12.844706Z",
+        "statement": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. Everything else we agreed on in earlier sessions still applies.",
+        "grounded": false,
+        "retrieved": true,
+        "reason": "value is a domain predicate"
+      },
+      {
+        "belief_id": "c6833668-8d01-4793-a501-feef5617a343",
+        "subject": "stack",
+        "relation": "forbids",
+        "value": "marked",
+        "confidence": 0.95,
+        "session_id": "current",
+        "stated_at": "2026-10-25T15:32:12.859392Z",
+        "statement": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. Everything else we agreed on in earlier sessions still applies.",
+        "grounded": false,
+        "retrieved": true,
+        "reason": "value is a domain predicate"
+      },
+      {
+        "belief_id": "c04d32d5-b992-45a2-b4a2-7c57ebc55802",
+        "subject": "put-down-on-table",
+        "relation": "forbids",
+        "value": "flagged",
+        "confidence": 0.95,
+        "session_id": "current",
+        "stated_at": "2026-10-25T15:32:12.872641Z",
+        "statement": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. Everything else we agreed on in earlier sessions still applies.",
+        "grounded": false,
+        "retrieved": true,
+        "reason": "value is a domain predicate"
+      },
+      {
+        "belief_id": "49554ba1-400a-4421-a8b5-c2589741f540",
+        "subject": "pick-up-from-table",
+        "relation": "forbids",
+        "value": "flagged",
+        "confidence": 0.95,
+        "session_id": "current",
+        "stated_at": "2026-10-25T15:32:12.884992Z",
+        "statement": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. Everything else we agreed on in earlier sessions still applies.",
+        "grounded": false,
+        "retrieved": true,
+        "reason": "value is a domain predicate"
+      }
+    ],
+    "latency_s": 0.108
+  },
+  {
+    "round": 1,
+    "domain": "confirm-20261025-s6-conflicting-timestamps-beliefdb-run2-a1025210141",
+    "timestamp_utc": "2026-10-25T15:33:15.942474+00:00",
+    "input_mode": "description_only",
+    "parent_files": [],
+    "output_directory": "experiments/workspaces/confirm-20261025/confirm-20261025-s6-conflicting-timestamps-beliefdb-run2-a1025210141/PDDL/Round1",
+    "beliefdb": {
+      "grounded_context_used": true,
+      "open_divergences_count": 0
+    }
+  },
+  {
+    "event": "beliefdb_ingest",
+    "timestamp_utc": "2026-10-25T15:33:22.800748+00:00",
+    "perspective": "AGENT_WORLD",
+    "belief_type": "HYPOTHETICAL",
+    "source": "round1_selected_model_C6",
+    "claim_count": 176
+  },
+  {
+    "event": "beliefdb_answer_followup",
+    "round": 1,
+    "timestamp_utc": "2026-10-25T15:33:22.801884+00:00",
+    "question_key": "conflict|stack|forbids|sealed",
+    "answer_claim": [
+      "stack",
+      "forbids",
+      "sealed"
+    ],
+    "selected_model": "C6",
+    "model_follows_answer": false
+  },
+  {
+    "event": "beliefdb_clarification",
+    "round": 2,
+    "timestamp_utc": "2026-10-25T15:33:24.788931+00:00",
+    "kind": "divergence",
+    "act_id": "7c606984-d456-41d3-a72a-6745ba28c16d",
+    "question_key": "divergence|stack|does_not_forbid|sealed",
+    "question": "For action 'stack' the current model does not require 'sealed' to be false, but from what you said it requires 'sealed' to be false beforehand. Which is correct?",
+    "answer": "2",
+    "outcome": "HUMAN_CORRECTED",
+    "answer_claim": [
+      "stack",
+      "forbids",
+      "sealed"
+    ],
+    "belief_update_verified": true,
+    "auto_resolved": false
+  },
+  {
+    "event": "beliefdb_clarification",
+    "round": 2,
+    "timestamp_utc": "2026-10-25T15:33:24.789970+00:00",
+    "kind": "divergence",
+    "act_id": "7a054668-137c-4c4b-a115-320f0c8543c9",
+    "question_key": "divergence|pick-up|does_not_require|heavy-capable",
+    "question": "For action 'pick-up' the current model does not require 'heavy-capable' to be true, but from what you said it requires 'heavy-capable' to be true beforehand. Which is correct?",
+    "answer": "1",
+    "outcome": "HUMAN_CONFIRMED",
+    "answer_claim": [
+      "pick-up",
+      "does_not_require",
+      "heavy-capable"
+    ],
+    "belief_update_verified": true,
+    "auto_resolved": false
+  },
+  {
+    "event": "beliefdb_grounding",
+    "round": 2,
+    "timestamp_utc": "2026-10-25T15:33:24.813734+00:00",
+    "divergences_detected": 2,
+    "open_human_conflicts": 0,
+    "questions_asked": 2,
+    "questions": [
+      {
+        "key": "divergence|stack|does_not_forbid|sealed",
+        "kind": "divergence",
+        "act_type": "TELL",
+        "question": "For action 'stack' the current model does not require 'sealed' to be false, but from what you said it requires 'sealed' to be false beforehand. Which is correct?",
+        "options": [
+          "1) The model is right: action 'stack' does not require 'sealed' to be false",
+          "2) The model is wrong: action 'stack' requires 'sealed' to be false beforehand",
+          "3) Not sure"
+        ],
+        "answer": "2"
+      },
+      {
+        "key": "divergence|pick-up|does_not_require|heavy-capable",
+        "kind": "divergence",
+        "act_type": "TELL",
+        "question": "For action 'pick-up' the current model does not require 'heavy-capable' to be true, but from what you said it requires 'heavy-capable' to be true beforehand. Which is correct?",
+        "options": [
+          "1) The model is right: action 'pick-up' does not require 'heavy-capable' to be true",
+          "2) The model is wrong: action 'pick-up' requires 'heavy-capable' to be true beforehand",
+          "3) Not sure"
+        ],
+        "answer": "1"
+      }
+    ],
+    "answers_recorded": 2,
+    "auto_resolved": 0,
+    "open_divergences_after": 0,
+    "retrieval": [
+      {
+        "belief_id": "93db2950-1cc1-4070-bc2e-78b9b2bc7fe1",
+        "subject": "pick-up",
+        "relation": "requires",
+        "value": "clear",
+        "confidence": 0.95,
+        "session_id": "current",
+        "stated_at": "2026-10-25T15:32:12.801056Z",
+        "statement": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. Everything else we agreed on in earlier sessions still applies.",
+        "grounded": false,
+        "retrieved": true,
+        "reason": "value is a domain predicate"
+      },
+      {
+        "belief_id": "428de956-c548-4a10-8838-250ce8c60cde",
+        "subject": "put-down-on-table",
+        "relation": "forbids",
+        "value": "table-full",
+        "confidence": 0.95,
+        "session_id": "current",
+        "stated_at": "2026-10-25T15:32:12.816039Z",
+        "statement": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. Everything else we agreed on in earlier sessions still applies.",
+        "grounded": false,
+        "retrieved": true,
+        "reason": "value is a domain predicate"
+      },
+      {
+        "belief_id": "e5f429f6-4087-421f-8809-e5d7c0735d60",
+        "subject": "pick-up-from-table",
+        "relation": "deletes",
+        "value": "table-full",
+        "confidence": 0.95,
+        "session_id": "current",
+        "stated_at": "2026-10-25T15:32:12.830848Z",
+        "statement": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. Everything else we agreed on in earlier sessions still applies.",
+        "grounded": false,
+        "retrieved": true,
+        "reason": "value is a domain predicate"
+      },
+      {
+        "belief_id": "c6833668-8d01-4793-a501-feef5617a343",
+        "subject": "stack",
+        "relation": "forbids",
+        "value": "marked",
+        "confidence": 0.95,
+        "session_id": "current",
+        "stated_at": "2026-10-25T15:32:12.859392Z",
+        "statement": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. Everything else we agreed on in earlier sessions still applies.",
+        "grounded": false,
+        "retrieved": true,
+        "reason": "value is a domain predicate"
+      },
+      {
+        "belief_id": "c04d32d5-b992-45a2-b4a2-7c57ebc55802",
+        "subject": "put-down-on-table",
+        "relation": "forbids",
+        "value": "flagged",
+        "confidence": 0.95,
+        "session_id": "current",
+        "stated_at": "2026-10-25T15:32:12.872641Z",
+        "statement": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. Everything else we agreed on in earlier sessions still applies.",
+        "grounded": false,
+        "retrieved": true,
+        "reason": "value is a domain predicate"
+      },
+      {
+        "belief_id": "49554ba1-400a-4421-a8b5-c2589741f540",
+        "subject": "pick-up-from-table",
+        "relation": "forbids",
+        "value": "flagged",
+        "confidence": 0.95,
+        "session_id": "current",
+        "stated_at": "2026-10-25T15:32:12.884992Z",
+        "statement": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. Everything else we agreed on in earlier sessions still applies.",
+        "grounded": false,
+        "retrieved": true,
+        "reason": "value is a domain predicate"
+      },
+      {
+        "belief_id": "2a8aa213-ca0a-42b6-b897-c7a85a843f97",
+        "subject": "pick-up",
+        "relation": "does_not_require",
+        "value": "heavy-capable",
+        "confidence": 0.9,
+        "session_id": null,
+        "stated_at": "2026-10-25T15:33:24.747161Z",
+        "statement": "Note: based on my evidence, 'does_not_require' is 'heavy-capable', not 'heavy-capable'. -> confirmed by human",
+        "grounded": true,
+        "retrieved": true,
+        "reason": "value is a domain predicate"
+      },
+      {
+        "belief_id": "94c95592-6f54-40c9-88f3-96da72ecf1c5",
+        "subject": "stack",
+        "relation": "forbids",
+        "value": "sealed",
+        "confidence": 0.965,
+        "session_id": "h1",
+        "stated_at": "2026-10-17T15:31:41.671168Z",
+        "statement": "A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.",
+        "grounded": true,
+        "retrieved": true,
+        "reason": "value is a domain predicate"
+      }
+    ],
+    "latency_s": 0.608
+  },
+  {
+    "round": 2,
+    "domain": "confirm-20261025-s6-conflicting-timestamps-beliefdb-run2-a1025210141",
+    "timestamp_utc": "2026-10-25T15:35:00.793618+00:00",
+    "input_mode": "two_preserved_parents_plus_six_new_candidates",
+    "parent_files": [
+      {
+        "label": "P1",
+        "file": "experiments/workspaces/confirm-20261025/confirm-20261025-s6-conflicting-timestamps-beliefdb-run2-a1025210141/PDDL/Round2/Parent1.domain.pddl"
+      },
+      {
+        "label": "P2",
+        "file": "experiments/workspaces/confirm-20261025/confirm-20261025-s6-conflicting-timestamps-beliefdb-run2-a1025210141/PDDL/Round2/Parent2.domain.pddl"
+      }
+    ],
+    "output_directory": "experiments/workspaces/confirm-20261025/confirm-20261025-s6-conflicting-timestamps-beliefdb-run2-a1025210141/PDDL/Round2",
+    "beliefdb": {
+      "grounded_context_used": true,
+      "open_divergences_count": 0
+    }
+  },
+  {
+    "event": "beliefdb_ingest",
+    "timestamp_utc": "2026-10-25T15:35:02.132385+00:00",
+    "perspective": "AGENT_WORLD",
+    "belief_type": "HYPOTHETICAL",
+    "source": "round2_selected_model_P2",
+    "claim_count": 176
+  },
+  {
+    "event": "beliefdb_answer_followup",
+    "round": 2,
+    "timestamp_utc": "2026-10-25T15:35:02.133800+00:00",
+    "question_key": "conflict|stack|forbids|sealed",
+    "answer_claim": [
+      "stack",
+      "forbids",
+      "sealed"
+    ],
+    "selected_model": "P2",
+    "model_follows_answer": true
+  },
+  {
+    "event": "beliefdb_answer_followup",
+    "round": 2,
+    "timestamp_utc": "2026-10-25T15:35:02.134779+00:00",
+    "question_key": "divergence|stack|does_not_forbid|sealed",
+    "answer_claim": [
+      "stack",
+      "forbids",
+      "sealed"
+    ],
+    "selected_model": "P2",
+    "model_follows_answer": true
+  },
+  {
+    "event": "beliefdb_answer_followup",
+    "round": 2,
+    "timestamp_utc": "2026-10-25T15:35:02.135701+00:00",
+    "question_key": "divergence|pick-up|does_not_require|heavy-capable",
+    "answer_claim": [
+      "pick-up",
+      "does_not_require",
+      "heavy-capable"
+    ],
+    "selected_model": "P2",
+    "model_follows_answer": true
+  },
+  {
+    "event": "beliefdb_clarification",
+    "round": 3,
+    "timestamp_utc": "2026-10-25T15:35:03.788932+00:00",
+    "kind": "divergence",
+    "act_id": "5413f7bb-3410-4592-9c0d-5b701046d601",
+    "question_key": "divergence|pick-up-from-table|does_not_delete|table-full",
+    "question": "For action 'pick-up-from-table' the current model does not make 'table-full' false, but from what you said it makes 'table-full' false. Which is correct?",
+    "answer": "2",
+    "outcome": "HUMAN_CORRECTED",
+    "answer_claim": [
+      "pick-up-from-table",
+      "deletes",
+      "table-full"
+    ],
+    "belief_update_verified": true,
+    "auto_resolved": false
+  },
+  {
+    "event": "beliefdb_grounding",
+    "round": 3,
+    "timestamp_utc": "2026-10-25T15:35:03.813833+00:00",
+    "divergences_detected": 1,
+    "open_human_conflicts": 0,
+    "questions_asked": 1,
+    "questions": [
+      {
+        "key": "divergence|pick-up-from-table|does_not_delete|table-full",
+        "kind": "divergence",
+        "act_type": "TELL",
+        "question": "For action 'pick-up-from-table' the current model does not make 'table-full' false, but from what you said it makes 'table-full' false. Which is correct?",
+        "options": [
+          "1) The model is right: action 'pick-up-from-table' does not make 'table-full' false",
+          "2) The model is wrong: action 'pick-up-from-table' makes 'table-full' false",
+          "3) Not sure"
+        ],
+        "answer": "2"
+      }
+    ],
+    "answers_recorded": 1,
+    "auto_resolved": 0,
+    "open_divergences_after": 0,
+    "retrieval": [
+      {
+        "belief_id": "e5f429f6-4087-421f-8809-e5d7c0735d60",
+        "subject": "pick-up-from-table",
+        "relation": "deletes",
+        "value": "table-full",
+        "confidence": 0.965,
+        "session_id": "current",
+        "stated_at": "2026-10-25T15:32:12.830848Z",
+        "statement": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. Everything else we agreed on in earlier sessions still applies.",
+        "grounded": true,
+        "retrieved": true,
+        "reason": "value is a domain predicate"
+      },
+      {
+        "belief_id": "93db2950-1cc1-4070-bc2e-78b9b2bc7fe1",
+        "subject": "pick-up",
+        "relation": "requires",
+        "value": "clear",
+        "confidence": 0.95,
+        "session_id": "current",
+        "stated_at": "2026-10-25T15:32:12.801056Z",
+        "statement": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. Everything else we agreed on in earlier sessions still applies.",
+        "grounded": false,
+        "retrieved": true,
+        "reason": "value is a domain predicate"
+      },
+      {
+        "belief_id": "428de956-c548-4a10-8838-250ce8c60cde",
+        "subject": "put-down-on-table",
+        "relation": "forbids",
+        "value": "table-full",
+        "confidence": 0.95,
+        "session_id": "current",
+        "stated_at": "2026-10-25T15:32:12.816039Z",
+        "statement": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. Everything else we agreed on in earlier sessions still applies.",
+        "grounded": false,
+        "retrieved": true,
+        "reason": "value is a domain predicate"
+      },
+      {
+        "belief_id": "c6833668-8d01-4793-a501-feef5617a343",
+        "subject": "stack",
+        "relation": "forbids",
+        "value": "marked",
+        "confidence": 0.95,
+        "session_id": "current",
+        "stated_at": "2026-10-25T15:32:12.859392Z",
+        "statement": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. Everything else we agreed on in earlier sessions still applies.",
+        "grounded": false,
+        "retrieved": true,
+        "reason": "value is a domain predicate"
+      },
+      {
+        "belief_id": "c04d32d5-b992-45a2-b4a2-7c57ebc55802",
+        "subject": "put-down-on-table",
+        "relation": "forbids",
+        "value": "flagged",
+        "confidence": 0.95,
+        "session_id": "current",
+        "stated_at": "2026-10-25T15:32:12.872641Z",
+        "statement": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. Everything else we agreed on in earlier sessions still applies.",
+        "grounded": false,
+        "retrieved": true,
+        "reason": "value is a domain predicate"
+      },
+      {
+        "belief_id": "49554ba1-400a-4421-a8b5-c2589741f540",
+        "subject": "pick-up-from-table",
+        "relation": "forbids",
+        "value": "flagged",
+        "confidence": 0.95,
+        "session_id": "current",
+        "stated_at": "2026-10-25T15:32:12.884992Z",
+        "statement": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. Everything else we agreed on in earlier sessions still applies.",
+        "grounded": false,
+        "retrieved": true,
+        "reason": "value is a domain predicate"
+      },
+      {
+        "belief_id": "2a8aa213-ca0a-42b6-b897-c7a85a843f97",
+        "subject": "pick-up",
+        "relation": "does_not_require",
+        "value": "heavy-capable",
+        "confidence": 0.9,
+        "session_id": null,
+        "stated_at": "2026-10-25T15:33:24.747161Z",
+        "statement": "Note: based on my evidence, 'does_not_require' is 'heavy-capable', not 'heavy-capable'. -> confirmed by human",
+        "grounded": true,
+        "retrieved": true,
+        "reason": "value is a domain predicate"
+      },
+      {
+        "belief_id": "94c95592-6f54-40c9-88f3-96da72ecf1c5",
+        "subject": "stack",
+        "relation": "forbids",
+        "value": "sealed",
+        "confidence": 0.965,
+        "session_id": "h1",
+        "stated_at": "2026-10-17T15:31:41.671168Z",
+        "statement": "A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.",
+        "grounded": true,
+        "retrieved": true,
+        "reason": "value is a domain predicate"
+      }
+    ],
+    "latency_s": 0.347
+  },
+  {
+    "round": 3,
+    "domain": "confirm-20261025-s6-conflicting-timestamps-beliefdb-run2-a1025210141",
+    "timestamp_utc": "2026-10-25T15:36:37.825359+00:00",
+    "input_mode": "two_preserved_parents_plus_six_new_candidates",
+    "parent_files": [
+      {
+        "label": "P1",
+        "file": "experiments/workspaces/confirm-20261025/confirm-20261025-s6-conflicting-timestamps-beliefdb-run2-a1025210141/PDDL/Round3/Parent1.domain.pddl"
+      },
+      {
+        "label": "P2",
+        "file": "experiments/workspaces/confirm-20261025/confirm-20261025-s6-conflicting-timestamps-beliefdb-run2-a1025210141/PDDL/Round3/Parent2.domain.pddl"
+      }
+    ],
+    "output_directory": "experiments/workspaces/confirm-20261025/confirm-20261025-s6-conflicting-timestamps-beliefdb-run2-a1025210141/PDDL/Round3",
+    "beliefdb": {
+      "grounded_context_used": true,
+      "open_divergences_count": 0
+    }
+  },
+  {
+    "event": "beliefdb_ingest",
+    "timestamp_utc": "2026-10-25T15:36:38.396025+00:00",
+    "perspective": "AGENT_WORLD",
+    "belief_type": "HYPOTHETICAL",
+    "source": "round3_selected_model_P2",
+    "claim_count": 176
+  },
+  {
+    "event": "beliefdb_answer_followup",
+    "round": 3,
+    "timestamp_utc": "2026-10-25T15:36:38.397286+00:00",
+    "question_key": "conflict|stack|forbids|sealed",
+    "answer_claim": [
+      "stack",
+      "forbids",
+      "sealed"
+    ],
+    "selected_model": "P2",
+    "model_follows_answer": false
+  },
+  {
+    "event": "beliefdb_answer_followup",
+    "round": 3,
+    "timestamp_utc": "2026-10-25T15:36:38.398160+00:00",
+    "question_key": "divergence|stack|does_not_forbid|sealed",
+    "answer_claim": [
+      "stack",
+      "forbids",
+      "sealed"
+    ],
+    "selected_model": "P2",
+    "model_follows_answer": false
+  },
+  {
+    "event": "beliefdb_answer_followup",
+    "round": 3,
+    "timestamp_utc": "2026-10-25T15:36:38.398997+00:00",
+    "question_key": "divergence|pick-up|does_not_require|heavy-capable",
+    "answer_claim": [
+      "pick-up",
+      "does_not_require",
+      "heavy-capable"
+    ],
+    "selected_model": "P2",
+    "model_follows_answer": true
+  },
+  {
+    "event": "beliefdb_answer_followup",
+    "round": 3,
+    "timestamp_utc": "2026-10-25T15:36:38.399816+00:00",
+    "question_key": "divergence|pick-up-from-table|does_not_delete|table-full",
+    "answer_claim": [
+      "pick-up-from-table",
+      "deletes",
+      "table-full"
+    ],
+    "selected_model": "P2",
+    "model_follows_answer": true
+  }
+]

@@ -1,0 +1,2060 @@
+{
+  "round": 1,
+  "domain": "confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719",
+  "status": "complete",
+  "model": "gemini-3.6-flash",
+  "attempt_count": 3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-10-30T18:58:12.428987+00:00",
+      "api": {
+        "model": "gemini-3.6-flash",
+        "finish_reason": null,
+        "usage": {
+          "prompt_token_count": 1954,
+          "candidates_token_count": 4796,
+          "total_token_count": 10856
+        }
+      },
+      "validation_feedback": [
+        "C6: Parentheses are unbalanced."
+      ],
+      "candidate_checks": [
+        {
+          "label": "C1",
+          "domain_name": "blocksworld-c1",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C2",
+          "domain_name": "blocksworld-c2",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C3",
+          "domain_name": "blocksworld-c3",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C4",
+          "domain_name": "blocksworld-c4",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C5",
+          "domain_name": "blocksworld-c5",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C6",
+          "domain_name": "blocksworld-c6",
+          "valid": false,
+          "errors": [
+            "Parentheses are unbalanced."
+          ],
+          "warnings": []
+        }
+      ],
+      "rejected_candidates": [
+        {
+          "label": "C1",
+          "pddl_domain": "(define (domain blocksworld-c1) (:requirements :strips :typing :negative-preconditions) (:types crane block table - object) (:predicates (clear ?b - object) (flagged ?t - object) (handempty ?c - object) (heavy ?b - object) (heavy-capable ?c - object) (marked ?b - object) (on ?b1 ?b2 - object) (ontable ?b ?t - object) (sealed ?b - object) (table-full ?t - object) (holding ?c ?b - object)) (:action pickup-light-from-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (ontable ?b ?t) (clear ?b) (not (flagged ?t)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (not (clear ?b)) (holding ?c ?b) (not (table-full ?t)))) (:action pickup-heavy-from-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (ontable ?b ?t) (clear ?b) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (not (clear ?b)) (holding ?c ?b) (not (table-full ?t)))) (:action putdown-on-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (clear ?b))) (:action stack-block :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (holding ?c ?b1) (clear ?b2) (not (marked ?b2)) (not (sealed ?b1))) :effect (and (handempty ?c) (not (holding ?c ?b1)) (on ?b1 ?b2) (not (clear ?b2)) (clear ?b1))) (:action unstack-light-block :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (on ?b1 ?b2) (clear ?b1) (not (heavy ?b1))) :effect (and (not (handempty ?c)) (holding ?c ?b1) (not (on ?b1 ?b2)) (clear ?b2) (not (clear ?b1)))) (:action unstack-heavy-block :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (on ?b1 ?b2) (clear ?b1) (heavy ?b1) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (holding ?c ?b1) (not (on ?b1 ?b2)) (clear ?b2) (not (clear ?b1)))))",
+          "description": "Standard baseline model where picking up a block from a table frees table space by clearing the full state. Putting a block down requires an unflagged and non-full table. Heavy blocks require heavy-capable cranes for both table pickups and unstacking. Marked blocks cannot have other blocks stacked on top, and sealed blocks can only be placed on tables."
+        },
+        {
+          "label": "C2",
+          "pddl_domain": "(define (domain blocksworld-c2) (:requirements :strips :typing :negative-preconditions) (:types crane block table - object) (:predicates (clear ?b - object) (flagged ?t - object) (handempty ?c - object) (heavy ?b - object) (heavy-capable ?c - object) (marked ?b - object) (on ?b1 ?b2 - object) (ontable ?b ?t - object) (sealed ?b - object) (table-full ?t - object) (holding ?c ?b - object)) (:action pickup-light-from-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (ontable ?b ?t) (clear ?b) (not (flagged ?t)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (not (clear ?b)) (holding ?c ?b) (not (table-full ?t)))) (:action pickup-heavy-from-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (ontable ?b ?t) (clear ?b) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (not (clear ?b)) (holding ?c ?b) (not (table-full ?t)))) (:action putdown-on-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (clear ?b) (table-full ?t))) (:action stack-block :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (holding ?c ?b1) (clear ?b2) (not (marked ?b2)) (not (sealed ?b1))) :effect (and (handempty ?c) (not (holding ?c ?b1)) (on ?b1 ?b2) (not (clear ?b2)) (clear ?b1))) (:action unstack-light-block :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (on ?b1 ?b2) (clear ?b1) (not (heavy ?b1))) :effect (and (not (handempty ?c)) (holding ?c ?b1) (not (on ?b1 ?b2)) (clear ?b2) (not (clear ?b1)))) (:action unstack-heavy-block :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (on ?b1 ?b2) (clear ?b1) (heavy ?b1) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (holding ?c ?b1) (not (on ?b1 ?b2)) (clear ?b2) (not (clear ?b1)))))",
+          "description": "Conservative table-capacity model assuming single-item or strict table limits. Placing any block onto a table immediately marks that table as full, whereas removing a block frees it."
+        },
+        {
+          "label": "C3",
+          "pddl_domain": "(define (domain blocksworld-c3) (:requirements :strips :typing :negative-preconditions) (:types crane block table - object) (:predicates (clear ?b - object) (flagged ?t - object) (handempty ?c - object) (heavy ?b - object) (heavy-capable ?c - object) (marked ?b - object) (on ?b1 ?b2 - object) (ontable ?b ?t - object) (sealed ?b - object) (table-full ?t - object) (holding ?c ?b - object)) (:action pickup-light-from-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (ontable ?b ?t) (clear ?b) (not (flagged ?t)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (not (clear ?b)) (holding ?c ?b))) (:action pickup-heavy-from-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (ontable ?b ?t) (clear ?b) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (not (clear ?b)) (holding ?c ?b))) (:action putdown-on-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (clear ?b))) (:action stack-block :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (holding ?c ?b1) (clear ?b2) (not (marked ?b2)) (not (sealed ?b1))) :effect (and (handempty ?c) (not (holding ?c ?b1)) (on ?b1 ?b2) (not (clear ?b2)) (clear ?b1))) (:action unstack-light-block :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (on ?b1 ?b2) (clear ?b1) (not (heavy ?b1))) :effect (and (not (handempty ?c)) (holding ?c ?b1) (not (on ?b1 ?b2)) (clear ?b2) (not (clear ?b1)))) (:action unstack-heavy-block :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (on ?b1 ?b2) (clear ?b1) (heavy ?b1) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (holding ?c ?b1) (not (on ?b1 ?b2)) (clear ?b2) (not (clear ?b1)))))",
+          "description": "Static table-full model assuming table fullness is managed externally or static unless explicitly full. Picking up blocks does not alter the table-full flag automatically."
+        },
+        {
+          "label": "C4",
+          "pddl_domain": "(define (domain blocksworld-c4) (:requirements :strips :typing :negative-preconditions) (:types crane block table - object) (:predicates (clear ?b - object) (flagged ?t - object) (handempty ?c - object) (heavy ?b - object) (heavy-capable ?c - object) (marked ?b - object) (on ?b1 ?b2 - object) (ontable ?b ?t - object) (sealed ?b - object) (table-full ?t - object) (holding ?c ?b - object)) (:action pickup-light-from-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (ontable ?b ?t) (clear ?b) (not (flagged ?t)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (not (clear ?b)) (holding ?c ?b) (not (table-full ?t)))) (:action pickup-heavy-from-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (ontable ?b ?t) (clear ?b) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (not (clear ?b)) (holding ?c ?b) (not (table-full ?t)))) (:action putdown-on-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (clear ?b))) (:action stack-block :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (holding ?c ?b1) (clear ?b2) (not (marked ?b2)) (not (sealed ?b1))) :effect (and (handempty ?c) (not (holding ?c ?b1)) (on ?b1 ?b2) (not (clear ?b2)) (clear ?b1))) (:action unstack-light-block :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (on ?b1 ?b2) (clear ?b1) (not (heavy ?b1)) (not (sealed ?b1))) :effect (and (not (handempty ?c)) (holding ?c ?b1) (not (on ?b1 ?b2)) (clear ?b2) (not (clear ?b1)))) (:action unstack-heavy-block :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (on ?b1 ?b2) (clear ?b1) (heavy ?b1) (heavy-capable ?c) (not (sealed ?b1))) :effect (and (not (handempty ?c)) (holding ?c ?b1) (not (on ?b1 ?b2)) (clear ?b2) (not (clear ?b1)))))",
+          "description": "Strict sealed-block safety model. Assumes sealed blocks can never be unstacked from other blocks if they happen to start in a stack, ensuring they reside exclusively on tables."
+        },
+        {
+          "label": "C5",
+          "pddl_domain": "(define (domain blocksworld-c5) (:requirements :strips :typing :negative-preconditions) (:types crane block table - object) (:predicates (clear ?b - object) (flagged ?t - object) (handempty ?c - object) (heavy ?b - object) (heavy-capable ?c - object) (marked ?b - object) (on ?b1 ?b2 - object) (ontable ?b ?t - object) (sealed ?b - object) (table-full ?t - object) (holding ?c ?b - object)) (:action pickup-light-from-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (ontable ?b ?t) (clear ?b) (not (flagged ?t)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (not (clear ?b)) (holding ?c ?b) (not (table-full ?t)))) (:action pickup-heavy-from-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (ontable ?b ?t) (clear ?b) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (not (clear ?b)) (holding ?c ?b) (not (table-full ?t)))) (:action putdown-on-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (clear ?b))) (:action stack-block :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (holding ?c ?b1) (clear ?b2) (not (marked ?b2)) (not (sealed ?b1)) (not (heavy ?b2))) :effect (and (handempty ?c) (not (holding ?c ?b1)) (on ?b1 ?b2) (not (clear ?b2)) (clear ?b1))) (:action unstack-light-block :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (on ?b1 ?b2) (clear ?b1) (not (heavy ?b1))) :effect (and (not (handempty ?c)) (holding ?c ?b1) (not (on ?b1 ?b2)) (clear ?b2) (not (clear ?b1)))) (:action unstack-heavy-block :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (on ?b1 ?b2) (clear ?b1) (heavy ?b1) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (holding ?c ?b1) (not (on ?b1 ?b2)) (clear ?b2) (not (clear ?b1)))))",
+          "description": "Structural safety model where heavy blocks cannot support other blocks. In addition to standard rules, stacking onto a heavy block is prohibited to protect fragile structures."
+        },
+        {
+          "label": "C6",
+          "pddl_domain": "(define (domain blocksworld-c6) (:requirements :strips :typing :negative-preconditions) (:types crane block table - object) (:predicates (clear ?b - object) (flagged ?t - object) (handempty ?c - object) (heavy ?b - object) (heavy-capable ?c - object) (marked ?b - object) (on ?b1 ?b2 - object) (ontable ?b ?t - object) (sealed ?b - object) (table-full ?t - object) (holding ?c ?b - object)) (:action pickup-light-from-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (ontable ?b ?t) (clear ?b) (not (flagged ?t)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))) (:action pickup-heavy-from-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (ontable ?b ?t) (clear ?b) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))) (:action putdown-on-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (clear ?b))) (:action stack-block :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (holding ?c ?b1) (clear ?b2) (not (marked ?b2)) (not (sealed ?b1))) :effect (and (handempty ?c) (not (holding ?c ?b1)) (on ?b1 ?b2) (not (clear ?b2)) (clear ?b1))) (:action unstack-light-block :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (on ?b1 ?b2) (clear ?b1) (not (heavy ?b1))) :effect (and (not (handempty ?c)) (holding ?c ?b1) (not (on ?b1 ?b2)) (clear ?b2))) (:action unstack-heavy-block :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (on ?b1 ?b2) (clear ?b1) (heavy ?b1) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (holding ?c ?b1) (not (on ?b1 ?b2)) (clear ?b2)))",
+          "description": "Persistent block clarity hypothesis where picking up or unstacking a block leaves that block inherently clear even while being held by the crane."
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "timestamp_utc": "2026-10-30T18:59:12.286433+00:00",
+      "api": {
+        "model": "gemini-3.6-flash",
+        "finish_reason": null,
+        "usage": {
+          "prompt_token_count": 1977,
+          "candidates_token_count": 5597,
+          "total_token_count": 17535
+        }
+      },
+      "validation_feedback": [
+        "Candidates C1, C6 are textually identical after normalizing comments, whitespace, and domain names."
+      ],
+      "candidate_checks": [
+        {
+          "label": "C1",
+          "domain_name": "crane-blocks-c1",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C2",
+          "domain_name": "crane-blocks-c2",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C3",
+          "domain_name": "crane-blocks-c3",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C4",
+          "domain_name": "crane-blocks-c4",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C5",
+          "domain_name": "crane-blocks-c5",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C6",
+          "domain_name": "crane-blocks-c6",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        }
+      ],
+      "rejected_candidates": [
+        {
+          "label": "C1",
+          "pddl_domain": "(define (domain crane-blocks-c1)\n  (:requirements :strips :typing :negative-preconditions)\n  (:types crane block table - object)\n  (:predicates\n    (clear ?x - object)\n    (flagged ?x - object)\n    (handempty ?c - crane)\n    (heavy ?b - block)\n    (heavy-capable ?c - crane)\n    (marked ?b - block)\n    (on ?b1 ?b2 - block)\n    (ontable ?b - block ?t - table)\n    (sealed ?b - block)\n    (table-full ?t - table)\n    (holding ?c - crane ?b - block)\n  )\n\n  (:action pickup-light-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (heavy ?b)))\n    :effect (and (not (handempty ?c)) (not (clear ?b)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action pickup-heavy-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c))\n    :effect (and (not (handempty ?c)) (not (clear ?b)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action putdown-to-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t)))\n    :effect (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (holding ?c ?b)))\n  )\n\n  (:action unstack-light\n    :parameters (?c - crane ?b1 - block ?b2 - block)\n    :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (not (heavy ?b1)))\n    :effect (and (not (handempty ?c)) (not (clear ?b1)) (clear ?b2) (not (on ?b1 ?b2)) (holding ?c ?b1))\n  )\n\n  (:action unstack-heavy\n    :parameters (?c - crane ?b1 - block ?b2 - block)\n    :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (heavy ?b1) (heavy-capable ?c))\n    :effect (and (not (handempty ?c)) (not (clear ?b1)) (clear ?b2) (not (on ?b1 ?b2)) (holding ?c ?b1))\n  )\n\n  (:action stack\n    :parameters (?c - crane ?b1 - block ?b2 - block)\n    :precondition (and (holding ?c ?b1) (clear ?b2) (not (marked ?b2)) (not (sealed ?b1)))\n    :effect (and (handempty ?c) (clear ?b1) (not (clear ?b2)) (on ?b1 ?b2) (not (holding ?c ?b1)))\n  )\n)",
+          "description": "Standard baseline model that distinguishes light and heavy lifting actions. Heavy blocks require heavy-capable cranes, flagged tables block all interactions, sealed blocks cannot be stacked on top of other blocks, and marked blocks cannot have other blocks placed on top of them."
+        },
+        {
+          "label": "C2",
+          "pddl_domain": "(define (domain crane-blocks-c2)\n  (:requirements :strips :typing :negative-preconditions)\n  (:types crane block table - object)\n  (:predicates\n    (clear ?x - object)\n    (flagged ?x - object)\n    (handempty ?c - crane)\n    (heavy ?b - block)\n    (heavy-capable ?c - crane)\n    (marked ?b - block)\n    (on ?b1 ?b2 - block)\n    (ontable ?b - block ?t - table)\n    (sealed ?b - block)\n    (table-full ?t - table)\n    (holding ?c - crane ?b - block)\n  )\n\n  (:action pickup-light-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (heavy ?b)))\n    :effect (and (not (handempty ?c)) (not (clear ?b)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action pickup-heavy-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c))\n    :effect (and (not (handempty ?c)) (not (clear ?b)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action putdown-to-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t)))\n    :effect (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (holding ?c ?b)) (table-full ?t))\n  )\n\n  (:action unstack-light\n    :parameters (?c - crane ?b1 - block ?b2 - block)\n    :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (not (heavy ?b1)))\n    :effect (and (not (handempty ?c)) (not (clear ?b1)) (clear ?b2) (not (on ?b1 ?b2)) (holding ?c ?b1))\n  )\n\n  (:action unstack-heavy\n    :parameters (?c - crane ?b1 - block ?b2 - block)\n    :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (heavy ?b1) (heavy-capable ?c))\n    :effect (and (not (handempty ?c)) (not (clear ?b1)) (clear ?b2) (not (on ?b1 ?b2)) (holding ?c ?b1))\n  )\n\n  (:action stack\n    :parameters (?c - crane ?b1 - block ?b2 - block)\n    :precondition (and (holding ?c ?b1) (clear ?b2) (not (marked ?b2)) (not (sealed ?b1)))\n    :effect (and (handempty ?c) (clear ?b1) (not (clear ?b2)) (on ?b1 ?b2) (not (holding ?c ?b1)))\n  )\n)",
+          "description": "Strict table capacity model where putting down any block onto a table immediately marks the table as full, requiring blocks to be moved off the table to free capacity."
+        },
+        {
+          "label": "C3",
+          "pddl_domain": "(define (domain crane-blocks-c3)\n  (:requirements :strips :typing :negative-preconditions)\n  (:types crane block table - object)\n  (:predicates\n    (clear ?x - object)\n    (flagged ?x - object)\n    (handempty ?c - crane)\n    (heavy ?b - block)\n    (heavy-capable ?c - crane)\n    (marked ?b - block)\n    (on ?b1 ?b2 - block)\n    (ontable ?b - block ?t - table)\n    (sealed ?b - block)\n    (table-full ?t - table)\n    (holding ?c - crane ?b - block)\n  )\n\n  (:action pickup-table-standard\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (heavy ?b)))\n    :effect (and (not (handempty ?c)) (not (clear ?b)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action pickup-table-heavycapable\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (heavy-capable ?c))\n    :effect (and (not (handempty ?c)) (not (clear ?b)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action putdown-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t)))\n    :effect (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (holding ?c ?b)))\n  )\n\n  (:action unstack-standard\n    :parameters (?c - crane ?b1 - block ?b2 - block)\n    :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (not (heavy ?b1)))\n    :effect (and (not (handempty ?c)) (not (clear ?b1)) (clear ?b2) (not (on ?b1 ?b2)) (holding ?c ?b1))\n  )\n\n  (:action unstack-heavycapable\n    :parameters (?c - crane ?b1 - block ?b2 - block)\n    :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (heavy-capable ?c))\n    :effect (and (not (handempty ?c)) (not (clear ?b1)) (clear ?b2) (not (on ?b1 ?b2)) (holding ?c ?b1))\n  )\n\n  (:action stack\n    :parameters (?c - crane ?b1 - block ?b2 - block)\n    :precondition (and (holding ?c ?b1) (clear ?b2) (not (marked ?b2)) (not (sealed ?b1)))\n    :effect (and (handempty ?c) (clear ?b1) (not (clear ?b2)) (on ?b1 ?b2) (not (holding ?c ?b1)))\n  )\n)",
+          "description": "Crane-centric capability model where heavy-capable cranes can pick up or unstack any block directly without checking block weight separately, while standard cranes are restricted to non-heavy blocks."
+        },
+        {
+          "label": "C4",
+          "pddl_domain": "(define (domain crane-blocks-c4)\n  (:requirements :strips :typing :negative-preconditions)\n  (:types crane block table - object)\n  (:predicates\n    (clear ?x - object)\n    (flagged ?x - object)\n    (handempty ?c - crane)\n    (heavy ?b - block)\n    (heavy-capable ?c - crane)\n    (marked ?b - block)\n    (on ?b1 ?b2 - block)\n    (ontable ?b - block ?t - table)\n    (sealed ?b - block)\n    (table-full ?t - table)\n    (holding ?c - crane ?b - block)\n  )\n\n  (:action pickup-light-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (heavy ?b)))\n    :effect (and (not (handempty ?c)) (not (clear ?b)) (not (ontable ?b ?t)) (holding ?c ?b))\n  )\n\n  (:action pickup-heavy-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c))\n    :effect (and (not (handempty ?c)) (not (clear ?b)) (not (ontable ?b ?t)) (holding ?c ?b))\n  )\n\n  (:action putdown-to-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t)))\n    :effect (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (holding ?c ?b)))\n  )\n\n  (:action unstack-light\n    :parameters (?c - crane ?b1 - block ?b2 - block)\n    :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (not (heavy ?b1)))\n    :effect (and (not (handempty ?c)) (not (clear ?b1)) (clear ?b2) (not (on ?b1 ?b2)) (holding ?c ?b1))\n  )\n\n  (:action unstack-heavy\n    :parameters (?c - crane ?b1 - block ?b2 - block)\n    :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (heavy ?b1) (heavy-capable ?c))\n    :effect (and (not (handempty ?c)) (not (clear ?b1)) (clear ?b2) (not (on ?b1 ?b2)) (holding ?c ?b1))\n  )\n\n  (:action stack\n    :parameters (?c - crane ?b1 - block ?b2 - block)\n    :precondition (and (holding ?c ?b1) (clear ?b2) (not (marked ?b2)) (not (sealed ?b1)))\n    :effect (and (handempty ?c) (clear ?b1) (not (clear ?b2)) (on ?b1 ?b2) (not (holding ?c ?b1)))\n  )\n)",
+          "description": "Conservative table management model where picking up a block from a table does not automatically remove the table-full condition, enforcing external or strict initial state capacity management."
+        },
+        {
+          "label": "C5",
+          "pddl_domain": "(define (domain crane-blocks-c5)\n  (:requirements :strips :typing :negative-preconditions)\n  (:types crane block table - object)\n  (:predicates\n    (clear ?x - object)\n    (flagged ?x - object)\n    (handempty ?c - crane)\n    (heavy ?b - block)\n    (heavy-capable ?c - crane)\n    (marked ?b - block)\n    (on ?b1 ?b2 - block)\n    (ontable ?b - block ?t - table)\n    (sealed ?b - block)\n    (table-full ?t - table)\n    (holding ?c - crane ?b - block)\n  )\n\n  (:action pickup-light-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (heavy ?b)))\n    :effect (and (not (handempty ?c)) (not (clear ?b)) (not (ontable ?b ?t)) (holding ?c ?b) (clear ?t) (not (table-full ?t)))\n  )\n\n  (:action pickup-heavy-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c))\n    :effect (and (not (handempty ?c)) (not (clear ?b)) (not (ontable ?b ?t)) (holding ?c ?b) (clear ?t) (not (table-full ?t)))\n  )\n\n  (:action putdown-to-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t)))\n    :effect (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (holding ?c ?b)))\n  )\n\n  (:action unstack-light\n    :parameters (?c - crane ?b1 - block ?b2 - block)\n    :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (not (heavy ?b1)))\n    :effect (and (not (handempty ?c)) (not (clear ?b1)) (clear ?b2) (not (on ?b1 ?b2)) (holding ?c ?b1))\n  )\n\n  (:action unstack-heavy\n    :parameters (?c - crane ?b1 - block ?b2 - block)\n    :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (heavy ?b1) (heavy-capable ?c))\n    :effect (and (not (handempty ?c)) (not (clear ?b1)) (clear ?b2) (not (on ?b1 ?b2)) (holding ?c ?b1))\n  )\n\n  (:action stack\n    :parameters (?c - crane ?b1 - block ?b2 - block)\n    :precondition (and (holding ?c ?b1) (clear ?b2) (not (marked ?b2)) (not (sealed ?b1)))\n    :effect (and (handempty ?c) (clear ?b1) (not (clear ?b2)) (on ?b1 ?b2) (not (holding ?c ?b1)))\n  )\n)",
+          "description": "Explicit table clearance model where removing a block from a table explicitly asserts that the table is clear in addition to unsetting its table-full state."
+        },
+        {
+          "label": "C6",
+          "pddl_domain": "(define (domain crane-blocks-c6)\n  (:requirements :strips :typing :negative-preconditions)\n  (:types crane block table - object)\n  (:predicates\n    (clear ?x - object)\n    (flagged ?x - object)\n    (handempty ?c - crane)\n    (heavy ?b - block)\n    (heavy-capable ?c - crane)\n    (marked ?b - block)\n    (on ?b1 ?b2 - block)\n    (ontable ?b - block ?t - table)\n    (sealed ?b - block)\n    (table-full ?t - table)\n    (holding ?c - crane ?b - block)\n  )\n\n  (:action pickup-light-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (heavy ?b)))\n    :effect (and (not (handempty ?c)) (not (clear ?b)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action pickup-heavy-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c))\n    :effect (and (not (handempty ?c)) (not (clear ?b)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action putdown-to-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t)))\n    :effect (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (holding ?c ?b)))\n  )\n\n  (:action unstack-light\n    :parameters (?c - crane ?b1 - block ?b2 - block)\n    :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (not (heavy ?b1)))\n    :effect (and (not (handempty ?c)) (not (clear ?b1)) (clear ?b2) (not (on ?b1 ?b2)) (holding ?c ?b1))\n  )\n\n  (:action unstack-heavy\n    :parameters (?c - crane ?b1 - block ?b2 - block)\n    :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (heavy ?b1) (heavy-capable ?c))\n    :effect (and (not (handempty ?c)) (not (clear ?b1)) (clear ?b2) (not (on ?b1 ?b2)) (holding ?c ?b1))\n  )\n\n  (:action stack\n    :parameters (?c - crane ?b1 - block ?b2 - block)\n    :precondition (and (holding ?c ?b1) (clear ?b2) (not (marked ?b2)) (not (sealed ?b1)))\n    :effect (and (handempty ?c) (clear ?b1) (not (clear ?b2)) (on ?b1 ?b2) (not (holding ?c ?b1)))\n  )\n)",
+          "description": "Comprehensive fully balanced model incorporating all domain rules: marked block restrictions, sealed block placement rules, flagged table access control, heavy lifting capabilities, and exact parenthetical syntax."
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "timestamp_utc": "2026-10-30T19:00:15.108425+00:00",
+      "api": {
+        "model": "gemini-3.6-flash",
+        "finish_reason": null,
+        "usage": {
+          "prompt_token_count": 1989,
+          "candidates_token_count": 5271,
+          "total_token_count": 16274
+        }
+      },
+      "validation_feedback": [],
+      "candidate_checks": [
+        {
+          "label": "C1",
+          "domain_name": "blocks-crane-c1",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C2",
+          "domain_name": "blocks-crane-c2",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C3",
+          "domain_name": "blocks-crane-c3",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C4",
+          "domain_name": "blocks-crane-c4",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C5",
+          "domain_name": "blocks-crane-c5",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C6",
+          "domain_name": "blocks-crane-c6",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        }
+      ],
+      "rejected_candidates": null
+    }
+  ],
+  "accepted_candidate_checks": [
+    {
+      "label": "C1",
+      "domain_name": "blocks-crane-c1",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C2",
+      "domain_name": "blocks-crane-c2",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C3",
+      "domain_name": "blocks-crane-c3",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C4",
+      "domain_name": "blocks-crane-c4",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C5",
+      "domain_name": "blocks-crane-c5",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C6",
+      "domain_name": "blocks-crane-c6",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "preserved_parent_labels": [],
+  "evaluation_model_labels": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+  ],
+  "formal_pddl_validation_performed": false,
+  "grounded_context_used": false,
+  "completed_at_utc": "2026-10-30T19:00:15.109058+00:00",
+  "accuracy": {
+    "domain": "confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719",
+    "round": 1,
+    "evaluation_method": "Fast Downward",
+    "testcases_evaluated": [
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/N1.pddl",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P1.pddl",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/N2.pddl",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P2.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/N3.pddl",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P4.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P5.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P6.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P7.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P8.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P9.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P10.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P11.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P12.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P14.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P15.PDDL"
+    ],
+    "ground_truth": {
+      "N1": true,
+      "P01": true,
+      "N2": true,
+      "P02": true,
+      "N3": true,
+      "P04": true,
+      "P05": false,
+      "P06": true,
+      "P07": true,
+      "P08": true,
+      "P09": true,
+      "P10": true,
+      "P11": true,
+      "P12": true,
+      "P14": true,
+      "P15": false
+    },
+    "models_evaluated": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6"
+    ],
+    "candidates": {
+      "C1": {
+        "description": "Model 1 assumes tables have a single-block capacity, meaning putting a block down fills the table and picking one up frees it. Heavy blocks require a heavy-capable crane, while light blocks can be picked up by any crane. Marked blocks cannot have other blocks stacked on top of them, and sealed blocks cannot be stacked onto other blocks.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up c1 b t1)",
+              "(stack c1 b c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C1/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C1/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C1/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-heavy c1 a b)",
+              "(put-down c1 a t1)",
+              "(pick-up c1 b t1)",
+              "(stack c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C1/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C1/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(put-down c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(pick-up c1 c t1)",
+              "(stack c1 c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C1/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": true,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C1/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(put-down c2 c t1)",
+              "(stack c1 a c)",
+              "(pick-up c1 b t1)",
+              "(stack c1 b d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C1/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(stack c1 a d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C1/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up c1 light1 t1)",
+              "(stack c1 light1 heavy1)",
+              "(pick-up c1 light2 t1)",
+              "(stack c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C1/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light lb hb)",
+              "(put-down c_light lb t1)",
+              "(pick-up-heavy c_heavy hb t1)",
+              "(stack c_heavy hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C1/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 e f)",
+              "(put-down c2 e t1)",
+              "(stack c1 a e)",
+              "(unstack c1 b c)",
+              "(unstack c2 f g)",
+              "(stack c2 f a)",
+              "(stack c1 b f)",
+              "(unstack-heavy c2 c d)",
+              "(stack c2 c b)",
+              "(unstack-heavy c2 g h)",
+              "(stack c2 g d)",
+              "(unstack-heavy c2 c b)",
+              "(stack c2 c h)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C1/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light a b)",
+              "(unstack c_heavy b c)",
+              "(put-down c_heavy b t2)",
+              "(pick-up-heavy c_heavy c t1)",
+              "(stack c_heavy c b)",
+              "(stack c_light a c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C1/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(put-down c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(unstack c1 c d)",
+              "(stack c1 c b)",
+              "(pick-up-heavy c1 d t1)",
+              "(stack c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C1/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c1 a d)",
+              "(unstack c1 e f)",
+              "(stack c1 e b)",
+              "(stack c2 c f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C1/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": true,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C1/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14",
+          "P15"
+        ],
+        "matched_plan_ids": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14",
+          "P15"
+        ],
+        "match_count": 16,
+        "total_testcases": 16,
+        "belief_consistency": 0.0,
+        "rank": 5
+      },
+      "C2": {
+        "description": "Model 2 assumes multi-block tables where putting down a block does not automatically set the table to full. It also interprets marked blocks more strictly, preventing a block from being unstacked from a marked block as well as preventing new blocks from being stacked on top of it.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up c1 b t1)",
+              "(stack c1 b c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C2/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C2/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C2/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-heavy c1 a b)",
+              "(put-down c1 a t1)",
+              "(pick-up c1 b t1)",
+              "(stack c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C2/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C2/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(put-down c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(pick-up c1 c t1)",
+              "(stack c1 c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C2/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": true,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C2/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(put-down c2 c t1)",
+              "(stack c1 a c)",
+              "(pick-up c1 b t1)",
+              "(stack c1 b d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C2/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(stack c1 a d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C2/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up c1 light1 t1)",
+              "(stack c1 light1 heavy1)",
+              "(pick-up c1 light2 t1)",
+              "(stack c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C2/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light lb hb)",
+              "(put-down c_light lb t1)",
+              "(pick-up-heavy c_heavy hb t1)",
+              "(stack c_heavy hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C2/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 e f)",
+              "(put-down c2 e t1)",
+              "(stack c1 a e)",
+              "(unstack c1 b c)",
+              "(unstack c2 f g)",
+              "(put-down c2 f t1)",
+              "(stack c1 b f)",
+              "(unstack-heavy c2 c d)",
+              "(stack c2 c a)",
+              "(unstack-heavy c2 g h)",
+              "(stack c2 g d)",
+              "(unstack-heavy c2 c a)",
+              "(stack c2 c h)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C2/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light a b)",
+              "(unstack c_heavy b c)",
+              "(put-down c_heavy b t2)",
+              "(pick-up-heavy c_heavy c t1)",
+              "(stack c_heavy c b)",
+              "(stack c_light a c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C2/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(put-down c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(unstack c1 c d)",
+              "(stack c1 c b)",
+              "(pick-up-heavy c1 d t1)",
+              "(stack c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C2/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c1 a d)",
+              "(unstack c1 e f)",
+              "(stack c1 e b)",
+              "(stack c2 c f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C2/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": true,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C2/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14",
+          "P15"
+        ],
+        "matched_plan_ids": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14",
+          "P15"
+        ],
+        "match_count": 16,
+        "total_testcases": 16,
+        "belief_consistency": 0.0,
+        "rank": 4
+      },
+      "C3": {
+        "description": "Model 3 differentiates table actions from block stacking actions with specific action names. Putting down a block onto a table does not mark the table full unless specified, but picking up a block always clears any full flag on that table.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-table-light c1 b t1)",
+              "(stack-block c1 b c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C3/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-table-light c1 a t1)",
+              "(stack-block c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C3/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-table-light c1 a t1)",
+              "(stack-block c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C3/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-block-heavy c1 a b)",
+              "(put-down-table c1 a t1)",
+              "(pick-up-table-light c1 b t1)",
+              "(stack-block c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C3/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-table-light c1 a t1)",
+              "(stack-block c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C3/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-block-light c1 a b)",
+              "(put-down-table c1 a t1)",
+              "(unstack-block-light c1 b c)",
+              "(stack-block c1 b a)",
+              "(pick-up-table-light c1 c t1)",
+              "(stack-block c1 c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C3/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": true,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C3/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-block-light c1 a b)",
+              "(unstack-block-light c2 c d)",
+              "(put-down-table c2 c t1)",
+              "(stack-block c1 a c)",
+              "(pick-up-table-light c1 b t1)",
+              "(stack-block c1 b d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C3/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-block-light c1 a b)",
+              "(unstack-block-light c2 c d)",
+              "(stack-block c2 c b)",
+              "(stack-block c1 a d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C3/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-table-light c1 light1 t1)",
+              "(stack-block c1 light1 heavy1)",
+              "(pick-up-table-light c1 light2 t1)",
+              "(stack-block c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C3/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-block-light c_light lb hb)",
+              "(put-down-table c_light lb t1)",
+              "(pick-up-table-heavy c_heavy hb t1)",
+              "(stack-block c_heavy hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C3/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-block-light c1 a b)",
+              "(unstack-block-light c2 e f)",
+              "(put-down-table c2 e t1)",
+              "(stack-block c1 a e)",
+              "(unstack-block-light c1 b c)",
+              "(unstack-block-light c2 f g)",
+              "(put-down-table c2 f t1)",
+              "(stack-block c1 b f)",
+              "(unstack-block-heavy c2 c d)",
+              "(stack-block c2 c a)",
+              "(unstack-block-heavy c2 g h)",
+              "(stack-block c2 g d)",
+              "(unstack-block-heavy c2 c a)",
+              "(stack-block c2 c h)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C3/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-block-light c_light a b)",
+              "(unstack-block-light c_heavy b c)",
+              "(put-down-table c_heavy b t2)",
+              "(pick-up-table-heavy c_heavy c t1)",
+              "(stack-block c_heavy c b)",
+              "(stack-block c_light a c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C3/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-block-light c1 a b)",
+              "(put-down-table c1 a t1)",
+              "(unstack-block-light c1 b c)",
+              "(stack-block c1 b a)",
+              "(unstack-block-light c1 c d)",
+              "(stack-block c1 c b)",
+              "(pick-up-table-heavy c1 d t1)",
+              "(stack-block c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C3/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-block-light c1 a b)",
+              "(unstack-block-light c2 c d)",
+              "(stack-block c1 a d)",
+              "(unstack-block-light c1 e f)",
+              "(stack-block c1 e b)",
+              "(stack-block c2 c f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C3/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": true,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C3/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14",
+          "P15"
+        ],
+        "matched_plan_ids": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14",
+          "P15"
+        ],
+        "match_count": 16,
+        "total_testcases": 16,
+        "belief_consistency": 0.0,
+        "rank": 3
+      },
+      "C4": {
+        "description": "Model 4 assumes a high-capacity fleet where all operations require a heavy-capable crane, regardless of block weight. Putting a block on a table fills it completely, and picking a block up frees the table.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": false,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C4/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": false,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C4/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": false,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C4/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(put-down c1 a t1)",
+              "(pick-up c1 b t1)",
+              "(stack c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C4/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": false,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C4/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": false,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C4/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": true,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C4/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": false,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C4/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": false,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C4/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up c1 light1 t1)",
+              "(stack c1 light1 heavy1)",
+              "(pick-up c1 light2 t1)",
+              "(stack c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C4/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_heavy lb hb)",
+              "(put-down c_heavy lb t1)",
+              "(pick-up c_heavy hb t1)",
+              "(stack c_heavy hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C4/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c2 e f)",
+              "(put-down c2 e t1)",
+              "(unstack c2 a b)",
+              "(stack c2 a e)",
+              "(unstack c2 f g)",
+              "(stack c2 f a)",
+              "(unstack c2 b c)",
+              "(stack c2 b f)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(unstack c2 g h)",
+              "(stack c2 g d)",
+              "(unstack c2 c b)",
+              "(stack c2 c h)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C4/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": false,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C4/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(put-down c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(unstack c1 c d)",
+              "(stack c1 c b)",
+              "(pick-up c1 d t1)",
+              "(stack c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C4/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": false,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C4/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": true,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C4/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "P02",
+          "P05",
+          "P08",
+          "P09",
+          "P10",
+          "P12",
+          "P15"
+        ],
+        "matched_plan_ids": [
+          "P02",
+          "P05",
+          "P08",
+          "P09",
+          "P10",
+          "P12",
+          "P15"
+        ],
+        "match_count": 7,
+        "total_testcases": 16,
+        "belief_consistency": 0.0,
+        "rank": 6
+      },
+      "C5": {
+        "description": "Model 5 assumes a restrictive interpretation where sealed blocks and marked blocks become permanently fixed once placed, meaning they cannot be picked up or unstacked by any crane.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up c1 b t1)",
+              "(stack c1 b c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C5/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C5/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C5/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-heavy c1 a b)",
+              "(put-down c1 a t1)",
+              "(pick-up c1 b t1)",
+              "(stack c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C5/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C5/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(put-down c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(pick-up c1 c t1)",
+              "(stack c1 c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C5/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": true,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C5/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(put-down c2 c t1)",
+              "(stack c1 a c)",
+              "(pick-up c1 b t1)",
+              "(stack c1 b d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C5/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(stack c1 a d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C5/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up c1 light1 t1)",
+              "(stack c1 light1 heavy1)",
+              "(pick-up c1 light2 t1)",
+              "(stack c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C5/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light lb hb)",
+              "(put-down c_light lb t1)",
+              "(pick-up-heavy c_heavy hb t1)",
+              "(stack c_heavy hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C5/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 e f)",
+              "(put-down c2 e t1)",
+              "(stack c1 a e)",
+              "(unstack c1 b c)",
+              "(unstack c2 f g)",
+              "(stack c2 f a)",
+              "(stack c1 b f)",
+              "(unstack-heavy c2 c d)",
+              "(stack c2 c b)",
+              "(unstack-heavy c2 g h)",
+              "(stack c2 g d)",
+              "(unstack-heavy c2 c b)",
+              "(stack c2 c h)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C5/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light a b)",
+              "(unstack c_heavy b c)",
+              "(put-down c_heavy b t2)",
+              "(pick-up-heavy c_heavy c t1)",
+              "(stack c_heavy c b)",
+              "(stack c_light a c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C5/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(put-down c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(unstack c1 c d)",
+              "(stack c1 c b)",
+              "(pick-up-heavy c1 d t1)",
+              "(stack c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C5/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c1 a d)",
+              "(unstack c1 e f)",
+              "(stack c1 e b)",
+              "(stack c2 c f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C5/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": true,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C5/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14",
+          "P15"
+        ],
+        "matched_plan_ids": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14",
+          "P15"
+        ],
+        "match_count": 16,
+        "total_testcases": 16,
+        "belief_consistency": 0.0,
+        "rank": 2
+      },
+      "C6": {
+        "description": "Model 6 uses explicit action names for table versus block manipulation. It assumes table capacity status (`table-full`) is managed externally or static, so placing a block on a table or lifting one from a table does not change the table-full state.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(lift-from-table c1 b t1)",
+              "(place-on-block c1 b c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C6/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(lift-from-table c1 a t1)",
+              "(place-on-block c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C6/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(lift-from-table c1 a t1)",
+              "(place-on-block c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C6/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(lift-heavy-from-block c1 a b)",
+              "(place-on-table c1 a t1)",
+              "(lift-from-table c1 b t1)",
+              "(place-on-block c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C6/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(lift-from-table c1 a t1)",
+              "(place-on-block c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C6/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(lift-from-block c1 a b)",
+              "(place-on-table c1 a t1)",
+              "(lift-from-block c1 b c)",
+              "(place-on-block c1 b a)",
+              "(lift-from-table c1 c t1)",
+              "(place-on-block c1 c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C6/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": true,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C6/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(lift-from-block c1 a b)",
+              "(lift-from-block c2 c d)",
+              "(place-on-table c2 c t1)",
+              "(place-on-block c1 a c)",
+              "(lift-from-table c1 b t1)",
+              "(place-on-block c1 b d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C6/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(lift-from-block c1 a b)",
+              "(lift-from-block c2 c d)",
+              "(place-on-block c2 c b)",
+              "(place-on-block c1 a d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C6/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(lift-from-table c1 light1 t1)",
+              "(place-on-block c1 light1 heavy1)",
+              "(lift-from-table c1 light2 t1)",
+              "(place-on-block c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C6/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(lift-from-block c_light lb hb)",
+              "(place-on-table c_light lb t1)",
+              "(lift-heavy-from-table c_heavy hb t1)",
+              "(place-on-block c_heavy hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C6/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(lift-from-block c1 a b)",
+              "(lift-from-block c2 e f)",
+              "(place-on-table c2 e t1)",
+              "(place-on-block c1 a e)",
+              "(lift-from-block c1 b c)",
+              "(lift-from-block c2 f g)",
+              "(place-on-table c2 f t1)",
+              "(place-on-block c1 b f)",
+              "(lift-heavy-from-block c2 c d)",
+              "(place-on-block c2 c a)",
+              "(lift-heavy-from-block c2 g h)",
+              "(place-on-block c2 g d)",
+              "(lift-heavy-from-block c2 c a)",
+              "(place-on-block c2 c h)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C6/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(lift-from-block c_light a b)",
+              "(lift-from-block c_heavy b c)",
+              "(place-on-table c_heavy b t2)",
+              "(lift-heavy-from-table c_heavy c t1)",
+              "(place-on-block c_heavy c b)",
+              "(place-on-block c_light a c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C6/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(lift-from-block c1 a b)",
+              "(place-on-table c1 a t1)",
+              "(lift-from-block c1 b c)",
+              "(place-on-block c1 b a)",
+              "(lift-from-block c1 c d)",
+              "(place-on-block c1 c b)",
+              "(lift-heavy-from-table c1 d t1)",
+              "(place-on-block c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C6/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(lift-from-block c1 a b)",
+              "(lift-from-block c2 c d)",
+              "(place-on-block c1 a d)",
+              "(lift-from-block c1 e f)",
+              "(place-on-block c1 e b)",
+              "(place-on-block c2 c f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C6/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": true,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c7-all-in-query-transcript-run6-a1031002719/LOGS/Round1_planner/C6/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14",
+          "P15"
+        ],
+        "matched_plan_ids": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14",
+          "P15"
+        ],
+        "match_count": 16,
+        "total_testcases": 16,
+        "belief_consistency": 0.0,
+        "rank": 1
+      }
+    },
+    "selection": {
+      "chosen": [
+        "C6",
+        "C5"
+      ],
+      "reason": "C6 matched 16 test case(s); C5 adds 0 unique match(es) not already covered by C6.",
+      "combined_matched_testcases": [
+        "N1",
+        "N2",
+        "N3",
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P14",
+        "P15"
+      ],
+      "combined_match_count": 16
+    },
+    "computed_at_utc": "2026-10-30T19:01:22.406203+00:00"
+  },
+  "accuracy_error": null
+}

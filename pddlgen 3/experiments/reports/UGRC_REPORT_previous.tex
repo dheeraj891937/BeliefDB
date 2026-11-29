@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+\setlist{nosep,leftmargin=*}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\newcommand{\bdb}{BeliefDB}
+\newcommand{\vone}{BeliefDB v1}
+\newcommand{\vtwo}{BeliefDB v2}
+
+\title{\textbf{Does Structured Memory Help LLMs Generate Planning Models?}\\
+A Controlled Study of BeliefDB}
+\author{First Author \and Second Author \and Third Author\\
+Indian Institute of Technology Madras}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Large language models (LLMs) can create planning models from instructions written in natural language. However, users often state important rules in earlier conversations, so a system must remember those rules when handling a new request.
+
+We compare two memory approaches: giving the model the full conversation history, and using \bdb{}, a structured system that stores statements as beliefs, tracks their sources and confidence, and detects contradictions. We also introduce \vtwo{}, which adds better handling of vague statements, irrelevant information, corrections, and belief selection.
+
+We evaluate these approaches in a pre-registered experiment with 400 runs across nine scenarios. \bdb{} performs better when earlier statements contradict each other. Its stored beliefs are also more accurate and better calibrated. However, it does not improve performance on vague statements and performs worse when a rule applies to a specific object. The improvements seen during development did not fully transfer to new scenarios. Overall, structured memory is useful for handling contradictions, but it is not better than conversation history in every situation.
+\end{abstract}
+
+\section{Introduction}
+
+LLMs can convert natural-language instructions into PDDL planning models that classical planners can use \citep{guan2023leveraging}. In practice, users may state important rules across several conversations. For example, a user may say, ``Nothing may be stacked on a marked block,'' in an earlier session and leave out that rule in a later request. The system must still remember it.
+
+A simple approach is to include the earlier conversation in the prompt. We call this the \textbf{transcript} approach. It preserves the user's exact words, but it does not directly identify contradictions or separate relevant information from unrelated statements.
+
+An alternative is \bdb{}. It stores each statement as a structured belief, together with its time, source, and confidence. It can detect conflicting statements and ask the user to clarify them.
+
+This study asks whether structured memory improves the quality of planning models compared with using the conversation transcript.
+
+Our main contributions are:
+\begin{itemize}
+  \item We compare the transcript, \vone{}, and \vtwo{} on a planning task with hidden rules.
+  \item We introduce \vtwo{}, which adds seven improvements to belief storage, clarification, verification, and model selection.
+  \item We report a pre-registered experiment on new scenarios. The results show both where structured memory helps and where it does not.
+\end{itemize}
+
+The main finding is that \bdb{} helps when earlier statements contradict each other. However, it does not consistently outperform the transcript, especially when statements are vague or refer to specific objects.
+
+\section{Related Work}
+
+\paragraph{LLMs and planning.}
+Previous work has used LLMs to create PDDL world models and then evaluate them with classical planners \citep{guan2023leveraging,helmert2006fast,mcdermott1998pddl}. We follow a similar approach: Gemini generates candidate planning models, and Fast Downward evaluates them against a hidden reference model.
+
+\paragraph{Memory for LLMs.}
+Systems such as MemGPT help LLMs manage information over long conversations \citep{packer2023memgpt}. Many such systems store or summarise text. In contrast, \bdb{} stores explicit beliefs with their sources, making them easier to inspect and update.
+
+\paragraph{Belief revision.}
+Belief revision studies how a system should update its beliefs when it receives new or conflicting information \citep{alchourron1985logic}. \bdb{} uses a practical approach: an explicit correction replaces the earlier belief, while an unresolved contradiction is kept as a conflict for the user to clarify.
+
+\section{Method}
+
+\subsection{Task and experimental setting}
+
+Each experiment run has three rounds. In every round, Gemini (\texttt{gemini-3.6-flash}, through Vertex AI) generates six candidate PDDL models. From the second round onward, the two best models from the previous round are also considered.
+
+Fast Downward evaluates each candidate on 16 selection problems. The two best candidates are kept for the next round. At the end, the final model is evaluated on 13 held-out problems that were not shown to the system during model selection.
+
+The task involves cranes moving blocks between tables. The domain contains four hidden rules: \textit{heavy}, \textit{marked}, \textit{flagged}, and \textit{sealed}. The selection problems are designed so that they cannot reveal which version of a hidden rule is correct. Therefore, the system must learn these rules from the user's statements. Some statements appear only in earlier conversations.
+
+\subsection{Memory approaches}
+
+We compare three approaches:
+
+\begin{itemize}
+  \item \textbf{Transcript:} The model receives the earlier statements, with their dates, exactly as the user provided them.
+  \item \textbf{\vone{}:} Each statement is converted into a structured belief. For example, ``Do not stack on marked blocks'' becomes the belief
+  \[
+    (\text{stack},\text{forbids},\text{marked}).
+  \]
+  Each belief stores its time, source, and confidence. The system compares the generated model with these beliefs and can ask up to three clarification questions per round. A clear user correction replaces the belief it corrects.
+  \item \textbf{\vtwo{}:} This version includes all \vone{} features and adds seven improvements, described below.
+\end{itemize}
+
+\subsection{Improvements in BeliefDB v2}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{The seven improvements in \vtwo{}.}
+\label{tab:switches}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+\textbf{Feature} & \textbf{Problem in v1} & \textbf{What v2 does} \\
+\midrule
+Hybrid & Vague statements could be lost if they could not be converted into beliefs. & Keeps the original wording and shows it to the model. \\
+Scope & Statements about another system could be stored as rules for the current task. & Labels statements by scope and excludes those that do not apply to the current task. \\
+Vague & The system did not ask what a vague statement meant. & Asks which action or part of an action the statement restricts. \\
+Verify & Incorrect beliefs copied from a generated model might remain unchallenged. & Asks the user to confirm unverified beliefs. \\
+Revision & A confirmation could create a second belief that conflicts with the first. & Updates the existing belief instead. \\
+Calibrate & Confidence values were not checked against observed accuracy. & Uses fixed confidence values measured on development data. \\
+Select & A useful model created after clarification could lose a tie to an older model. & Uses the user's active beliefs to break ties between models with equal planning scores. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Belief-aware model selection}
+
+The 16 selection problems often give several candidate models the same score. In \vone{}, ties favour models carried over from earlier rounds. As a result, a model created after a clarification may not be selected, even if it better reflects what the user said.
+
+The \textsc{Select} feature in \vtwo{} changes only how ties are resolved. For each tied model \(m\), the system compares its rules with the user's active beliefs. Each belief \(b\) has confidence \(c_b\). The model receives a positive score when it agrees with a belief, a negative score when it contradicts one, and zero when neither applies:
+\[
+\operatorname{score}(m)=\sum_b c_b\,s_m(b),
+\]
+where
+\[
+s_m(b)=
+\begin{cases}
++1 & \text{if model }m\text{ agrees with }b,\\
+-1 & \text{if model }m\text{ contradicts }b,\\
+0 & \text{otherwise.}
+\end{cases}
+\]
+The model with the highest belief score wins the tie. This feature never allows a model that solves fewer selection problems to beat a model with a higher planning score. When the feature is disabled, selection follows the \vone{} method.
+
+\section{Experiments}
+
+\subsection{Experimental design}
+
+We conducted a pre-registered experiment. Before running it, we fixed the hypotheses, metrics, statistical tests, acceptance margins, sample sizes, code, calibration table, and problem files.
+
+The experiment used nine new scenarios with different wording and a new held-out problem set. These scenarios covered:
+\begin{itemize}
+  \item vague statements (C1 and C2);
+  \item contradictory statements (C4 and C5);
+  \item a user correction (C6);
+  \item long conversation history with unrelated statements (C3);
+  \item control cases with all rules in the current request, irrelevant history, or distractor statements (C7--C9).
+\end{itemize}
+
+There were 400 planned runs across the three memory approaches. The primary scenarios used 20 runs per approach.
+
+The main metric was the final model's accuracy on the target held-out problems. We considered \vtwo{} better than the transcript only when all three conditions held: the Holm-adjusted permutation-test \(p\)-value was below 0.05, the accuracy improvement was at least 0.15, and the 95\% bootstrap confidence interval did not include zero. For non-inferiority tests, the margin was 0.10. Runs in which the system failed to generate valid PDDL after three attempts received a score of zero.
+
+An independent verification script rebuilt the ground truth, repeated 5,174 planner checks on the final models, and recalculated the statistics. It passed all checks, including the expected count of two generation failures.
+
+\subsection{Planning accuracy}
+
+Table~\ref{tab:primary} shows the primary results. Accuracy is measured on the final-round target problems.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Primary results: \vtwo{} compared with the transcript.}
+\label{tab:primary}
+\begin{tabularx}{\textwidth}{@{}lXcccl@{}}
+\toprule
+\textbf{Test} & \textbf{Scenario} & \textbf{v2} & \textbf{Transcript} & \textbf{Difference [95\% CI]} & \textbf{Result} \\
+\midrule
+H1 & C1: Vague statement (marked) & 0.28 & 0.28 & \(+0.00\;[-0.18,+0.18]\) & Not supported \\
+H2 & C2: Vague statement (sealed) & 0.53 & 0.78 & \(-0.25\;[-0.45,-0.05]\) & Not supported \\
+H3 & C4: Conflict (marked) & 0.93 & 0.57 & \(+0.37\;[+0.23,+0.50]\) & Supported \\
+H4 & C5: Conflict (flagged) & 1.00 & 0.42 & \(+0.57\;[+0.38,+0.78]\) & Supported \\
+\midrule
+N1 & C3: Long history (\(n=15\)) & 0.97 & 0.90 & \(+0.07\;[+0.02,+0.11]\) & Non-inferior \\
+N2 & C7: All rules in request (\(n=15\)) & 0.93 & 0.96 & \(-0.03\;[-0.07,+0.01]\) & Non-inferior \\
+N3 & C8: Irrelevant history (\(n=15\)) & 0.97 & 0.87 & \(+0.10\;[+0.01,+0.24]\) & Non-inferior \\
+N4 & C9: Distractors (\(n=15\)) & 0.90 & 0.89 & \(+0.02\;[-0.13,+0.13]\) & Inconclusive \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The results show two clear advantages for \vtwo{}: it performs better than the transcript when earlier statements conflict (H3 and H4). The improvements are 0.37 and 0.57 in accuracy.
+
+However, \vtwo{} does not help with vague statements. It performs the same as the transcript in H1 and worse in H2, but the H2 result does not meet the pre-registered significance requirement.
+
+In the correction scenario C6, the transcript performs better than both belief-based approaches: its accuracy is 0.92, compared with 0.54 for \vtwo{} (\(p=0.016\), Holm-adjusted). On the control scenarios, \vtwo{} is non-inferior in three of four tests. The fourth test is inconclusive because one of its 15 runs failed during generation.
+
+The results also show that the conflict-handling advantage is not limited to the original \vone{} system. It remains when the transcript receives the same model-selection improvement.
+
+\subsection{Belief quality}
+
+We also measured how accurately the system stores and represents user statements. Table~\ref{tab:beliefs} compares \vone{} and \vtwo{}.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Belief quality in the final round for scenarios with conversation history.}
+\label{tab:beliefs}
+\begin{tabularx}{\textwidth}{@{}Xcc@{}}
+\toprule
+\textbf{Metric} & \textbf{v1} & \textbf{v2} \\
+\midrule
+Precision (fraction of stored beliefs that are correct) & 0.911 & \textbf{0.984} \\
+Structured coverage (statements stored as active beliefs) & 0.62 & 0.62 \\
+Total coverage (including original text, conflicts, and clarifications) & 0.62 & \textbf{1.00} \\
+Brier score (lower is better) & 0.080 & \textbf{0.013} \\
+Expected calibration error (lower is better) & 0.040 & \textbf{0.011} \\
+Other-system statements excluded / relevant statements wrongly dropped & -- & 87/87 / 0/189 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Beliefs stored by \vtwo{} are more accurate and better calibrated. Among beliefs assigned confidence between 0.9 and 1.0, 99\% were correct. The system also kept all 189 relevant statements. However, these improvements in belief quality did not lead to better planning accuracy than \vone{}.
+
+\subsection{Where v2 still fails}
+
+An exploratory review of individual failures found that many \vtwo{} errors involve rules that apply to one object but not another. For example, stacking onto a sealed block is allowed, even if some other action involving that block is restricted.
+
+The system failed this held-out problem in 12 of 20 runs in scenario C2, compared with 1 of 20 transcript runs. In C6, it failed in 10 of 12 runs, compared with 0 of 12 transcript runs.
+
+One possible explanation is that the current belief format records the action, relation, and predicate, but does not record which action parameter the rule applies to. The clarification question may therefore remain ambiguous. The transcript, on the other hand, preserves the user's original wording.
+
+This explanation fits the observed failures, but it is only a hypothesis. We have not tested it directly.
+
+\subsection{Development results did not transfer}
+
+During development, \vtwo{} achieved an average accuracy of 0.91, compared with 0.62 for the transcript. The model-selection improvement also raised accuracy in a vague-statement scenario from 0.08 to 0.92.
+
+These gains did not appear in the new confirmatory scenarios. The vague rules used during development (flagged and heavy) were easier to represent in the belief format than the new rules (marked and sealed). Therefore, development results should be treated as preliminary. The confirmatory experiment provides the main evidence.
+
+\section{Conclusion}
+
+This study compared structured belief memory with raw conversation history for generating PDDL planning models.
+
+\bdb{} has a clear advantage when earlier user statements contradict each other. \vtwo{} also stores more accurate beliefs and assigns confidence more reliably. However, it does not improve planning over \vone{}, does not solve the vague-statement cases, and performs worse when a rule applies to a specific object or when the user corrects an earlier statement.
+
+The main conclusion is that structured memory is useful for detecting and resolving contradictions, but it is not a general replacement for conversation history. The transcript remains valuable because it preserves the user's exact wording.
+
+\subsection*{Limitations}
+
+This study has several limitations:
+\begin{itemize}
+  \item It uses only one synthetic planning domain and four hidden rules.
+  \item The simulated user always gives correct answers, unlike real users.
+  \item We did not run separate ablation tests to measure the contribution of each v2 feature.
+  \item The proposed explanation for object-specific failures has not yet been tested.
+\end{itemize}
+
+\section{Future Work}
+
+The results suggest several directions for improvement:
+
+\begin{enumerate}
+  \item \textbf{Represent object roles.} Add information about which parameter of an action a rule constrains. Also test clearer questions that distinguish, for example, the block being moved from the block being stacked onto.
+  \item \textbf{Combine beliefs and transcripts.} Give the model structured beliefs together with the full dated conversation history, while clearly marking conflicts.
+  \item \textbf{Improve correction handling.} Investigate why \vtwo{} performs poorly when a user corrects an earlier statement.
+  \item \textbf{Improve belief selection.} Give verified beliefs more weight and provide the transcript approach with a comparable selection mechanism.
+  \item \textbf{Run ablation tests.} Disable one v2 feature at a time to measure its individual contribution.
+  \item \textbf{Test more realistic settings.} Use more planning domains, more complex rules, real conversation histories, and users who may give incomplete or incorrect answers. Also measure the cost of clarification: \bdb{} used about 10 Gemini calls per run, compared with 3.4 for the transcript.
+  \item \textbf{Strengthen the evaluation design.} Hold out complete rule types, include difficult cases during development, and choose sample sizes using reliable estimates of result variation.
+\end{enumerate}
+
+\appendix
+\section{Reproducibility Notes}
+
+The code, experiment specifications, frozen manifest of 73 files, and results are stored in the project folder \texttt{pddlgen 3/}. The pre-registered analysis is in \texttt{experiments/results/confirm-v2-20261026/analysis\_v2.md}. Independent verification files are in \texttt{verification\_v2/}, and the full report is \texttt{experiments/v2\_final\_report.md}.
+
+Of the 400 planned runs, 398 completed and two failed during generation. Both failures were assigned a score of zero. The experiment was interrupted twice, once because of a cloud spending limit and once because of a machine restart. The 28 affected runs were archived and repeated using the same frozen code. One unplanned review of interim averages was shown on request; it did not change the experiment or its analysis. All deviations are recorded in \texttt{experiments/v2\_preregistration\_addendum.md}.
+
+The project has 84 passing Python tests and 45 passing Java tests for BeliefDB. A regression test also checks that disabling all v2 features reproduces the archived v1 behaviour.
+
+\bibliographystyle{plainnat}
+\bibliography{paper}
+
+\end{document}

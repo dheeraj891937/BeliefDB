@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\newcommand{\best}[1]{\textbf{#1}}
+
+\title{BeliefDB v2: Development Results}
+\author{UGRC project --- PDDLGen + BeliefDB}
+\date{26 October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fcolorbox{gray}{gray!10}{\parbox{0.92\linewidth}{\small
+\textbf{Status.} These are \emph{development} results: 6 runs per cell, on the data used to design v2.
+They are promising, but the later pre-registered confirmatory experiment on fresh scenarios did \emph{not} confirm
+the gains on vague statements: it confirmed v2's advantage only when earlier statements contradict each other.
+See \texttt{experiments/v2\_final\_report.md}.}}
+\end{center}
+
+\section{What we are testing}
+
+PDDLGen asks Gemini (\texttt{gemini-3.6-flash}) to write planning models (PDDL), checks them with a
+planner, and keeps the best ones over three rounds. Some rules of the domain were only mentioned by the
+user in \emph{earlier conversations}. The question is how the system should remember them.
+
+\begin{itemize}
+  \item \textbf{Transcript:} paste the earlier conversation into the prompt as it was.
+  \item \textbf{BeliefDB v1:} turn statements into structured beliefs (e.g.\ ``stack forbids marked''),
+        track contradictions, and ask clarification questions.
+  \item \textbf{BeliefDB v2:} v1 plus the fixes below.
+\end{itemize}
+
+\noindent\textbf{Score:} the share of hidden test problems (never seen during generation) that the final
+model solves correctly in round~3. Higher is better; 1.00 is perfect.
+
+\section{What is new in v2}
+
+An earlier study found that v1 won when the user's past statements contradicted each other, but lost when
+statements were vague or when the history contained look-alike statements about \emph{another} system.
+v2 targets these weaknesses:
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright}p{2.4cm}p{12.4cm}@{}}
+\toprule
+\textbf{Feature} & \textbf{What it does} \\
+\midrule
+Hybrid fallback & Vague statements that cannot become beliefs are still shown to the model, word for word. \\
+Scope check & Statements about other systems (``in the warehouse simulator\ldots'') are never stored as beliefs. \\
+Vague questions & Asks the user which actions a vague statement restricts. \\
+Verification & Asks the user to confirm beliefs the model has adopted without checking. \\
+Revision & A confirmation replaces the belief it contradicts, instead of creating a conflict. \\
+Calibration & Belief confidence comes from measured accuracy (0.85 for unverified, 0.99 for confirmed). \\
+\textbf{Selection fix} & When candidate models tie, prefer the one that agrees with the user's beliefs. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Why the selection fix matters.}
+The test problems used to pick the best model cannot tell the hidden rules apart, so good models tie.
+Ties always went to the \emph{previous round's} models. As a result, anything learned after round~1 ---
+including the answers to clarification questions --- never reached the final model, in every condition.
+For example, after a clarification, 5--6 of the 6 new models had the correct rule, and all of them were
+discarded.
+
+\section{Results}
+
+\subsection{Planning accuracy}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Scenario} & \textbf{Transcript} & \textbf{v1} & \textbf{v2 (no selection fix)} & \textbf{v2 (full)} \\
+\midrule
+D1 Vague statement (flagged tables)     & 0.00 & 0.00 & 0.08 & \best{0.92} \\
+D2 Vague statement (heavy blocks)       & 0.67 & 0.67 & \best{1.00} & 0.83 \\
+D3 Long history with distractors        & 0.90 & 0.95 & 0.90 & \best{0.98} \\
+D4 Contradicting statements             & 0.28 & 0.72 & \best{1.00} & 0.78$^{*}$ \\
+D5 All rules in the request (control)   & 0.96 & 0.96 & 0.93 & \best{0.98} \\
+D6 Unrelated history (control)          & 0.89 & 0.91 & 0.94 & \best{0.96} \\
+\midrule
+\textbf{Average}                        & 0.62 & 0.70 & 0.81 & \best{0.91} \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize $^{*}$One run failed because Gemini produced invalid output (scored 0); the other five averaged 0.93.}
+\end{center}
+
+\noindent The clearest differences from transcript:
+\begin{itemize}
+  \item D1, full v2: $+0.92$ ($p=0.002$).
+  \item D4, every BeliefDB version: $+0.44$ to $+0.72$ ($p \le 0.04$).
+  \item Everything else: within noise.
+\end{itemize}
+
+\subsection{Quality of the remembered beliefs}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \textbf{v1} & \textbf{v2 (no selection fix)} & \textbf{v2 (full)} \\
+\midrule
+Precision (share of shown beliefs that are true)    & 0.84 & 0.96 & \best{1.00} \\
+Coverage (relevant facts that reach the model)      & 0.67 & 0.86 & \best{0.94} \\
+Brier score (confidence error; lower is better)     & 0.136 & 0.032 & \best{0.001} \\
+Other-system statements correctly ignored           & ---  & 18/18 & 18/18 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{What this means}
+
+\begin{enumerate}
+  \item \textbf{v2 fixes v1's two weaknesses} and keeps its strength on contradictions. Its beliefs are
+        almost always correct, and its confidence values match reality.
+  \item \textbf{The selection fix is the largest single gain} on vague statements (D1: $0.08 \rightarrow 0.92$).
+  \item \textbf{Part of that gain is not about memory.} The same tie problem also hurts transcript: with a
+        simple ``newest model wins'' rule, transcript rose from 0.00 to 0.58 on D1. v2 still did
+        better (0.92). The confirmatory run includes this stronger transcript variant, for a fair comparison.
+  \item \textbf{The selection fix can amplify mistakes:} it trusts whatever beliefs exist. It is only safe
+        together with v2's scope check and verification.
+\end{enumerate}
+
+\paragraph{Still unsolved (for both BeliefDB and transcript).}
+\begin{itemize}
+  \item Rules about \emph{which object} in an action they apply to (e.g.\ ``nothing on top of a sealed
+        block'' vs.\ ``a sealed block cannot be stacked'').
+  \item Rules involving two properties (heavy blocks need a heavy-capable crane).
+\end{itemize}
+
+\section{Limitations and next steps}
+
+\begin{itemize}
+  \item \textbf{Small, tuned sample:} 6 runs per cell, on the same data used to build v2. Real effects are
+        probably smaller.
+  \item \textbf{Simple setting:} one synthetic domain, and a simulated user who always answers correctly.
+  \item \textbf{Outcome of the confirmatory run (400 runs, fresh scenarios):} v2 beat transcript on the two
+        contradiction scenarios ($+0.37$ and $+0.57$), was level on one vague scenario, worse on the other
+        ($-0.25$, not significant after correction) and worse on a correction scenario ($-0.38$). It was
+        non-inferior on three of four controls (one inconclusive). Details:
+        \texttt{experiments/v2\_final\_report.md}.
+\end{itemize}
+
+\vfill
+\noindent{\footnotesize Data: \texttt{experiments/results/dev-v2-main}, \texttt{dev-v2-select},
+\texttt{dev-v2-tiebreak}. Full tables: \texttt{experiments/results/dev\_v2\_report.md}.
+Status and reproduction: \texttt{experiments/v2\_final\_report.md}.}
+
+\end{document}

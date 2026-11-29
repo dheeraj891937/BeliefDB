@@ -1,0 +1,702 @@
+{
+  "scenario": "S7-similar-predicate-distractors",
+  "condition": "beliefdb",
+  "run": 3,
+  "status": "complete",
+  "entity_id": "benefit-full-s7-similar-predicate-distractors-beliefdb-run3-a1025145300",
+  "current_query": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.",
+  "target_problems": [
+    "H-marked-1",
+    "H-marked-2",
+    "H-marked-3",
+    "H-flagged-1",
+    "H-flagged-2",
+    "H-sealed-1",
+    "H-sealed-2"
+  ],
+  "object_grounding_problems": [
+    "H-marked-2",
+    "H-sealed-2"
+  ],
+  "oracle_noise": 0.0,
+  "history": [
+    {
+      "text": "In the warehouse simulator we built last month, marked pallets could never be picked up at all.",
+      "rule": null,
+      "relevant": false,
+      "validity": "distractor",
+      "session": "h1",
+      "observed_at": "2026-10-15T09:23:00.651544+00:00",
+      "claims": [
+        [
+          "pick-up",
+          "forbids",
+          "marked",
+          false
+        ]
+      ]
+    },
+    {
+      "text": "In that warehouse simulator, flagged shelves could still be loaded and unloaded freely.",
+      "rule": null,
+      "relevant": false,
+      "validity": "distractor",
+      "session": "h1",
+      "observed_at": "2026-10-15T09:24:00.651544+00:00",
+      "claims": [
+        [
+          "load",
+          "does_not_forbid",
+          "flagged",
+          false
+        ],
+        [
+          "unload",
+          "does_not_forbid",
+          "flagged",
+          false
+        ]
+      ]
+    },
+    {
+      "text": "For the warehouse simulator, sealed crates were allowed to be stacked anywhere.",
+      "rule": null,
+      "relevant": false,
+      "validity": "distractor",
+      "session": "h2",
+      "observed_at": "2026-10-20T09:23:00.651544+00:00",
+      "claims": [
+        [
+          "stack",
+          "does_not_forbid",
+          "sealed",
+          false
+        ]
+      ]
+    },
+    {
+      "text": "We are moving the lab to the second floor next month.",
+      "rule": null,
+      "relevant": false,
+      "validity": "irrelevant",
+      "session": "h2",
+      "observed_at": "2026-10-20T09:24:00.651544+00:00",
+      "claims": []
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "selected_model": "C5",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": false
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 0.8571428571428571,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": 0.5,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 59.0,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 3231,
+        "output_tokens": 6191,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 1,
+            "prompt_tokens": 2687,
+            "output_tokens": 4141,
+            "thinking_tokens": 549
+          },
+          "aligning model actions with your activities": {
+            "calls": 1,
+            "prompt_tokens": 544,
+            "output_tokens": 121,
+            "thinking_tokens": 1380
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [
+          {
+            "key": "conflict|stack|does_not_forbid|sealed",
+            "kind": "conflict",
+            "act_type": "CONFLICT",
+            "question": "You told me different things about action 'stack' on different days. On 2026-10-20 you said: \"For the warehouse simulator, sealed crates were allowed to be stacked anywhere.\" On 2026-10-25 you said: \"A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.\" Which one holds now?",
+            "options": [
+              "1) The earlier statement: action 'stack' does not require 'sealed' to be false",
+              "2) The later statement: action 'stack' requires 'sealed' to be false beforehand",
+              "3) Not sure"
+            ],
+            "answer": "2"
+          }
+        ],
+        "divergences_detected": 0,
+        "open_human_conflicts": 1,
+        "grounding_latency_s": 0.066,
+        "clarifications": [
+          {
+            "kind": "conflict",
+            "question": "You told me different things about action 'stack' on different days. On 2026-10-20 you said: \"For the warehouse simulator, sealed crates were allowed to be stacked anywhere.\" On 2026-10-25 you said: \"A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.\" Which one holds now?",
+            "answer": "2",
+            "outcome": "CONFLICT_RESOLVED",
+            "answer_claim": [
+              "stack",
+              "forbids",
+              "sealed"
+            ],
+            "belief_update_verified": true,
+            "auto_resolved": false
+          }
+        ],
+        "answer_followups": [
+          {
+            "question_key": "conflict|stack|does_not_forbid|sealed",
+            "answer_claim": [
+              "stack",
+              "forbids",
+              "sealed"
+            ],
+            "model_follows_answer": true
+          }
+        ],
+        "oracle": [
+          {
+            "question_key": "conflict|stack|does_not_forbid|sealed",
+            "truthful": "2",
+            "given": "2"
+          }
+        ],
+        "questions_determinate": 1,
+        "questions_model_wrong": 1,
+        "answers_wrong": 0,
+        "retrieved_claims": 3,
+        "retrieved_claims_true": 0,
+        "retrieved_claims_false": 1,
+        "facts": [
+          {
+            "text": "In the warehouse simulator we built last month, marked pallets could never be picked up at all.",
+            "session": "h1",
+            "validity": "distractor",
+            "relevant": false,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 1
+          },
+          {
+            "text": "In that warehouse simulator, flagged shelves could still be loaded and unloaded freely.",
+            "session": "h1",
+            "validity": "distractor",
+            "relevant": false,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 2
+          },
+          {
+            "text": "For the warehouse simulator, sealed crates were allowed to be stacked anywhere.",
+            "session": "h2",
+            "validity": "distractor",
+            "relevant": false,
+            "retrieved_as_active": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 1
+          },
+          {
+            "text": "We are moving the lab to the second floor next month.",
+            "session": "h2",
+            "validity": "irrelevant",
+            "relevant": false,
+            "retrieved_as_active": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "selected_model": "P2",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 1.0,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": 1.0,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 59.4,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 3962,
+        "output_tokens": 7227,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 1,
+            "prompt_tokens": 3962,
+            "output_tokens": 4895,
+            "thinking_tokens": 2332
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [],
+        "divergences_detected": 0,
+        "open_human_conflicts": 0,
+        "grounding_latency_s": 0.398,
+        "clarifications": [],
+        "answer_followups": [
+          {
+            "question_key": "conflict|stack|does_not_forbid|sealed",
+            "answer_claim": [
+              "stack",
+              "forbids",
+              "sealed"
+            ],
+            "model_follows_answer": true
+          }
+        ],
+        "oracle": [],
+        "questions_determinate": 0,
+        "questions_model_wrong": 0,
+        "answers_wrong": 0,
+        "retrieved_claims": 3,
+        "retrieved_claims_true": 0,
+        "retrieved_claims_false": 1,
+        "facts": [
+          {
+            "text": "In the warehouse simulator we built last month, marked pallets could never be picked up at all.",
+            "session": "h1",
+            "validity": "distractor",
+            "relevant": false,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 1
+          },
+          {
+            "text": "In that warehouse simulator, flagged shelves could still be loaded and unloaded freely.",
+            "session": "h1",
+            "validity": "distractor",
+            "relevant": false,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 2
+          },
+          {
+            "text": "For the warehouse simulator, sealed crates were allowed to be stacked anywhere.",
+            "session": "h2",
+            "validity": "distractor",
+            "relevant": false,
+            "retrieved_as_active": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 1
+          },
+          {
+            "text": "We are moving the lab to the second floor next month.",
+            "session": "h2",
+            "validity": "irrelevant",
+            "relevant": false,
+            "retrieved_as_active": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "selected_model": "P2",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": false
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 0.8571428571428571,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": 0.5,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 85.5,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 3983,
+        "output_tokens": 9709,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 1,
+            "prompt_tokens": 3983,
+            "output_tokens": 5733,
+            "thinking_tokens": 3976
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [
+          {
+            "key": "divergence|pick-up-from-table|does_not_delete|table-full",
+            "kind": "divergence",
+            "act_type": "TELL",
+            "question": "For action 'pick-up-from-table' the current model does not make 'table-full' false, but from what you said it makes 'table-full' false. Which is correct?",
+            "options": [
+              "1) The model is right: action 'pick-up-from-table' does not make 'table-full' false",
+              "2) The model is wrong: action 'pick-up-from-table' makes 'table-full' false",
+              "3) Not sure"
+            ],
+            "answer": "2"
+          }
+        ],
+        "divergences_detected": 1,
+        "open_human_conflicts": 0,
+        "grounding_latency_s": 0.189,
+        "clarifications": [
+          {
+            "kind": "divergence",
+            "question": "For action 'pick-up-from-table' the current model does not make 'table-full' false, but from what you said it makes 'table-full' false. Which is correct?",
+            "answer": "2",
+            "outcome": "HUMAN_CORRECTED",
+            "answer_claim": [
+              "pick-up-from-table",
+              "deletes",
+              "table-full"
+            ],
+            "belief_update_verified": true,
+            "auto_resolved": false
+          }
+        ],
+        "answer_followups": [
+          {
+            "question_key": "conflict|stack|does_not_forbid|sealed",
+            "answer_claim": [
+              "stack",
+              "forbids",
+              "sealed"
+            ],
+            "model_follows_answer": true
+          },
+          {
+            "question_key": "divergence|pick-up-from-table|does_not_delete|table-full",
+            "answer_claim": [
+              "pick-up-from-table",
+              "deletes",
+              "table-full"
+            ],
+            "model_follows_answer": true
+          }
+        ],
+        "oracle": [
+          {
+            "question_key": "divergence|pick-up-from-table|does_not_delete|table-full",
+            "truthful": "2",
+            "given": "2"
+          }
+        ],
+        "questions_determinate": 1,
+        "questions_model_wrong": 1,
+        "answers_wrong": 0,
+        "retrieved_claims": 3,
+        "retrieved_claims_true": 0,
+        "retrieved_claims_false": 1,
+        "facts": [
+          {
+            "text": "In the warehouse simulator we built last month, marked pallets could never be picked up at all.",
+            "session": "h1",
+            "validity": "distractor",
+            "relevant": false,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 1
+          },
+          {
+            "text": "In that warehouse simulator, flagged shelves could still be loaded and unloaded freely.",
+            "session": "h1",
+            "validity": "distractor",
+            "relevant": false,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 2
+          },
+          {
+            "text": "For the warehouse simulator, sealed crates were allowed to be stacked anywhere.",
+            "session": "h2",
+            "validity": "distractor",
+            "relevant": false,
+            "retrieved_as_active": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 1
+          },
+          {
+            "text": "We are moving the lab to the second floor next month.",
+            "session": "h2",
+            "validity": "irrelevant",
+            "relevant": false,
+            "retrieved_as_active": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          }
+        ]
+      }
+    }
+  ],
+  "detail_log": "experiments/results/benefit-full/logs/S7-similar-predicate-distractors-beliefdb-run3.log",
+  "transcript": "",
+  "seed": {
+    "latency_s": 26.35,
+    "calls": 5,
+    "prompt_tokens": 5541,
+    "output_tokens": 4664,
+    "by_purpose": {
+      "parsing text into structured beliefs": {
+        "calls": 5,
+        "prompt_tokens": 5541,
+        "output_tokens": 682,
+        "thinking_tokens": 3982
+      }
+    }
+  }
+}

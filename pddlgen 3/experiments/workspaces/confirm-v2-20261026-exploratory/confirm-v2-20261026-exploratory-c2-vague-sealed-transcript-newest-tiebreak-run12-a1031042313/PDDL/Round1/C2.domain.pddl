@@ -1,0 +1,53 @@
+(define (domain blocksworld-crane-c2)
+  (:requirements :strips :typing :negative-preconditions)
+  (:types block table crane - object)
+  (:predicates
+    (clear ?x - block)
+    (on ?x1 - block ?x2 - block)
+    (ontable ?x1 - block ?x2 - table)
+    (handempty ?c - crane)
+    (holding ?c - crane ?b - block)
+    (heavy ?b - block)
+    (heavy-capable ?c - crane)
+    (marked ?b - block)
+    (flagged ?t - table)
+    (table-full ?t - table)
+    (sealed ?b - block)
+  )
+
+  (:action pickup
+    :parameters (?c - crane ?b - block ?t - table)
+    :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (heavy ?b)) (not (flagged ?t)))
+    :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (not (clear ?b)) (holding ?c ?b) (not (table-full ?t)))
+  )
+
+  (:action pickup-heavy
+    :parameters (?c - crane ?b - block ?t - table)
+    :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (heavy ?b) (heavy-capable ?c) (not (flagged ?t)))
+    :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (not (clear ?b)) (holding ?c ?b) (not (table-full ?t)))
+  )
+
+  (:action putdown
+    :parameters (?c - crane ?b - block ?t - table)
+    :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t)))
+    :effect (and (handempty ?c) (not (holding ?c ?b)) (clear ?b) (ontable ?b ?t))
+  )
+
+  (:action stack
+    :parameters (?c - crane ?b1 - block ?b2 - block)
+    :precondition (and (holding ?c ?b1) (clear ?b2) (not (marked ?b2)) (not (sealed ?b2)))
+    :effect (and (handempty ?c) (not (holding ?c ?b1)) (clear ?b1) (not (clear ?b2)) (on ?b1 ?b2))
+  )
+
+  (:action unstack
+    :parameters (?c - crane ?b1 - block ?b2 - block)
+    :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (not (heavy ?b1)))
+    :effect (and (not (handempty ?c)) (holding ?c ?b1) (clear ?b2) (not (clear ?b1)) (not (on ?b1 ?b2)))
+  )
+
+  (:action unstack-heavy
+    :parameters (?c - crane ?b1 - block ?b2 - block)
+    :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (heavy ?b1) (heavy-capable ?c))
+    :effect (and (not (handempty ?c)) (holding ?c ?b1) (clear ?b2) (not (clear ?b1)) (not (on ?b1 ?b2)))
+  )
+)

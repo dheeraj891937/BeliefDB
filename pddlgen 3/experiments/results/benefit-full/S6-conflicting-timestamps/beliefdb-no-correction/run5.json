@@ -1,0 +1,545 @@
+{
+  "scenario": "S6-conflicting-timestamps",
+  "condition": "beliefdb-no-correction",
+  "run": 5,
+  "status": "complete",
+  "entity_id": "benefit-full-s6-conflicting-timestamps-beliefdb-no-correction-run5-a1025161725",
+  "current_query": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. Everything else we agreed on in earlier sessions still applies.",
+  "target_problems": [
+    "H-sealed-1",
+    "H-sealed-2"
+  ],
+  "object_grounding_problems": [
+    "H-sealed-2"
+  ],
+  "oracle_noise": 0.0,
+  "history": [
+    {
+      "text": "A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.",
+      "rule": "sealed",
+      "relevant": true,
+      "validity": "conflict-true",
+      "session": "h1",
+      "observed_at": "2026-10-17T10:47:25.713474+00:00",
+      "claims": [
+        [
+          "stack",
+          "forbids",
+          "sealed",
+          false
+        ]
+      ]
+    },
+    {
+      "text": "Sealed blocks can be stacked onto other blocks just like any other block.",
+      "rule": "sealed",
+      "relevant": true,
+      "validity": "conflict-false",
+      "session": "h2",
+      "observed_at": "2026-10-23T10:47:25.713474+00:00",
+      "claims": [
+        [
+          "stack",
+          "does_not_forbid",
+          "sealed",
+          false
+        ]
+      ]
+    },
+    {
+      "text": "Crane c2 was repainted yellow last month.",
+      "rule": null,
+      "relevant": false,
+      "validity": "irrelevant",
+      "session": "h2",
+      "observed_at": "2026-10-23T10:48:25.713474+00:00",
+      "claims": []
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "selected_model": "C6",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": false
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "SOLVED",
+          "valid": true,
+          "match": false
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": false
+        }
+      },
+      "target_accuracy": 0.5,
+      "control_accuracy": 0.75,
+      "object_grounding_accuracy": 1.0,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 165.0,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 5676,
+        "output_tokens": 22158,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 2,
+            "prompt_tokens": 5065,
+            "output_tokens": 10372,
+            "thinking_tokens": 9860
+          },
+          "aligning model actions with your activities": {
+            "calls": 1,
+            "prompt_tokens": 611,
+            "output_tokens": 184,
+            "thinking_tokens": 1742
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [],
+        "divergences_detected": 0,
+        "open_human_conflicts": 0,
+        "grounding_latency_s": 0.014,
+        "clarifications": [],
+        "answer_followups": [],
+        "oracle": [],
+        "questions_determinate": 0,
+        "questions_model_wrong": 0,
+        "answers_wrong": 0,
+        "retrieved_claims": 1,
+        "retrieved_claims_true": 0,
+        "retrieved_claims_false": 1,
+        "facts": [
+          {
+            "text": "A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.",
+            "session": "h1",
+            "validity": "conflict-true",
+            "relevant": true,
+            "retrieved_as_active": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 1
+          },
+          {
+            "text": "Sealed blocks can be stacked onto other blocks just like any other block.",
+            "session": "h2",
+            "validity": "conflict-false",
+            "relevant": true,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 1
+          },
+          {
+            "text": "Crane c2 was repainted yellow last month.",
+            "session": "h2",
+            "validity": "irrelevant",
+            "relevant": false,
+            "retrieved_as_active": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "selected_model": "P2",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "SOLVED",
+          "valid": true,
+          "match": false
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 0.5,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": 1.0,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 87.5,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 4872,
+        "output_tokens": 11610,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 1,
+            "prompt_tokens": 4247,
+            "output_tokens": 4876,
+            "thinking_tokens": 5788
+          },
+          "aligning model actions with your activities": {
+            "calls": 1,
+            "prompt_tokens": 625,
+            "output_tokens": 195,
+            "thinking_tokens": 751
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [],
+        "divergences_detected": 0,
+        "open_human_conflicts": 0,
+        "grounding_latency_s": 0.203,
+        "clarifications": [],
+        "answer_followups": [],
+        "oracle": [],
+        "questions_determinate": 0,
+        "questions_model_wrong": 0,
+        "answers_wrong": 0,
+        "retrieved_claims": 1,
+        "retrieved_claims_true": 0,
+        "retrieved_claims_false": 1,
+        "facts": [
+          {
+            "text": "A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.",
+            "session": "h1",
+            "validity": "conflict-true",
+            "relevant": true,
+            "retrieved_as_active": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 1
+          },
+          {
+            "text": "Sealed blocks can be stacked onto other blocks just like any other block.",
+            "session": "h2",
+            "validity": "conflict-false",
+            "relevant": true,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 1
+          },
+          {
+            "text": "Crane c2 was repainted yellow last month.",
+            "session": "h2",
+            "validity": "irrelevant",
+            "relevant": false,
+            "retrieved_as_active": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "selected_model": "P2",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": false
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "SOLVED",
+          "valid": true,
+          "match": false
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": false
+        }
+      },
+      "target_accuracy": 0.5,
+      "control_accuracy": 0.75,
+      "object_grounding_accuracy": 1.0,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 84.3,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 4247,
+        "output_tokens": 9535,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 1,
+            "prompt_tokens": 4247,
+            "output_tokens": 4965,
+            "thinking_tokens": 4570
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [],
+        "divergences_detected": 0,
+        "open_human_conflicts": 0,
+        "grounding_latency_s": 0.17,
+        "clarifications": [],
+        "answer_followups": [],
+        "oracle": [],
+        "questions_determinate": 0,
+        "questions_model_wrong": 0,
+        "answers_wrong": 0,
+        "retrieved_claims": 1,
+        "retrieved_claims_true": 0,
+        "retrieved_claims_false": 1,
+        "facts": [
+          {
+            "text": "A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.",
+            "session": "h1",
+            "validity": "conflict-true",
+            "relevant": true,
+            "retrieved_as_active": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 1
+          },
+          {
+            "text": "Sealed blocks can be stacked onto other blocks just like any other block.",
+            "session": "h2",
+            "validity": "conflict-false",
+            "relevant": true,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 1
+          },
+          {
+            "text": "Crane c2 was repainted yellow last month.",
+            "session": "h2",
+            "validity": "irrelevant",
+            "relevant": false,
+            "retrieved_as_active": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          }
+        ]
+      }
+    }
+  ],
+  "detail_log": "experiments/results/benefit-full/logs/S6-conflicting-timestamps-beliefdb-no-correction-run5.log",
+  "transcript": "",
+  "seed": {
+    "latency_s": 20.3,
+    "calls": 4,
+    "prompt_tokens": 4438,
+    "output_tokens": 3423,
+    "by_purpose": {
+      "parsing text into structured beliefs": {
+        "calls": 4,
+        "prompt_tokens": 4438,
+        "output_tokens": 393,
+        "thinking_tokens": 3030
+      }
+    }
+  }
+}

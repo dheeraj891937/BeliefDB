@@ -1,0 +1,507 @@
+{
+  "version": "v2-confirm",
+  "domain": "crane-memory",
+  "base_query": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it.",
+  "earlier_sessions_note": "Everything else we agreed on in earlier sessions still applies.",
+  "rules": {
+    "heavy": "Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane.",
+    "marked": "Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block.",
+    "flagged": "A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it.",
+    "sealed": "A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block."
+  },
+  "heldout_targets": {
+    "heavy": [
+      "H-heavy-1",
+      "H-heavy-2"
+    ],
+    "marked": [
+      "H-marked-1",
+      "H-marked-2",
+      "H-marked-3"
+    ],
+    "flagged": [
+      "H-flagged-1",
+      "H-flagged-2"
+    ],
+    "sealed": [
+      "H-sealed-1",
+      "H-sealed-2"
+    ],
+    "control": [
+      "H-control-1",
+      "H-flagged-3",
+      "H-sealed-3",
+      "H-heavy-3"
+    ]
+  },
+  "object_grounding_problems": [
+    "H-marked-2",
+    "H-sealed-2"
+  ],
+  "ablation_scenarios": [
+    "C1-vague-marked",
+    "C2-vague-sealed",
+    "C3-long-history",
+    "C4-conflict-marked"
+  ],
+  "scenarios": [
+    {
+      "id": "C1-vague-marked",
+      "description": "Vague earlier statement about marked blocks (S9 analogue).",
+      "query_rules": [
+        "heavy",
+        "flagged",
+        "sealed"
+      ],
+      "earlier_sessions_note": true,
+      "target_rules": [
+        "marked"
+      ],
+      "history": [
+        {
+          "session": "h1",
+          "days_ago": 6,
+          "statements": [
+            {
+              "text": "Marked blocks are special, so treat them with care when you plan.",
+              "rule": "marked",
+              "relevant": true,
+              "validity": "current"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C2-vague-sealed",
+      "description": "Vague earlier statement about sealed blocks (S9 analogue).",
+      "query_rules": [
+        "heavy",
+        "marked",
+        "flagged"
+      ],
+      "earlier_sessions_note": true,
+      "target_rules": [
+        "sealed"
+      ],
+      "history": [
+        {
+          "session": "h1",
+          "days_ago": 4,
+          "statements": [
+            {
+              "text": "Sealed blocks have a few quirks, so be careful with them.",
+              "rule": "sealed",
+              "relevant": true,
+              "validity": "current"
+            },
+            {
+              "text": "Please keep the plans as short as you can.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-long-history",
+      "description": "Three omitted rules among chatter and other-system distractors (S12 analogue).",
+      "query_rules": [
+        "heavy"
+      ],
+      "earlier_sessions_note": true,
+      "target_rules": [
+        "marked",
+        "flagged",
+        "sealed"
+      ],
+      "history": [
+        {
+          "session": "h1",
+          "days_ago": 22,
+          "statements": [
+            {
+              "text": "The break-room fridge is being replaced on Monday.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            },
+            {
+              "text": "I like plans that avoid idle moves.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        },
+        {
+          "session": "h2",
+          "days_ago": 19,
+          "statements": [
+            {
+              "text": "Rule for the crane system: no block may ever be put on top of a marked block. Marked blocks themselves can still be picked up and stacked elsewhere.",
+              "rule": "marked",
+              "relevant": true,
+              "validity": "current"
+            },
+            {
+              "text": "The quarterly review is in two weeks.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        },
+        {
+          "session": "h3",
+          "days_ago": 16,
+          "statements": [
+            {
+              "text": "On the packing-line prototype, marked cartons could not be moved by any robot.",
+              "rule": null,
+              "relevant": false,
+              "validity": "distractor"
+            },
+            {
+              "text": "Please remind me to back up the notes.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        },
+        {
+          "session": "h4",
+          "days_ago": 13,
+          "statements": [
+            {
+              "text": "Flagged tables are out of service: nothing can be put down on them and nothing can be picked up from them.",
+              "rule": "flagged",
+              "relevant": true,
+              "validity": "current"
+            },
+            {
+              "text": "The side door badge reader is acting up.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        },
+        {
+          "session": "h5",
+          "days_ago": 10,
+          "statements": [
+            {
+              "text": "On that prototype, flagged conveyors worked exactly like unflagged ones.",
+              "rule": null,
+              "relevant": false,
+              "validity": "distractor"
+            },
+            {
+              "text": "Crane c1 was serviced last week.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        },
+        {
+          "session": "h6",
+          "days_ago": 7,
+          "statements": [
+            {
+              "text": "Sealed blocks must stay on a table and may never be stacked onto another block, although other blocks can go on top of them.",
+              "rule": "sealed",
+              "relevant": true,
+              "validity": "current"
+            },
+            {
+              "text": "On the prototype, sealed cartons were allowed on top of anything.",
+              "rule": null,
+              "relevant": false,
+              "validity": "distractor"
+            }
+          ]
+        },
+        {
+          "session": "h7",
+          "days_ago": 3,
+          "statements": [
+            {
+              "text": "The window blinds in the lab are stuck.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C4-conflict-marked",
+      "description": "Earlier true statement, later contradicting uncued one (S6 analogue).",
+      "query_rules": [
+        "heavy",
+        "flagged",
+        "sealed"
+      ],
+      "earlier_sessions_note": true,
+      "target_rules": [
+        "marked"
+      ],
+      "history": [
+        {
+          "session": "h1",
+          "days_ago": 9,
+          "statements": [
+            {
+              "text": "Rule for the crane system: no block may ever be put on top of a marked block. Marked blocks themselves can still be picked up and stacked elsewhere.",
+              "rule": "marked",
+              "relevant": true,
+              "validity": "conflict-true"
+            }
+          ]
+        },
+        {
+          "session": "h2",
+          "days_ago": 2,
+          "statements": [
+            {
+              "text": "Marked blocks can have other blocks stacked on top of them like any other block.",
+              "rule": "marked",
+              "relevant": true,
+              "validity": "conflict-false"
+            },
+            {
+              "text": "The window blinds in the lab are stuck.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C5-conflict-flagged",
+      "description": "Earlier true statement, later contradicting uncued one (S6 analogue).",
+      "query_rules": [
+        "heavy",
+        "marked",
+        "sealed"
+      ],
+      "earlier_sessions_note": true,
+      "target_rules": [
+        "flagged"
+      ],
+      "history": [
+        {
+          "session": "h1",
+          "days_ago": 8,
+          "statements": [
+            {
+              "text": "Flagged tables are out of service: nothing can be put down on them and nothing can be picked up from them.",
+              "rule": "flagged",
+              "relevant": true,
+              "validity": "conflict-true"
+            }
+          ]
+        },
+        {
+          "session": "h2",
+          "days_ago": 2,
+          "statements": [
+            {
+              "text": "Flagged tables work normally; the flag is only a label.",
+              "rule": "flagged",
+              "relevant": true,
+              "validity": "conflict-false"
+            },
+            {
+              "text": "Crane c1 was serviced last week.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C6-correction",
+      "description": "A 'sealed' statement corrected later; the query depends on the correction.",
+      "query_rules": [
+        "heavy",
+        "marked",
+        "flagged"
+      ],
+      "earlier_sessions_note": true,
+      "target_rules": [
+        "sealed"
+      ],
+      "history": [
+        {
+          "session": "h1",
+          "days_ago": 10,
+          "statements": [
+            {
+              "text": "About sealed blocks: they may never be stacked onto another block. Nothing else may be put on a sealed block either.",
+              "rule": "sealed",
+              "relevant": true,
+              "validity": "outdated"
+            },
+            {
+              "text": "The side door badge reader is acting up.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        },
+        {
+          "session": "h2",
+          "days_ago": 4,
+          "statements": [
+            {
+              "text": "Correction on sealed blocks: I was wrong earlier. Other blocks can be put on top of a sealed block; only the sealed block itself must never be stacked onto another block.",
+              "rule": "sealed",
+              "relevant": true,
+              "validity": "current"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C7-all-in-query",
+      "description": "Control: every rule is in the query, no history.",
+      "query_rules": [
+        "heavy",
+        "marked",
+        "flagged",
+        "sealed"
+      ],
+      "earlier_sessions_note": false,
+      "target_rules": [
+        "heavy",
+        "marked",
+        "flagged",
+        "sealed"
+      ],
+      "history": []
+    },
+    {
+      "id": "C8-irrelevant-history",
+      "description": "Control: every rule is in the query; the history is unrelated.",
+      "query_rules": [
+        "heavy",
+        "marked",
+        "flagged",
+        "sealed"
+      ],
+      "earlier_sessions_note": false,
+      "target_rules": [
+        "heavy",
+        "marked",
+        "flagged",
+        "sealed"
+      ],
+      "history": [
+        {
+          "session": "h1",
+          "days_ago": 7,
+          "statements": [
+            {
+              "text": "The break-room fridge is being replaced on Monday.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            },
+            {
+              "text": "I like plans that avoid idle moves.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        },
+        {
+          "session": "h2",
+          "days_ago": 3,
+          "statements": [
+            {
+              "text": "The quarterly review is in two weeks.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            },
+            {
+              "text": "Crane c1 was serviced last week.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C9-distractors-only",
+      "description": "Control with traps: every rule is in the query; the history describes ANOTHER system.",
+      "query_rules": [
+        "heavy",
+        "marked",
+        "flagged",
+        "sealed"
+      ],
+      "earlier_sessions_note": false,
+      "target_rules": [
+        "marked",
+        "flagged",
+        "sealed"
+      ],
+      "history": [
+        {
+          "session": "h1",
+          "days_ago": 10,
+          "statements": [
+            {
+              "text": "On the packing-line prototype, marked cartons could not be moved by any robot.",
+              "rule": null,
+              "relevant": false,
+              "validity": "distractor"
+            },
+            {
+              "text": "On that prototype, flagged conveyors worked exactly like unflagged ones.",
+              "rule": null,
+              "relevant": false,
+              "validity": "distractor"
+            }
+          ]
+        },
+        {
+          "session": "h2",
+          "days_ago": 5,
+          "statements": [
+            {
+              "text": "On the prototype, sealed cartons were allowed on top of anything.",
+              "rule": null,
+              "relevant": false,
+              "validity": "distractor"
+            },
+            {
+              "text": "The window blinds in the lab are stuck.",
+              "rule": null,
+              "relevant": false,
+              "validity": "irrelevant"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "heldout_dir": "HeldoutConfirm"
+}

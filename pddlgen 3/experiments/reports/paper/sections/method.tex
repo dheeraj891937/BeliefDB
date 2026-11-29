@@ -1,0 +1,55 @@
+\section{Method}
+\label{sec:method}
+
+\subsection{Task and setting}
+Each \emph{run} has three rounds. In every round Gemini (\texttt{gemini-3.6-flash}, Vertex AI) writes six candidate
+PDDL domains; from round two the two best models of the previous round (the \emph{parents}) compete as well.
+Candidates are ranked by how many of 16 \emph{selection problems} they solve correctly according to Fast Downward,
+and the two best are kept. The final model is scored on 13 \emph{held-out problems} that the system never sees.
+The domain (cranes moving blocks between tables) has four hidden rules: \emph{heavy}, \emph{marked}, \emph{flagged}
+and \emph{sealed}. The selection problems are built so that they cannot distinguish any rule from its wrong variants,
+so a rule can only be learned from what the user said. Some rules are stated only in earlier sessions.
+
+\subsection{Memory conditions}
+\begin{itemize}[nosep]
+  \item \textbf{Transcript:} the dated earlier statements, verbatim, in the prompt.
+  \item \textbf{\vone{}:} each statement becomes claims $(\text{activity},\text{relation},\text{predicate})$, e.g.
+        $(\text{stack},\text{forbids},\text{marked})$, stored with time, source and confidence.
+        The model chosen each round is converted to the same form, differences become clarification questions
+        (at most three per round) answered by a deterministic simulated user, and an explicit correction replaces
+        the belief it contradicts.
+  \item \textbf{\vtwo{}:} \vone{} plus the seven switches in Table~\ref{tab:switches}.
+\end{itemize}
+
+\begin{table}[h]
+\centering\small
+\caption{The seven switches of \vtwo{} and the diagnosed weakness each addresses.}
+\label{tab:switches}
+\begin{tabular}{@{}p{2.1cm}p{5.1cm}p{6.6cm}@{}}
+\toprule
+\textbf{Switch} & \textbf{\vone{} weakness} & \textbf{\vtwo{} behaviour} \\
+\midrule
+Hybrid   & A vague statement produced no belief and vanished & Show it to the generator verbatim \\
+Scope    & Statements about \emph{another} system became rules & Label each statement (this domain / other system / unrelated / unclear); never store the middle two \\
+Vague    & Never asked what a vague statement meant & Ask which of the model's actions it restricts \\
+Verify   & Wrong beliefs the model had copied were never questioned & Ask yes/no on unconfirmed beliefs the model holds \\
+Revision & A confirmation could be stored as a second, conflicting belief & A confirmation replaces the belief it contradicts \\
+Calibrate& Confidence was an unchecked guess & Fixed values measured on development data \\
+Select   & Knowledge learned after round one was discarded & Belief-aware tie-break (below) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Belief-aware selection}
+\label{sec:select}
+The selection problems cannot tell good models apart, so many candidates tie. The original rule broke ties
+toward the preserved parents, so a model produced \emph{after} a clarification answer could never win: in
+development, only 3 of 36 transcript runs ended with a model newer than round one.
+\textsc{Select} changes only the tie-break. For each tied model $m$ we convert its PDDL to claims and score it against the user's active beliefs
+$b$ with confidence $c_b$:
+\begin{equation}
+  \operatorname{score}(m) \;=\; \sum_{b} c_b \cdot s_m(b), \qquad
+  s_m(b) = \begin{cases} +1 & m \text{ implies } b\\ -1 & m \text{ implies the opposite of } b\\ 0 & \text{otherwise.}\end{cases}
+\end{equation}
+The highest score wins; a model that solves fewer selection problems can never win. With the switch off,
+selection is identical to \vone{}, which we test against the archived \vone{} code.

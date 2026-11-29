@@ -1,0 +1,53 @@
+(define (domain crane-blocks-c5)
+  (:requirements :strips :typing :negative-preconditions)
+  (:types block table crane - object)
+  (:predicates
+    (clear ?x - object)
+    (flagged ?x - object)
+    (handempty ?x - object)
+    (heavy ?x - object)
+    (heavy-capable ?x - object)
+    (marked ?x - object)
+    (on ?x1 ?x2 - object)
+    (ontable ?x1 ?x2 - object)
+    (sealed ?x - object)
+    (table-full ?x - object)
+    (holding ?c - crane ?b - block)
+  )
+
+  (:action pickup-table
+    :parameters (?c - crane ?b - block ?t - table)
+    :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (heavy ?b)))
+    :effect (and (not (handempty ?c)) (not (clear ?b)) (not (ontable ?b ?t)) (holding ?c ?b))
+  )
+
+  (:action pickup-table-heavy
+    :parameters (?c - crane ?b - block ?t - table)
+    :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c))
+    :effect (and (not (handempty ?c)) (not (clear ?b)) (not (ontable ?b ?t)) (holding ?c ?b))
+  )
+
+  (:action putdown-table
+    :parameters (?c - crane ?b - block ?t - table)
+    :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t)))
+    :effect (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (holding ?c ?b)))
+  )
+
+  (:action unstack
+    :parameters (?c - crane ?b - block ?below - block)
+    :precondition (and (handempty ?c) (clear ?b) (on ?b ?below) (not (heavy ?b)))
+    :effect (and (not (handempty ?c)) (not (clear ?b)) (not (on ?b ?below)) (clear ?below) (holding ?c ?b))
+  )
+
+  (:action unstack-heavy
+    :parameters (?c - crane ?b - block ?below - block)
+    :precondition (and (handempty ?c) (clear ?b) (on ?b ?below) (heavy ?b) (heavy-capable ?c))
+    :effect (and (not (handempty ?c)) (not (clear ?b)) (not (on ?b ?below)) (clear ?below) (holding ?c ?b))
+  )
+
+  (:action stack
+    :parameters (?c - crane ?b - block ?below - block)
+    :precondition (and (holding ?c ?b) (clear ?below) (not (marked ?below)))
+    :effect (and (handempty ?c) (clear ?b) (on ?b ?below) (not (clear ?below)) (not (holding ?c ?b)))
+  )
+)

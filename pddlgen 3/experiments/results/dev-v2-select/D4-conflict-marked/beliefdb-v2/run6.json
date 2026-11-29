@@ -1,0 +1,113 @@
+{
+  "scenario": "D4-conflict-marked",
+  "condition": "beliefdb-v2",
+  "run": 6,
+  "status": "failed",
+  "entity_id": "dev-v2-select-d4-conflict-marked-beliefdb-v2-run6-a1026031423",
+  "current_query": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block. Everything else we agreed on in earlier sessions still applies.",
+  "target_problems": [
+    "H-marked-1",
+    "H-marked-2",
+    "H-marked-3"
+  ],
+  "object_grounding_problems": [
+    "H-marked-2"
+  ],
+  "oracle_noise": 0.0,
+  "history": [
+    {
+      "text": "Rule for the crane system: no block may ever be put on top of a marked block. Marked blocks themselves can still be picked up and stacked elsewhere.",
+      "rule": "marked",
+      "relevant": true,
+      "validity": "conflict-true",
+      "session": "h1",
+      "observed_at": "2026-10-17T21:44:23.909213+00:00",
+      "claims": [
+        [
+          "stack",
+          "forbids",
+          "marked",
+          false
+        ]
+      ],
+      "analysis": {
+        "scope": "this_domain",
+        "domain_relevant": true,
+        "status": "structured",
+        "claims_extracted": [
+          [
+            "stack",
+            "forbids",
+            "marked",
+            1.0,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "text": "Marked blocks can have other blocks stacked on top of them like any other block.",
+      "rule": "marked",
+      "relevant": true,
+      "validity": "conflict-false",
+      "session": "h2",
+      "observed_at": "2026-10-23T21:44:23.909213+00:00",
+      "claims": [
+        [
+          "stack",
+          "does_not_forbid",
+          "marked",
+          false
+        ]
+      ],
+      "analysis": {
+        "scope": "this_domain",
+        "domain_relevant": true,
+        "status": "structured",
+        "claims_extracted": [
+          [
+            "stack",
+            "does_not_forbid",
+            "marked",
+            1.0,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "text": "Crane c2 got a new gripper last month.",
+      "rule": null,
+      "relevant": false,
+      "validity": "irrelevant",
+      "session": "h2",
+      "observed_at": "2026-10-23T21:45:23.909213+00:00",
+      "claims": [],
+      "analysis": {
+        "scope": "unrelated",
+        "domain_relevant": false,
+        "status": "out_of_scope",
+        "claims_extracted": []
+      }
+    }
+  ],
+  "rounds": [],
+  "detail_log": "experiments/results/dev-v2-select/logs/D4-conflict-marked-beliefdb-v2-run6.log",
+  "transcript": "",
+  "seed": {
+    "latency_s": 25.41,
+    "calls": 4,
+    "prompt_tokens": 5869,
+    "output_tokens": 4095,
+    "by_purpose": {
+      "analysing a statement": {
+        "calls": 4,
+        "prompt_tokens": 5869,
+        "output_tokens": 568,
+        "thinking_tokens": 3527
+      }
+    }
+  },
+  "error": "RuntimeError: Gemini did not produce a locally valid 6-domain batch after 3 attempts for domain 'dev-v2-select-d4-conflict-marked-beliefdb-v2-run6-a1026031423'. See LOGS/Round1_attempt*.json under Domains/dev-v2-select-d4-conflict-marked-beliefdb-v2-run6-a1026031423/. Last validation errors: C1: Action pick-up-light-from-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C1: Action pick-up-heavy-from-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C1: Action unstack-light uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C1: Action unstack-heavy uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C1: Action put-down-on-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C1: Action stack uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C2: Action pick-up-light-from-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C2: Action pick-up-heavy-from-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C2: Action unstack-light uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C2: Action unstack-heavy uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C2: Action put-down-on-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C2: Action stack uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C3: Action pick-up-light-from-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C3: Action pick-up-heavy-from-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C3: Action unstack-light uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C3: Action unstack-heavy uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C3: Action put-down-on-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C3: Action stack uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C4: Action pick-up-light-from-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C4: Action pick-up-heavy-from-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C4: Action unstack-light uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C4: Action unstack-heavy uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C4: Action put-down-on-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C4: Action stack-light uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C4: Action stack-heavy uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C5: Action pick-up-light-from-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C5: Action pick-up-heavy-from-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C5: Action unstack-light uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C5: Action unstack-heavy uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C5: Action put-down-on-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C5: Action stack uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C6: Action pick-up-light-from-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C6: Action pick-up-heavy-from-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C6: Action unstack-light uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C6: Action unstack-heavy uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C6: Action put-down-on-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C6: Action stack uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed).",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/dheeraj/Documents/Dheeraj/New folder/UGRC/pddlgen 3/memory_experiment.py\", line 377, in run_one\n    pipeline.record_human_statement(paths, project, parser, query, source_label=\"current-query\")\n                        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/dheeraj/Documents/Dheeraj/New folder/UGRC/pddlgen 3/main.py\", line 811, in run_round\n        accuracy_module.SELECTION_TIEBREAK = _selection_tiebreak(paths, project)\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<8 lines>...\n        user_feedback=user_feedback,\n    \n  File \"/home/dheeraj/Documents/Dheeraj/New folder/UGRC/pddlgen 3/round_generator.py\", line 87, in generate_and_store_round\n    raise RuntimeError(\n    ...<4 lines>...\n    )\nRuntimeError: Gemini did not produce a locally valid 6-domain batch after 3 attempts for domain 'dev-v2-select-d4-conflict-marked-beliefdb-v2-run6-a1026031423'. See LOGS/Round1_attempt*.json under Domains/dev-v2-select-d4-conflict-marked-beliefdb-v2-run6-a1026031423/. Last validation errors: C1: Action pick-up-light-from-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C1: Action pick-up-heavy-from-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C1: Action unstack-light uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C1: Action unstack-heavy uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C1: Action put-down-on-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C1: Action stack uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C2: Action pick-up-light-from-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C2: Action pick-up-heavy-from-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C2: Action unstack-light uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C2: Action unstack-heavy uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C2: Action put-down-on-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C2: Action stack uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C3: Action pick-up-light-from-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C3: Action pick-up-heavy-from-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C3: Action unstack-light uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C3: Action unstack-heavy uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C3: Action put-down-on-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C3: Action stack uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C4: Action pick-up-light-from-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C4: Action pick-up-heavy-from-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C4: Action unstack-light uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C4: Action unstack-heavy uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C4: Action put-down-on-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C4: Action stack-light uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C4: Action stack-heavy uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C5: Action pick-up-light-from-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C5: Action pick-up-heavy-from-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C5: Action unstack-light uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C5: Action unstack-heavy uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C5: Action put-down-on-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C5: Action stack uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C6: Action pick-up-light-from-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C6: Action pick-up-heavy-from-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C6: Action unstack-light uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C6: Action unstack-heavy uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C6: Action put-down-on-table uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed). | C6: Action stack uses unknown keyword :preconditions (only :parameters, :precondition and :effect are allowed).\n"
+}

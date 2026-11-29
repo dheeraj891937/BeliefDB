@@ -1,0 +1,27 @@
+\section{Introduction}
+\label{sec:intro}
+
+LLMs can turn a plain-language description into a PDDL domain model that a classical planner can use
+\citep{guan2023leveraging}. In real use, a user states rules over many sessions (``nothing may be stacked on a
+marked block'', said days ago), and the current request leaves them out. The system must \emph{remember} them.
+
+The simplest memory is the \textbf{transcript}: put the earlier conversation in the prompt. It keeps the
+user's exact words but offers no help when the user contradicts themselves, when statements are about a different system,
+or when the history is long. A structured alternative is \bdb{}, which stores each statement as a belief
+(activity, relation, predicate) with a time, source and confidence, and asks the user to resolve problems.
+Is structure worth it?
+
+We make three contributions:
+\begin{itemize}[nosep]
+  \item \textbf{A controlled comparison} of transcript, \vone{} and \vtwo{} on a hidden-rule planning task,
+        with a deterministic simulated user and ground truth from a planner.
+  \item \textbf{\vtwo{}}, seven switchable fixes for weaknesses diagnosed in an earlier study, including a
+        selection tie-break that stops later knowledge from being discarded.
+  \item \textbf{An honest result:} a pre-registered, independently verified experiment (400 runs) showing where
+        \bdb{} helps, where it does not, and why development results did not carry over.
+\end{itemize}
+
+\paragraph{Main findings.}
+\bdb{} wins clearly when statements contradict each other, and its beliefs are more accurate and better calibrated.
+It does not beat the transcript on vague statements and is worse on rules tied to a specific object.
+\bdb{} is therefore \emph{not} generally better than keeping the transcript.

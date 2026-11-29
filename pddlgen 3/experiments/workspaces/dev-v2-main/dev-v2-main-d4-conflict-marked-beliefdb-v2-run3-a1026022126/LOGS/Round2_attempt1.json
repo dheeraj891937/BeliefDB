@@ -1,0 +1,92 @@
+{
+  "attempt": 1,
+  "timestamp_utc": "2026-10-25T20:54:51.774148+00:00",
+  "api": {
+    "model": "gemini-3.6-flash",
+    "finish_reason": null,
+    "usage": {
+      "prompt_token_count": 3546,
+      "candidates_token_count": 4477,
+      "total_token_count": 12918
+    }
+  },
+  "validation_feedback": [
+    "Candidates C1, C6 are textually identical after normalizing comments, whitespace, and domain names."
+  ],
+  "candidate_checks": [
+    {
+      "label": "C1",
+      "domain_name": "blocksworld-c1",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C2",
+      "domain_name": "blocksworld-c2",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C3",
+      "domain_name": "blocksworld-c3",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C4",
+      "domain_name": "blocksworld-c4",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C5",
+      "domain_name": "blocksworld-c5",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C6",
+      "domain_name": "blocksworld-c6",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "label": "C1",
+      "pddl_domain": "(define (domain blocksworld-c1) (:requirements :strips :typing :negative-preconditions) (:types crane block table - object) (:predicates (clear ?x - object) (flagged ?x - table) (handempty ?c - crane) (heavy ?b - block) (heavy-capable ?c - crane) (marked ?x - block) (on ?b1 - block ?b2 - block) (ontable ?b - block ?t - table) (sealed ?b - block) (table-full ?t - table) (holding ?c - crane ?b - block)) (:action pickup-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)) (not (table-full ?t)))) (:action pickup-table-heavy :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (heavy-capable ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (heavy ?b)) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)) (not (table-full ?t)))) (:action pickup-block :parameters (?c - crane ?b - block ?below - block) :precondition (and (handempty ?c) (clear ?b) (on ?b ?below) (not (heavy ?b))) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (on ?b ?below)) (clear ?below))) (:action pickup-block-heavy :parameters (?c - crane ?b - block ?below - block) :precondition (and (handempty ?c) (heavy-capable ?c) (clear ?b) (on ?b ?below) (heavy ?b)) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (on ?b ?below)) (clear ?below))) (:action putdown-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (table-full ?t))) (:action stack :parameters (?c - crane ?b - block ?below - block) :precondition (and (holding ?c ?b) (clear ?below) (not (sealed ?b)) (not (marked ?below))) :effect (and (handempty ?c) (not (holding ?c ?b)) (on ?b ?below) (not (clear ?below)))))",
+      "description": "This candidate assumes strict single-block table capacity where putting a block on a table fills it and picking a block up frees space. Lifting operations are explicitly separated for heavy versus light blocks to strictly follow non-disjunctive rules, ensuring heavy blocks require heavy-capable cranes. Sealed blocks can be picked up from tables but cannot be stacked onto other blocks, while marked blocks cannot have anything stacked on top of them."
+    },
+    {
+      "label": "C2",
+      "pddl_domain": "(define (domain blocksworld-c2) (:requirements :strips :typing :negative-preconditions) (:types crane block table - object) (:predicates (clear ?x - object) (flagged ?x - table) (handempty ?c - crane) (heavy ?b - block) (heavy-capable ?c - crane) (marked ?x - block) (on ?b1 - block ?b2 - block) (ontable ?b - block ?t - table) (sealed ?b - block) (table-full ?t - table) (holding ?c - crane ?b - block)) (:action pickup-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (sealed ?b)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)))) (:action pickup-table-heavy :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (heavy-capable ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (sealed ?b)) (heavy ?b)) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)))) (:action pickup-block :parameters (?c - crane ?b - block ?below - block) :precondition (and (handempty ?c) (clear ?b) (on ?b ?below) (not (heavy ?b))) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (on ?b ?below)) (clear ?below))) (:action pickup-block-heavy :parameters (?c - crane ?b - block ?below - block) :precondition (and (handempty ?c) (heavy-capable ?c) (clear ?b) (on ?b ?below) (heavy ?b)) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (on ?b ?below)) (clear ?below))) (:action putdown-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (table-full ?t))) (:action stack :parameters (?c - crane ?b - block ?below - block) :precondition (and (holding ?c ?b) (clear ?below) (not (sealed ?b)) (not (marked ?below))) :effect (and (handempty ?c) (not (holding ?c ?b)) (on ?b ?below) (not (clear ?below)))))",
+      "description": "This candidate restricts sealed blocks from even being picked up off tables, treating sealed blocks as permanently fixed to tables once placed. Picking up a block from a table does not automatically make table-full false, assuming table capacity is managed externally or permanently occupied once full."
+    },
+    {
+      "label": "C3",
+      "pddl_domain": "(define (domain blocksworld-c3) (:requirements :strips :typing :negative-preconditions) (:types crane block table - object) (:predicates (clear ?x - object) (flagged ?x - table) (handempty ?c - crane) (heavy ?b - block) (heavy-capable ?c - crane) (marked ?x - block) (on ?b1 - block ?b2 - block) (ontable ?b - block ?t - table) (sealed ?b - block) (table-full ?t - table) (holding ?c - crane ?b - block)) (:action pickup-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)) (not (table-full ?t)))) (:action pickup-table-heavy :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (heavy-capable ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (heavy ?b)) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)) (not (table-full ?t)))) (:action pickup-block :parameters (?c - crane ?b - block ?below - block) :precondition (and (handempty ?c) (clear ?b) (on ?b ?below) (not (heavy ?b))) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (on ?b ?below)) (clear ?below))) (:action pickup-block-heavy :parameters (?c - crane ?b - block ?below - block) :precondition (and (handempty ?c) (heavy-capable ?c) (clear ?b) (on ?b ?below) (heavy ?b)) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (on ?b ?below)) (clear ?below))) (:action putdown-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t))) (:action stack :parameters (?c - crane ?b - block ?below - block) :precondition (and (holding ?c ?b) (clear ?below) (not (sealed ?b)) (not (marked ?below))) :effect (and (handempty ?c) (not (holding ?c ?b)) (on ?b ?below) (not (clear ?below)))))",
+      "description": "This candidate treats tables as multi-block surfaces where putting a block down does not automatically fill the table, but putting down still checks that the table is not marked full. Picking up a block explicitly clears any table-full status. Sealed blocks can be moved between tables but never stacked on blocks."
+    },
+    {
+      "label": "C4",
+      "pddl_domain": "(define (domain blocksworld-c4) (:requirements :strips :typing :negative-preconditions) (:types crane block table - object) (:predicates (clear ?x - object) (flagged ?x - table) (handempty ?c - crane) (heavy ?b - block) (heavy-capable ?c - crane) (marked ?x - block) (on ?b1 - block ?b2 - block) (ontable ?b - block ?t - table) (sealed ?b - block) (table-full ?t - table) (holding ?c - crane ?b - block)) (:action pickup-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (marked ?b)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)) (not (table-full ?t)))) (:action pickup-table-heavy :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (heavy-capable ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (marked ?b)) (heavy ?b)) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)) (not (table-full ?t)))) (:action pickup-block :parameters (?c - crane ?b - block ?below - block) :precondition (and (handempty ?c) (clear ?b) (on ?b ?below) (not (marked ?b)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (on ?b ?below)) (clear ?below))) (:action pickup-block-heavy :parameters (?c - crane ?b - block ?below - block) :precondition (and (handempty ?c) (heavy-capable ?c) (clear ?b) (on ?b ?below) (not (marked ?b)) (heavy ?b)) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (on ?b ?below)) (clear ?below))) (:action putdown-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (table-full ?t))) (:action stack :parameters (?c - crane ?b - block ?below - block) :precondition (and (holding ?c ?b) (clear ?below) (not (sealed ?b)) (not (marked ?below))) :effect (and (handempty ?c) (not (holding ?c ?b)) (on ?b ?below) (not (clear ?below)))))",
+      "description": "This candidate explores a stricter interpretation of marked blocks where marked blocks cannot be picked up at all (in addition to forbidding blocks from being stacked on top of them). Table capacity is strictly managed with putdown filling the table and pickup freeing it."
+    },
+    {
+      "label": "C5",
+      "pddl_domain": "(define (domain blocksworld-c5) (:requirements :strips :typing :negative-preconditions) (:types crane block table - object) (:predicates (clear ?x - object) (flagged ?x - table) (handempty ?c - crane) (heavy ?b - block) (heavy-capable ?c - crane) (marked ?x - block) (on ?b1 - block ?b2 - block) (ontable ?b - block ?t - table) (sealed ?b - block) (table-full ?t - table) (holding ?c - crane ?b - block)) (:action pickup-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)))) (:action pickup-table-heavy :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (heavy-capable ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (heavy ?b)) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)))) (:action pickup-block :parameters (?c - crane ?b - block ?below - block) :precondition (and (handempty ?c) (clear ?b) (on ?b ?below) (not (heavy ?b))) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (on ?b ?below)) (clear ?below))) (:action pickup-block-heavy :parameters (?c - crane ?b - block ?below - block) :precondition (and (handempty ?c) (heavy-capable ?c) (clear ?b) (on ?b ?below) (heavy ?b)) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (on ?b ?below)) (clear ?below))) (:action putdown-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (table-full ?t))) (:action stack :parameters (?c - crane ?b - block ?below - block) :precondition (and (holding ?c ?b) (clear ?below) (not (sealed ?b)) (not (marked ?below))) :effect (and (handempty ?c) (not (holding ?c ?b)) (on ?b ?below) (not (clear ?below)))))",
+      "description": "This model reflects parent P2's table full semantics converted to standard STRIPS action splitting: putdown-table marks table-full as true, but picking up a block from a table does not automatically reset table-full to false."
+    },
+    {
+      "label": "C6",
+      "pddl_domain": "(define (domain blocksworld-c6) (:requirements :strips :typing :negative-preconditions) (:types crane block table - object) (:predicates (clear ?x - object) (flagged ?x - table) (handempty ?c - crane) (heavy ?b - block) (heavy-capable ?c - crane) (marked ?x - block) (on ?b1 - block ?b2 - block) (ontable ?b - block ?t - table) (sealed ?b - block) (table-full ?t - table) (holding ?c - crane ?b - block)) (:action pickup-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)) (not (table-full ?t)))) (:action pickup-table-heavy :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (heavy-capable ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (heavy ?b)) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)) (not (table-full ?t)))) (:action pickup-block :parameters (?c - crane ?b - block ?below - block) :precondition (and (handempty ?c) (clear ?b) (on ?b ?below) (not (heavy ?b))) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (on ?b ?below)) (clear ?below))) (:action pickup-block-heavy :parameters (?c - crane ?b - block ?below - block) :precondition (and (handempty ?c) (heavy-capable ?c) (clear ?b) (on ?b ?below) (heavy ?b)) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (on ?b ?below)) (clear ?below))) (:action putdown-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (table-full ?t))) (:action stack :parameters (?c - crane ?b - block ?below - block) :precondition (and (holding ?c ?b) (clear ?below) (not (sealed ?b)) (not (marked ?below))) :effect (and (handempty ?c) (not (holding ?c ?b)) (on ?b ?below) (not (clear ?below)))))",
+      "description": "This model represents the refined baseline consensus: full table capacity tracking on putdown and pickup, distinct heavy and light pickup actions without disjunction, strict protection of flagged tables and marked support blocks, and allowing sealed blocks to sit on tables while forbidding them from being stacked on top of other blocks."
+    }
+  ]
+}

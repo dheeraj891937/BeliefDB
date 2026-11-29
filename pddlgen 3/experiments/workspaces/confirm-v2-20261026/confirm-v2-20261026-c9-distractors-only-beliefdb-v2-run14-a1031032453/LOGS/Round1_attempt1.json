@@ -1,0 +1,92 @@
+{
+  "attempt": 1,
+  "timestamp_utc": "2026-10-30T21:56:12.051063+00:00",
+  "api": {
+    "model": "gemini-3.6-flash",
+    "finish_reason": null,
+    "usage": {
+      "prompt_token_count": 2474,
+      "candidates_token_count": 5808,
+      "total_token_count": 11988
+    }
+  },
+  "validation_feedback": [
+    "Candidates C2, C4 are textually identical after normalizing comments, whitespace, and domain names."
+  ],
+  "candidate_checks": [
+    {
+      "label": "C1",
+      "domain_name": "crane-blocks-c1",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C2",
+      "domain_name": "crane-blocks-c2",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C3",
+      "domain_name": "crane-blocks-c3",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C4",
+      "domain_name": "crane-blocks-c4",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C5",
+      "domain_name": "crane-blocks-c5",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C6",
+      "domain_name": "crane-blocks-c6",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "label": "C1",
+      "pddl_domain": "(define (domain crane-blocks-c1)\n  (:requirements :strips :typing :negative-preconditions)\n  (:types crane block table - object)\n  (:predicates\n    (clear ?x - object)\n    (flagged ?x - object)\n    (handempty ?x - object)\n    (heavy ?x - object)\n    (heavy-capable ?x - object)\n    (marked ?x - object)\n    (on ?x1 - object ?x2 - object)\n    (ontable ?x1 - object ?x2 - object)\n    (sealed ?x - object)\n    (table-full ?x - object)\n    (holding ?c - object ?b - object)\n  )\n\n  (:action pick-up-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (not (heavy ?b)) (not (flagged ?t)))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action pick-up-heavy-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (heavy ?b) (heavy-capable ?c) (not (flagged ?t)))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action unstack\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (not (heavy ?b)))\n    :effect (and (not (on ?b ?under)) (clear ?under) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b))\n  )\n\n  (:action unstack-heavy\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (heavy ?b) (heavy-capable ?c))\n    :effect (and (not (on ?b ?under)) (clear ?under) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b))\n  )\n\n  (:action put-down-on-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (holding ?c ?b) (not (table-full ?t)) (not (flagged ?t)))\n    :effect (and (not (holding ?c ?b)) (handempty ?c) (clear ?b) (ontable ?b ?t) (table-full ?t))\n  )\n\n  (:action stack\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (holding ?c ?b) (clear ?under) (not (marked ?under)) (not (sealed ?b)))\n    :effect (and (not (holding ?c ?b)) (handempty ?c) (clear ?b) (not (clear ?under)) (on ?b ?under))\n  )\n)",
+      "description": "Model C1 assumes strict single-block capacity for tables (putting any block on a table fills it). Heavy blocks explicitly require heavy-capable cranes via distinct heavy lifting actions. Flagged tables prevent both pickup and placement, marked blocks prevent stacking anything on top, and sealed blocks cannot be stacked onto other blocks."
+    },
+    {
+      "label": "C2",
+      "pddl_domain": "(define (domain crane-blocks-c2)\n  (:requirements :strips :typing :negative-preconditions)\n  (:types crane block table - object)\n  (:predicates\n    (clear ?x - object)\n    (flagged ?x - object)\n    (handempty ?x - object)\n    (heavy ?x - object)\n    (heavy-capable ?x - object)\n    (marked ?x - object)\n    (on ?x1 - object ?x2 - object)\n    (ontable ?x1 - object ?x2 - object)\n    (sealed ?x - object)\n    (table-full ?x - object)\n    (holding ?c - object ?b - object)\n  )\n\n  (:action pick-up-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (not (heavy ?b)) (not (flagged ?t)))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action pick-up-heavy-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (heavy ?b) (heavy-capable ?c) (not (flagged ?t)))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action unstack\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (not (heavy ?b)))\n    :effect (and (not (on ?b ?under)) (clear ?under) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b))\n  )\n\n  (:action unstack-heavy\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (heavy ?b) (heavy-capable ?c))\n    :effect (and (not (on ?b ?under)) (clear ?under) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b))\n  )\n\n  (:action put-down-on-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (holding ?c ?b) (not (table-full ?t)) (not (flagged ?t)))\n    :effect (and (not (holding ?c ?b)) (handempty ?c) (clear ?b) (ontable ?b ?t))\n  )\n\n  (:action stack\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (holding ?c ?b) (clear ?under) (not (marked ?under)) (not (sealed ?b)))\n    :effect (and (not (holding ?c ?b)) (handempty ?c) (clear ?b) (not (clear ?under)) (on ?b ?under))\n  )\n)",
+      "description": "Model C2 assumes multi-block capacity for tables: putting down a block on a non-full table does not automatically make the table full, but picking up a block always clears the full flag. Heavy blocks require heavy-capable cranes, while marked and sealed block rules remain strictly enforced."
+    },
+    {
+      "label": "C3",
+      "pddl_domain": "(define (domain crane-blocks-c3)\n  (:requirements :strips :typing :negative-preconditions)\n  (:types crane block table - object)\n  (:predicates\n    (clear ?x - object)\n    (flagged ?x - object)\n    (handempty ?x - object)\n    (heavy ?x - object)\n    (heavy-capable ?x - object)\n    (marked ?x - object)\n    (on ?x1 - object ?x2 - object)\n    (ontable ?x1 - object ?x2 - object)\n    (sealed ?x - object)\n    (table-full ?x - object)\n    (holding ?c - object ?b - object)\n  )\n\n  (:action pick-up-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (not (heavy ?b)) (not (flagged ?t)))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action pick-up-heavy-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (heavy ?b) (heavy-capable ?c) (not (flagged ?t)))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action unstack\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (not (heavy ?b)))\n    :effect (and (not (on ?b ?under)) (clear ?under) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b))\n  )\n\n  (:action unstack-heavy\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (heavy ?b) (heavy-capable ?c))\n    :effect (and (not (on ?b ?under)) (clear ?under) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b))\n  )\n\n  (:action put-down-on-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (holding ?c ?b) (not (table-full ?t)) (not (flagged ?t)))\n    :effect (and (not (holding ?c ?b)) (handempty ?c) (clear ?b) (ontable ?b ?t) (table-full ?t))\n  )\n\n  (:action stack\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (holding ?c ?b) (clear ?under) (not (marked ?under)) (not (sealed ?b)))\n    :effect (and (not (holding ?c ?b)) (handempty ?c) (clear ?b) (not (clear ?under)) (on ?b ?under))\n  )\n\n  (:action pick-up-any-by-heavy-crane\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (heavy-capable ?c) (not (flagged ?t)))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (not (table-full ?t)))\n  )\n)",
+      "description": "Model C3 features versatile heavy-capable cranes that can pick up any block (light or heavy) with a dedicated combined action, while standard cranes remain restricted to non-heavy blocks. Stacking restrictions for sealed/marked blocks and flagged tables are preserved."
+    },
+    {
+      "label": "C4",
+      "pddl_domain": "(define (domain crane-blocks-c4)\n  (:requirements :strips :typing :negative-preconditions)\n  (:types crane block table - object)\n  (:predicates\n    (clear ?x - object)\n    (flagged ?x - object)\n    (handempty ?x - object)\n    (heavy ?x - object)\n    (heavy-capable ?x - object)\n    (marked ?x - object)\n    (on ?x1 - object ?x2 - object)\n    (ontable ?x1 - object ?x2 - object)\n    (sealed ?x - object)\n    (table-full ?x - object)\n    (holding ?c - object ?b - object)\n  )\n\n  (:action pick-up-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (not (heavy ?b)) (not (flagged ?t)))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action pick-up-heavy-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (heavy ?b) (heavy-capable ?c) (not (flagged ?t)))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action unstack\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (not (heavy ?b)))\n    :effect (and (not (on ?b ?under)) (clear ?under) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b))\n  )\n\n  (:action unstack-heavy\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (heavy ?b) (heavy-capable ?c))\n    :effect (and (not (on ?b ?under)) (clear ?under) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b))\n  )\n\n  (:action put-down-on-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (holding ?c ?b) (not (table-full ?t)) (not (flagged ?t)))\n    :effect (and (not (holding ?c ?b)) (handempty ?c) (clear ?b) (ontable ?b ?t))\n  )\n\n  (:action stack\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (holding ?c ?b) (clear ?under) (not (marked ?under)) (not (sealed ?b)))\n    :effect (and (not (holding ?c ?b)) (handempty ?c) (clear ?b) (not (clear ?under)) (on ?b ?under))\n  )\n)",
+      "description": "Model C4 assumes permissive table usage where placement does not mark tables as full, but picking up from a table frees any existing full state. Marked blocks block stacking above them, sealed blocks cannot be placed on top of other blocks, and flagged tables completely block operations."
+    },
+    {
+      "label": "C5",
+      "pddl_domain": "(define (domain crane-blocks-c5)\n  (:requirements :strips :typing :negative-preconditions)\n  (:types crane block table - object)\n  (:predicates\n    (clear ?x - object)\n    (flagged ?x - object)\n    (handempty ?x - object)\n    (heavy ?x - object)\n    (heavy-capable ?x - object)\n    (marked ?x - object)\n    (on ?x1 - object ?x2 - object)\n    (ontable ?x1 - object ?x2 - object)\n    (sealed ?x - object)\n    (table-full ?x - object)\n    (holding ?c - object ?b - object)\n  )\n\n  (:action pick-up-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (not (heavy ?b)) (not (flagged ?t)))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b))\n  )\n\n  (:action pick-up-heavy-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (heavy ?b) (heavy-capable ?c) (not (flagged ?t)))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b))\n  )\n\n  (:action unstack\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (not (heavy ?b)))\n    :effect (and (not (on ?b ?under)) (clear ?under) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b))\n  )\n\n  (:action unstack-heavy\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (heavy ?b) (heavy-capable ?c))\n    :effect (and (not (on ?b ?under)) (clear ?under) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b))\n  )\n\n  (:action put-down-on-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (holding ?c ?b) (not (table-full ?t)) (not (flagged ?t)))\n    :effect (and (not (holding ?c ?b)) (handempty ?c) (clear ?b) (ontable ?b ?t) (table-full ?t))\n  )\n\n  (:action stack\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (holding ?c ?b) (clear ?under) (not (marked ?under)) (not (sealed ?b)))\n    :effect (and (not (holding ?c ?b)) (handempty ?c) (clear ?b) (not (clear ?under)) (on ?b ?under))\n  )\n)",
+      "description": "Model C5 models persistent table fullness: putting a block down fills the table, but picking up a block does not automatically clear the table-full flag (assuming external capacity tracking or persistent full state). All crane capability and block attribute restrictions remain in force."
+    },
+    {
+      "label": "C6",
+      "pddl_domain": "(define (domain crane-blocks-c6)\n  (:requirements :strips :typing :negative-preconditions)\n  (:types crane block table - object)\n  (:predicates\n    (clear ?x - object)\n    (flagged ?x - object)\n    (handempty ?x - object)\n    (heavy ?x - object)\n    (heavy-capable ?x - object)\n    (marked ?x - object)\n    (on ?x1 - object ?x2 - object)\n    (ontable ?x1 - object ?x2 - object)\n    (sealed ?x - object)\n    (table-full ?x - object)\n    (holding ?c - object ?b - object)\n  )\n\n  (:action pick-up-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (not (heavy ?b)) (not (flagged ?t)))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action pick-up-heavy-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (heavy ?b) (heavy-capable ?c) (not (flagged ?t)))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action unstack\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (not (heavy ?b)))\n    :effect (and (not (on ?b ?under)) (clear ?under) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b))\n  )\n\n  (:action unstack-heavy\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (heavy ?b) (heavy-capable ?c))\n    :effect (and (not (on ?b ?under)) (clear ?under) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b))\n  )\n\n  (:action put-down-on-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (holding ?c ?b) (not (table-full ?t)) (not (flagged ?t)))\n    :effect (and (not (holding ?c ?b)) (handempty ?c) (clear ?b) (ontable ?b ?t) (table-full ?t))\n  )\n\n  (:action stack\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (holding ?c ?b) (clear ?under) (not (marked ?under)) (not (sealed ?b)))\n    :effect (and (not (holding ?c ?b)) (handempty ?c) (clear ?b) (not (clear ?under)) (on ?b ?under))\n  )\n\n  (:action unstack-any-by-heavy-crane\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (heavy-capable ?c))\n    :effect (and (not (on ?b ?under)) (clear ?under) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b))\n  )\n)",
+      "description": "Model C6 introduces specialized heavy-crane unstacking capabilities: heavy-capable cranes can unstack any block directly without checking whether it is light or heavy. Table capacity toggle, flagged table restrictions, and block marking/sealing constraints remain active."
+    }
+  ]
+}

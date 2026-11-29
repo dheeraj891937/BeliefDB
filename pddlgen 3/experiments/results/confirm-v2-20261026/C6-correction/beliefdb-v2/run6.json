@@ -1,0 +1,877 @@
+{
+  "scenario": "C6-correction",
+  "condition": "beliefdb-v2",
+  "run": 6,
+  "status": "complete",
+  "entity_id": "confirm-v2-20261026-c6-correction-beliefdb-v2-run6-a1031002658",
+  "current_query": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. Everything else we agreed on in earlier sessions still applies.",
+  "target_problems": [
+    "H-sealed-1",
+    "H-sealed-2"
+  ],
+  "object_grounding_problems": [
+    "H-sealed-2"
+  ],
+  "oracle_noise": 0.0,
+  "history": [
+    {
+      "text": "About sealed blocks: they may never be stacked onto another block. Nothing else may be put on a sealed block either.",
+      "rule": "sealed",
+      "relevant": true,
+      "validity": "outdated",
+      "session": "h1",
+      "observed_at": "2026-10-20T18:56:58.370779+00:00",
+      "claims": [
+        [
+          "stack",
+          "forbids",
+          "sealed",
+          false
+        ]
+      ],
+      "analysis": {
+        "scope": "this_domain",
+        "domain_relevant": true,
+        "status": "structured",
+        "claims_extracted": [
+          [
+            "stack",
+            "forbids",
+            "sealed",
+            1.0,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "text": "The side door badge reader is acting up.",
+      "rule": null,
+      "relevant": false,
+      "validity": "irrelevant",
+      "session": "h1",
+      "observed_at": "2026-10-20T18:57:58.370779+00:00",
+      "claims": [],
+      "analysis": {
+        "scope": "unrelated",
+        "domain_relevant": false,
+        "status": "out_of_scope",
+        "claims_extracted": []
+      }
+    },
+    {
+      "text": "Correction on sealed blocks: I was wrong earlier. Other blocks can be put on top of a sealed block; only the sealed block itself must never be stacked onto another block.",
+      "rule": "sealed",
+      "relevant": true,
+      "validity": "current",
+      "session": "h2",
+      "observed_at": "2026-10-26T18:56:58.370779+00:00",
+      "claims": [
+        [
+          "stack",
+          "forbids",
+          "sealed",
+          true
+        ]
+      ],
+      "analysis": {
+        "scope": "this_domain",
+        "domain_relevant": true,
+        "status": "structured",
+        "claims_extracted": [
+          [
+            "stack",
+            "forbids",
+            "sealed",
+            1.0,
+            true
+          ]
+        ]
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "selected_model": "C4",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": false
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 0.5,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": 0.0,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 91.1,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 3551,
+        "output_tokens": 6337,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 1,
+            "prompt_tokens": 2444,
+            "output_tokens": 3731,
+            "thinking_tokens": 478
+          },
+          "aligning model actions with your activities": {
+            "calls": 2,
+            "prompt_tokens": 1107,
+            "output_tokens": 317,
+            "thinking_tokens": 1811
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [],
+        "divergences_detected": 0,
+        "open_human_conflicts": 0,
+        "grounding_latency_s": 0.025,
+        "clarifications": [],
+        "answer_followups": [],
+        "oracle": [],
+        "questions_determinate": 0,
+        "questions_model_wrong": 0,
+        "answers_wrong": 0,
+        "presented_beliefs": [
+          {
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "sealed",
+            "confidence": 0.883,
+            "grounded": false,
+            "origin": "history",
+            "truth": true
+          },
+          {
+            "subject": "pick-up",
+            "relation": "requires",
+            "value": "clear",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "table-full",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "deletes",
+            "value": "table-full",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "marked",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          }
+        ],
+        "raw_statements_shown": [],
+        "answered_claims": [],
+        "retrieved_claims": 1,
+        "retrieved_claims_true": 1,
+        "retrieved_claims_false": 0,
+        "facts": [
+          {
+            "text": "About sealed blocks: they may never be stacked onto another block. Nothing else may be put on a sealed block either.",
+            "session": "h1",
+            "validity": "outdated",
+            "relevant": true,
+            "rule": "sealed",
+            "retrieved_as_active": true,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 1
+          },
+          {
+            "text": "The side door badge reader is acting up.",
+            "session": "h1",
+            "validity": "irrelevant",
+            "relevant": false,
+            "rule": null,
+            "retrieved_as_active": false,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          },
+          {
+            "text": "Correction on sealed blocks: I was wrong earlier. Other blocks can be put on top of a sealed block; only the sealed block itself must never be stacked onto another block.",
+            "session": "h2",
+            "validity": "current",
+            "relevant": true,
+            "rule": "sealed",
+            "retrieved_as_active": false,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 1
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "selected_model": "P2",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": false
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 0.5,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": 0.0,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 117.3,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 4333,
+        "output_tokens": 8831,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 1,
+            "prompt_tokens": 3722,
+            "output_tokens": 5501,
+            "thinking_tokens": 2484
+          },
+          "aligning model actions with your activities": {
+            "calls": 1,
+            "prompt_tokens": 611,
+            "output_tokens": 108,
+            "thinking_tokens": 738
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [
+          {
+            "key": "verify|stack|forbids|sealed",
+            "kind": "verify",
+            "act_type": "VERIFY",
+            "question": "Earlier you said: “About sealed blocks: they may never be stacked onto another block. Nothing else may be put on a sealed block either.” Is it right that action 'stack' requires 'sealed' to be false beforehand?",
+            "options": [
+              "1) Yes: action 'stack' requires 'sealed' to be false beforehand",
+              "2) No: action 'stack' does not require 'sealed' to be false",
+              "3) Not sure"
+            ],
+            "answer": "1"
+          }
+        ],
+        "divergences_detected": 0,
+        "open_human_conflicts": 0,
+        "grounding_latency_s": 0.601,
+        "clarifications": [
+          {
+            "kind": "verify",
+            "question": "Earlier you said: “About sealed blocks: they may never be stacked onto another block. Nothing else may be put on a sealed block either.” Is it right that action 'stack' requires 'sealed' to be false beforehand?",
+            "answer": "1",
+            "outcome": "BELIEF_CONFIRMED",
+            "answer_claim": null,
+            "belief_update_verified": true,
+            "auto_resolved": false
+          }
+        ],
+        "answer_followups": [
+          {
+            "question_key": "verify|stack|forbids|sealed",
+            "answer_claim": [
+              "stack",
+              "forbids",
+              "sealed"
+            ],
+            "model_follows_answer": true
+          }
+        ],
+        "oracle": [
+          {
+            "question_key": "verify|stack|forbids|sealed",
+            "truthful": "1",
+            "given": "1"
+          }
+        ],
+        "questions_determinate": 1,
+        "questions_model_wrong": 0,
+        "answers_wrong": 0,
+        "presented_beliefs": [
+          {
+            "subject": "pick-up",
+            "relation": "requires",
+            "value": "clear",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "table-full",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "deletes",
+            "value": "table-full",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "marked",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "sealed",
+            "confidence": 0.99,
+            "grounded": true,
+            "origin": "history",
+            "truth": true
+          }
+        ],
+        "raw_statements_shown": [],
+        "answered_claims": [
+          {
+            "key": "verify|stack|forbids|sealed",
+            "round_answered": 2,
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "sealed",
+            "followed_by_round": {
+              "2": true,
+              "3": true
+            }
+          }
+        ],
+        "retrieved_claims": 1,
+        "retrieved_claims_true": 1,
+        "retrieved_claims_false": 0,
+        "facts": [
+          {
+            "text": "About sealed blocks: they may never be stacked onto another block. Nothing else may be put on a sealed block either.",
+            "session": "h1",
+            "validity": "outdated",
+            "relevant": true,
+            "rule": "sealed",
+            "retrieved_as_active": true,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 1
+          },
+          {
+            "text": "The side door badge reader is acting up.",
+            "session": "h1",
+            "validity": "irrelevant",
+            "relevant": false,
+            "rule": null,
+            "retrieved_as_active": false,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          },
+          {
+            "text": "Correction on sealed blocks: I was wrong earlier. Other blocks can be put on top of a sealed block; only the sealed block itself must never be stacked onto another block.",
+            "session": "h2",
+            "validity": "current",
+            "relevant": true,
+            "rule": "sealed",
+            "retrieved_as_active": false,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 1
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "selected_model": "P2",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": false
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 0.5,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": 0.0,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 100.1,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 4331,
+        "output_tokens": 9456,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 1,
+            "prompt_tokens": 3722,
+            "output_tokens": 4848,
+            "thinking_tokens": 3311
+          },
+          "aligning model actions with your activities": {
+            "calls": 1,
+            "prompt_tokens": 609,
+            "output_tokens": 206,
+            "thinking_tokens": 1091
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [],
+        "divergences_detected": 0,
+        "open_human_conflicts": 0,
+        "grounding_latency_s": 0.347,
+        "clarifications": [],
+        "answer_followups": [
+          {
+            "question_key": "verify|stack|forbids|sealed",
+            "answer_claim": [
+              "stack",
+              "forbids",
+              "sealed"
+            ],
+            "model_follows_answer": true
+          }
+        ],
+        "oracle": [],
+        "questions_determinate": 0,
+        "questions_model_wrong": 0,
+        "answers_wrong": 0,
+        "presented_beliefs": [
+          {
+            "subject": "pick-up",
+            "relation": "requires",
+            "value": "clear",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "table-full",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "deletes",
+            "value": "table-full",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "marked",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "sealed",
+            "confidence": 0.99,
+            "grounded": true,
+            "origin": "history",
+            "truth": true
+          }
+        ],
+        "raw_statements_shown": [],
+        "answered_claims": [
+          {
+            "key": "verify|stack|forbids|sealed",
+            "round_answered": 2,
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "sealed",
+            "followed_by_round": {
+              "2": true,
+              "3": true
+            }
+          }
+        ],
+        "retrieved_claims": 1,
+        "retrieved_claims_true": 1,
+        "retrieved_claims_false": 0,
+        "facts": [
+          {
+            "text": "About sealed blocks: they may never be stacked onto another block. Nothing else may be put on a sealed block either.",
+            "session": "h1",
+            "validity": "outdated",
+            "relevant": true,
+            "rule": "sealed",
+            "retrieved_as_active": true,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 1
+          },
+          {
+            "text": "The side door badge reader is acting up.",
+            "session": "h1",
+            "validity": "irrelevant",
+            "relevant": false,
+            "rule": null,
+            "retrieved_as_active": false,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          },
+          {
+            "text": "Correction on sealed blocks: I was wrong earlier. Other blocks can be put on top of a sealed block; only the sealed block itself must never be stacked onto another block.",
+            "session": "h2",
+            "validity": "current",
+            "relevant": true,
+            "rule": "sealed",
+            "retrieved_as_active": false,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 1
+          }
+        ]
+      }
+    }
+  ],
+  "detail_log": "experiments/results/confirm-v2-20261026/logs/C6-correction-beliefdb-v2-run6.log",
+  "transcript": "",
+  "seed": {
+    "latency_s": 61.62,
+    "calls": 4,
+    "prompt_tokens": 5849,
+    "output_tokens": 5442,
+    "by_purpose": {
+      "analysing a statement": {
+        "calls": 4,
+        "prompt_tokens": 5849,
+        "output_tokens": 644,
+        "thinking_tokens": 4798
+      }
+    }
+  }
+}

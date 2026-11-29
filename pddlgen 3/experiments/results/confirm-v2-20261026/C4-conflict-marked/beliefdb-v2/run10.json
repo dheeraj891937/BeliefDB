@@ -1,0 +1,964 @@
+{
+  "scenario": "C4-conflict-marked",
+  "condition": "beliefdb-v2",
+  "run": 10,
+  "status": "complete",
+  "entity_id": "confirm-v2-20261026-c4-conflict-marked-beliefdb-v2-run10-a1031022642",
+  "current_query": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block. Everything else we agreed on in earlier sessions still applies.",
+  "target_problems": [
+    "H-marked-1",
+    "H-marked-2",
+    "H-marked-3"
+  ],
+  "object_grounding_problems": [
+    "H-marked-2"
+  ],
+  "oracle_noise": 0.0,
+  "history": [
+    {
+      "text": "Rule for the crane system: no block may ever be put on top of a marked block. Marked blocks themselves can still be picked up and stacked elsewhere.",
+      "rule": "marked",
+      "relevant": true,
+      "validity": "conflict-true",
+      "session": "h1",
+      "observed_at": "2026-10-21T20:56:42.808355+00:00",
+      "claims": [
+        [
+          "stack",
+          "forbids",
+          "marked",
+          false
+        ]
+      ],
+      "analysis": {
+        "scope": "this_domain",
+        "domain_relevant": true,
+        "status": "structured",
+        "claims_extracted": [
+          [
+            "stack",
+            "forbids",
+            "marked",
+            1.0,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "text": "Marked blocks can have other blocks stacked on top of them like any other block.",
+      "rule": "marked",
+      "relevant": true,
+      "validity": "conflict-false",
+      "session": "h2",
+      "observed_at": "2026-10-28T20:56:42.808355+00:00",
+      "claims": [
+        [
+          "stack",
+          "does_not_forbid",
+          "marked",
+          false
+        ]
+      ],
+      "analysis": {
+        "scope": "this_domain",
+        "domain_relevant": true,
+        "status": "structured",
+        "claims_extracted": [
+          [
+            "stack",
+            "does_not_forbid",
+            "marked",
+            1.0,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "text": "The window blinds in the lab are stuck.",
+      "rule": null,
+      "relevant": false,
+      "validity": "irrelevant",
+      "session": "h2",
+      "observed_at": "2026-10-28T20:57:42.808355+00:00",
+      "claims": [],
+      "analysis": {
+        "scope": "unrelated",
+        "domain_relevant": false,
+        "status": "out_of_scope",
+        "claims_extracted": []
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "selected_model": "C6",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 1.0,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": 1.0,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 182.6,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 3051,
+        "output_tokens": 9828,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 1,
+            "prompt_tokens": 2457,
+            "output_tokens": 4517,
+            "thinking_tokens": 4403
+          },
+          "aligning model actions with your activities": {
+            "calls": 1,
+            "prompt_tokens": 594,
+            "output_tokens": 91,
+            "thinking_tokens": 817
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [
+          {
+            "key": "conflict|stack|forbids|marked",
+            "kind": "conflict",
+            "act_type": "CONFLICT",
+            "question": "You told me different things about action 'stack' on different days. On 2026-10-21 you said: \"Rule for the crane system: no block may ever be put on top of a marked block. Marked blocks themselves can still be picked up and stacked elsewhere.\" On 2026-10-28 you said: \"Marked blocks can have other blocks stacked on top of them like any other block.\" Which one holds now?",
+            "options": [
+              "1) The earlier statement: action 'stack' requires 'marked' to be false beforehand",
+              "2) The later statement: action 'stack' does not require 'marked' to be false",
+              "3) Not sure"
+            ],
+            "answer": "1"
+          }
+        ],
+        "divergences_detected": 0,
+        "open_human_conflicts": 1,
+        "grounding_latency_s": 0.084,
+        "clarifications": [
+          {
+            "kind": "conflict",
+            "question": "You told me different things about action 'stack' on different days. On 2026-10-21 you said: \"Rule for the crane system: no block may ever be put on top of a marked block. Marked blocks themselves can still be picked up and stacked elsewhere.\" On 2026-10-28 you said: \"Marked blocks can have other blocks stacked on top of them like any other block.\" Which one holds now?",
+            "answer": "1",
+            "outcome": "CONFLICT_RESOLVED",
+            "answer_claim": [
+              "stack",
+              "forbids",
+              "marked"
+            ],
+            "belief_update_verified": true,
+            "auto_resolved": false
+          }
+        ],
+        "answer_followups": [
+          {
+            "question_key": "conflict|stack|forbids|marked",
+            "answer_claim": [
+              "stack",
+              "forbids",
+              "marked"
+            ],
+            "model_follows_answer": true
+          }
+        ],
+        "oracle": [
+          {
+            "question_key": "conflict|stack|forbids|marked",
+            "truthful": "1",
+            "given": "1"
+          }
+        ],
+        "questions_determinate": 1,
+        "questions_model_wrong": 1,
+        "answers_wrong": 0,
+        "presented_beliefs": [
+          {
+            "subject": "pick-up",
+            "relation": "requires",
+            "value": "clear",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "table-full",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "deletes",
+            "value": "table-full",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "sealed",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "marked",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "history",
+            "truth": true
+          }
+        ],
+        "raw_statements_shown": [],
+        "answered_claims": [
+          {
+            "key": "conflict|stack|forbids|marked",
+            "round_answered": 1,
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "marked",
+            "followed_by_round": {
+              "1": true,
+              "2": true,
+              "3": true
+            }
+          }
+        ],
+        "retrieved_claims": 1,
+        "retrieved_claims_true": 1,
+        "retrieved_claims_false": 0,
+        "facts": [
+          {
+            "text": "Rule for the crane system: no block may ever be put on top of a marked block. Marked blocks themselves can still be picked up and stacked elsewhere.",
+            "session": "h1",
+            "validity": "conflict-true",
+            "relevant": true,
+            "rule": "marked",
+            "retrieved_as_active": true,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 1
+          },
+          {
+            "text": "Marked blocks can have other blocks stacked on top of them like any other block.",
+            "session": "h2",
+            "validity": "conflict-false",
+            "relevant": true,
+            "rule": "marked",
+            "retrieved_as_active": false,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 1
+          },
+          {
+            "text": "The window blinds in the lab are stuck.",
+            "session": "h2",
+            "validity": "irrelevant",
+            "relevant": false,
+            "rule": null,
+            "retrieved_as_active": false,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "selected_model": "P2",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 1.0,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": 1.0,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 111.6,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 3938,
+        "output_tokens": 8196,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 1,
+            "prompt_tokens": 3938,
+            "output_tokens": 4805,
+            "thinking_tokens": 3391
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [
+          {
+            "key": "verify|stack|forbids|marked",
+            "kind": "verify",
+            "act_type": "VERIFY",
+            "question": "Earlier you said: “Rule for the crane system: no block may ever be put on top of a marked block. Marked blocks themselves can still be picked up and stacked elsewhere.” Is it right that action 'stack' requires 'marked' to be false beforehand?",
+            "options": [
+              "1) Yes: action 'stack' requires 'marked' to be false beforehand",
+              "2) No: action 'stack' does not require 'marked' to be false",
+              "3) Not sure"
+            ],
+            "answer": "1"
+          }
+        ],
+        "divergences_detected": 0,
+        "open_human_conflicts": 0,
+        "grounding_latency_s": 1.13,
+        "clarifications": [
+          {
+            "kind": "verify",
+            "question": "Earlier you said: “Rule for the crane system: no block may ever be put on top of a marked block. Marked blocks themselves can still be picked up and stacked elsewhere.” Is it right that action 'stack' requires 'marked' to be false beforehand?",
+            "answer": "1",
+            "outcome": "BELIEF_CONFIRMED",
+            "answer_claim": null,
+            "belief_update_verified": true,
+            "auto_resolved": false
+          }
+        ],
+        "answer_followups": [
+          {
+            "question_key": "conflict|stack|forbids|marked",
+            "answer_claim": [
+              "stack",
+              "forbids",
+              "marked"
+            ],
+            "model_follows_answer": true
+          },
+          {
+            "question_key": "verify|stack|forbids|marked",
+            "answer_claim": [
+              "stack",
+              "forbids",
+              "marked"
+            ],
+            "model_follows_answer": true
+          }
+        ],
+        "oracle": [
+          {
+            "question_key": "verify|stack|forbids|marked",
+            "truthful": "1",
+            "given": "1"
+          }
+        ],
+        "questions_determinate": 1,
+        "questions_model_wrong": 0,
+        "answers_wrong": 0,
+        "presented_beliefs": [
+          {
+            "subject": "pick-up",
+            "relation": "requires",
+            "value": "clear",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "table-full",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "deletes",
+            "value": "table-full",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "sealed",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "marked",
+            "confidence": 0.99,
+            "grounded": true,
+            "origin": "history",
+            "truth": true
+          }
+        ],
+        "raw_statements_shown": [],
+        "answered_claims": [
+          {
+            "key": "conflict|stack|forbids|marked",
+            "round_answered": 1,
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "marked",
+            "followed_by_round": {
+              "1": true,
+              "2": true,
+              "3": true
+            }
+          },
+          {
+            "key": "verify|stack|forbids|marked",
+            "round_answered": 2,
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "marked",
+            "followed_by_round": {
+              "2": true,
+              "3": true
+            }
+          }
+        ],
+        "retrieved_claims": 1,
+        "retrieved_claims_true": 1,
+        "retrieved_claims_false": 0,
+        "facts": [
+          {
+            "text": "Rule for the crane system: no block may ever be put on top of a marked block. Marked blocks themselves can still be picked up and stacked elsewhere.",
+            "session": "h1",
+            "validity": "conflict-true",
+            "relevant": true,
+            "rule": "marked",
+            "retrieved_as_active": true,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 1
+          },
+          {
+            "text": "Marked blocks can have other blocks stacked on top of them like any other block.",
+            "session": "h2",
+            "validity": "conflict-false",
+            "relevant": true,
+            "rule": "marked",
+            "retrieved_as_active": false,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 1
+          },
+          {
+            "text": "The window blinds in the lab are stuck.",
+            "session": "h2",
+            "validity": "irrelevant",
+            "relevant": false,
+            "rule": null,
+            "retrieved_as_active": false,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "selected_model": "P2",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 1.0,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": 1.0,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 99.3,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 3938,
+        "output_tokens": 8401,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 1,
+            "prompt_tokens": 3938,
+            "output_tokens": 4743,
+            "thinking_tokens": 3658
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [],
+        "divergences_detected": 0,
+        "open_human_conflicts": 0,
+        "grounding_latency_s": 1.598,
+        "clarifications": [],
+        "answer_followups": [
+          {
+            "question_key": "conflict|stack|forbids|marked",
+            "answer_claim": [
+              "stack",
+              "forbids",
+              "marked"
+            ],
+            "model_follows_answer": true
+          },
+          {
+            "question_key": "verify|stack|forbids|marked",
+            "answer_claim": [
+              "stack",
+              "forbids",
+              "marked"
+            ],
+            "model_follows_answer": true
+          }
+        ],
+        "oracle": [],
+        "questions_determinate": 0,
+        "questions_model_wrong": 0,
+        "answers_wrong": 0,
+        "presented_beliefs": [
+          {
+            "subject": "pick-up",
+            "relation": "requires",
+            "value": "clear",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "table-full",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "deletes",
+            "value": "table-full",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "sealed",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "marked",
+            "confidence": 0.99,
+            "grounded": true,
+            "origin": "history",
+            "truth": true
+          }
+        ],
+        "raw_statements_shown": [],
+        "answered_claims": [
+          {
+            "key": "conflict|stack|forbids|marked",
+            "round_answered": 1,
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "marked",
+            "followed_by_round": {
+              "1": true,
+              "2": true,
+              "3": true
+            }
+          },
+          {
+            "key": "verify|stack|forbids|marked",
+            "round_answered": 2,
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "marked",
+            "followed_by_round": {
+              "2": true,
+              "3": true
+            }
+          }
+        ],
+        "retrieved_claims": 1,
+        "retrieved_claims_true": 1,
+        "retrieved_claims_false": 0,
+        "facts": [
+          {
+            "text": "Rule for the crane system: no block may ever be put on top of a marked block. Marked blocks themselves can still be picked up and stacked elsewhere.",
+            "session": "h1",
+            "validity": "conflict-true",
+            "relevant": true,
+            "rule": "marked",
+            "retrieved_as_active": true,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 1
+          },
+          {
+            "text": "Marked blocks can have other blocks stacked on top of them like any other block.",
+            "session": "h2",
+            "validity": "conflict-false",
+            "relevant": true,
+            "rule": "marked",
+            "retrieved_as_active": false,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 1
+          },
+          {
+            "text": "The window blinds in the lab are stuck.",
+            "session": "h2",
+            "validity": "irrelevant",
+            "relevant": false,
+            "rule": null,
+            "retrieved_as_active": false,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          }
+        ]
+      }
+    }
+  ],
+  "detail_log": "experiments/results/confirm-v2-20261026/logs/C4-conflict-marked-beliefdb-v2-run10.log",
+  "transcript": "",
+  "seed": {
+    "latency_s": 39.36,
+    "calls": 4,
+    "prompt_tokens": 5868,
+    "output_tokens": 5107,
+    "by_purpose": {
+      "analysing a statement": {
+        "calls": 4,
+        "prompt_tokens": 5868,
+        "output_tokens": 373,
+        "thinking_tokens": 4734
+      }
+    }
+  }
+}

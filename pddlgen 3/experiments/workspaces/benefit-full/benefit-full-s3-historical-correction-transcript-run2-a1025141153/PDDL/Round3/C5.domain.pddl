@@ -1,0 +1,41 @@
+(define (domain blocksworld-c5)
+ (:requirements :strips :typing :negative-preconditions)
+ (:types block table crane)
+ (:predicates
+  (clear ?x - block)
+  (flagged ?t - table)
+  (handempty ?c - crane)
+  (heavy ?x - block)
+  (heavy-capable ?c - crane)
+  (marked ?x - block)
+  (on ?top - block ?bottom - block)
+  (ontable ?x - block ?t - table)
+  (sealed ?x - block)
+  (table-full ?t - table)
+  (holding ?c - crane ?b - block)
+ )
+ (:action pickup-light-from-table
+  :parameters (?c - crane ?b - block ?t - table)
+  :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (heavy ?b)) (not (sealed ?b)))
+  :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)) (not (clear ?b)) (not (table-full ?t))))
+ (:action pickup-heavy-from-table
+  :parameters (?c - crane ?b - block ?t - table)
+  :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c) (not (sealed ?b)))
+  :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)) (not (clear ?b)) (not (table-full ?t))))
+ (:action putdown-on-table
+  :parameters (?c - crane ?b - block ?t - table)
+  :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t)))
+  :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (clear ?b)))
+ (:action unstack-light
+  :parameters (?c - crane ?top - block ?bottom - block)
+  :precondition (and (handempty ?c) (clear ?top) (on ?top ?bottom) (not (heavy ?top)))
+  :effect (and (not (handempty ?c)) (holding ?c ?top) (not (on ?top ?bottom)) (not (clear ?top)) (clear ?bottom)))
+ (:action unstack-heavy
+  :parameters (?c - crane ?top - block ?bottom - block)
+  :precondition (and (handempty ?c) (clear ?top) (on ?top ?bottom) (heavy ?top) (heavy-capable ?c))
+  :effect (and (not (handempty ?c)) (holding ?c ?top) (not (on ?top ?bottom)) (not (clear ?top)) (clear ?bottom)))
+ (:action stack
+  :parameters (?c - crane ?top - block ?bottom - block)
+  :precondition (and (holding ?c ?top) (clear ?bottom) (not (marked ?bottom)) (not (sealed ?top)))
+  :effect (and (handempty ?c) (not (holding ?c ?top)) (on ?top ?bottom) (not (clear ?bottom)) (clear ?top)))
+)

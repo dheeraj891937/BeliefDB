@@ -1,0 +1,184 @@
+================================================================================
+BELIEFDB + GROUNDING ENGINE - HOW TO EXECUTE
+================================================================================
+
+WHAT THIS IS
+------------
+A Spring Boot backend that stores beliefs from two perspectives:
+  - AGENT_WORLD  : what the agent believes about the world/task
+  - HUMAN_MODEL  : what the agent believes the human collaborator believes
+It detects divergences between the two, and a cost-aware policy decides whether
+to repair each gap by asking, telling, confirming, or staying silent.
+
+PREREQUISITES
+-------------
+1. Docker Desktop installed and RUNNING (whale icon in system tray, engine started).
+   Needed for the database. Without it you can still compile and run unit tests.
+2. Internet access on first build (Gradle downloads itself and JDK 21 automatically;
+   you do NOT need to install Java 21 manually - JDK 17+ on PATH is enough to
+   bootstrap the Gradle wrapper).
+3. All commands below are run from the project root folder:
+   C:\Users\Sharmil\OneDrive - smail.iitm.ac.in\Desktop\New folder\personal
+
+--------------------------------------------------------------------------------
+STEP 1 - COMPILE AND RUN THE TESTS (no Docker needed)
+--------------------------------------------------------------------------------
+Open PowerShell in the project root and run:
+
+    .\gradlew.bat test --no-daemon
+
+Expected result: BUILD SUCCESSFUL, 25 tests passing. This verifies the parser,
+revision strategies, divergence detector, grounding policy, and the labeled
+replay evaluation (interruption precision/recall metrics).
+
+Test reports (open in a browser):
+    build\reports\tests\test\index.html
+
+--------------------------------------------------------------------------------
+STEP 2 - START THE FULL SYSTEM (needs Docker running)
+--------------------------------------------------------------------------------
+1. Start Docker Desktop and wait until it says "Engine running".
+2. In PowerShell, from the project root:
+
+    docker compose up --build
+
+3. Wait for the log line saying the application started (roughly:
+   "Started BeliefDbApplication"). First run takes several minutes.
+4. Leave this window open. The API is now at:  http://localhost:8080
+5. Swagger UI (interactive API explorer, easiest way to try everything):
+   http://localhost:8080/swagger-ui/index.html
+
+To stop everything: press Ctrl+C in that window, then run:
+    docker compose down
+
+--------------------------------------------------------------------------------
+STEP 3 - RUN THE GROUNDING DEMO (the interesting part)
+--------------------------------------------------------------------------------
+Run these in a SECOND PowerShell window while the system is up.
+(Uses PowerShell's Invoke-RestMethod. entityId "user-1" ties everything together.)
+
+--- 3.1  Agent learns a fact about the world (AGENT_WORLD perspective) ---------
+
+    Invoke-RestMethod -Method Post -Uri http://localhost:8080/api/v1/beliefs/ingest `
+      -ContentType "application/json" `
+      -Body '{"statement":"I work at Acme.","entityId":"user-1","perspective":"AGENT_WORLD"}'
+
+--- 3.2  The human said something revealing THEIR belief (HUMAN_MODEL) ---------
+
+    Invoke-RestMethod -Method Post -Uri http://localhost:8080/api/v1/beliefs/ingest `
+      -ContentType "application/json" `
+      -Body '{"statement":"I work at Globex.","entityId":"user-1","perspective":"HUMAN_MODEL"}'
+
+Now the two perspectives contradict each other (works_at: acme vs globex).
+
+--- 3.3  Scan: detect divergences between the two perspectives -----------------
+
+    Invoke-RestMethod -Method Post -Uri http://localhost:8080/api/v1/grounding/scan/user-1
+
+Expected: one divergence, divergenceType = CONTRADICTORY, status = OPEN.
+
+--- 3.4  Plan: the policy decides what to do (ask/tell/confirm/silent) ---------
+
+    Invoke-RestMethod -Method Post -Uri http://localhost:8080/api/v1/grounding/plan/user-1
+
+Expected: one grounding act, actType = TELL (agent is confident, human is wrong),
+with utterance text plus the full economics: expectedBenefit, interruptionCost,
+netUtility, budgetBefore, budgetAfter. Note the "id" field of the act - you need
+it in the next step.
+
+--- 3.5  Record the human's response (close the loop) --------------------------
+Replace <ACT_ID> with the id from step 3.4:
+
+    Invoke-RestMethod -Method Post -Uri http://localhost:8080/api/v1/grounding/acts/<ACT_ID>/outcome `
+      -ContentType "application/json" `
+      -Body '{"outcome":"HUMAN_CONFIRMED"}'
+
+HUMAN_CONFIRMED means the human accepted the agent's version. The system mirrors
+the agent belief into the human model, stamps both grounded, and marks the
+divergence REPAIRED.
+
+Alternative outcomes:
+    {"outcome":"HUMAN_CORRECTED","statement":"Actually I work at Initech."}
+        -> the human's statement revises BOTH perspectives (human is authoritative)
+    {"outcome":"HUMAN_UNSURE"}     -> divergence reopens
+    {"outcome":"NO_RESPONSE"}      -> divergence reopens
+
+--- 3.6  Explain: full audit trace of any decision -----------------------------
+
+    Invoke-RestMethod -Uri http://localhost:8080/api/v1/grounding/acts/<ACT_ID>/explain
+
+Returns the act, the divergence that triggered it, and both beliefs - i.e. the
+answer to "why did you interrupt me?" / "why did you assume that?".
+
+--- 3.7  Verify the repair ------------------------------------------------------
+
+    Invoke-RestMethod -Method Post -Uri http://localhost:8080/api/v1/grounding/scan/user-1
+
+Expected: empty list (perspectives now agree; nothing to repair).
+
+    Invoke-RestMethod -Uri "http://localhost:8080/api/v1/grounding/divergences?entityId=user-1"
+
+Shows the divergence history with status REPAIRED.
+
+--------------------------------------------------------------------------------
+OTHER USEFUL ENDPOINTS
+--------------------------------------------------------------------------------
+    GET  http://localhost:8080/api/v1/beliefs?entityId=user-1        all beliefs
+    GET  http://localhost:8080/api/v1/beliefs/entity/user-1          entity memory
+    GET  http://localhost:8080/api/v1/beliefs/explain/{beliefId}     why a belief exists
+    GET  http://localhost:8080/api/v1/beliefs/{beliefId}/audit       audit trail
+    GET  http://localhost:8080/api/v1/grounding/acts?entityId=user-1 all acts
+    GET  http://localhost:8080/api/v1/beliefs/stats                  store stats
+
+Bash/curl equivalents (Git Bash / WSL), example for 3.1:
+    curl -X POST http://localhost:8080/api/v1/beliefs/ingest \
+      -H 'Content-Type: application/json' \
+      -d '{"statement":"I work at Acme.","entityId":"user-1","perspective":"AGENT_WORLD"}'
+
+--------------------------------------------------------------------------------
+CONFIGURATION (optional)
+--------------------------------------------------------------------------------
+Grounding policy economics are tunable via environment variables (defaults shown):
+    BELIEFDB_GROUNDING_ASK_COST=0.30        cost of asking the human
+    BELIEFDB_GROUNDING_TELL_COST=0.12       cost of telling/correcting
+    BELIEFDB_GROUNDING_CONFIRM_COST=0.18    cost of a cheap confirmation
+    BELIEFDB_GROUNDING_MAX_BUDGET=1.0       interruption budget per window
+    BELIEFDB_GROUNDING_BUDGET_WINDOW_MINUTES=30
+    BELIEFDB_GROUNDING_CRITICAL_EXPECTED_COST=0.75   gaps above this may override budget
+
+Full algorithm description: docs\GROUNDING.md
+
+--------------------------------------------------------------------------------
+TROUBLESHOOTING
+--------------------------------------------------------------------------------
+1. "Unable to delete directory ...\build"
+   OneDrive is syncing build output and locking files. Re-run the command, or:
+       Remove-Item -Recurse -Force build
+   then retry. (Long-term: move the project outside OneDrive.)
+
+2. "error: release version 21 not supported"
+   Should not happen anymore (Gradle auto-downloads JDK 21 via the toolchain).
+   If it does, delete the .gradle folder and re-run.
+
+3. docker compose fails / connection refused on port 8080
+   - Ensure Docker Desktop is fully started before "docker compose up --build".
+   - Port 5432 or 8080 already in use? Stop the conflicting service or change
+     SERVER_PORT in docker-compose.yml.
+
+4. Endpoints return 401/403
+   Security is disabled by default (BELIEFDB_SECURITY_ENABLED=false). If you
+   enabled it, get a token first:
+       POST http://localhost:8080/api/v1/auth/dev-token
+   and send it as:  Authorization: Bearer <token>
+
+5. Want a clean database?
+       docker compose down -v      (the -v wipes the Postgres volume)
+
+================================================================================
+QUICK REFERENCE - MINIMUM HAPPY PATH
+================================================================================
+    .\gradlew.bat test --no-daemon          # 1. verify build (25 tests pass)
+    docker compose up --build               # 2. start system, wait for startup
+    # 3. in a second window: run steps 3.1 -> 3.7 above
+    docker compose down                     # 4. stop
+================================================================================

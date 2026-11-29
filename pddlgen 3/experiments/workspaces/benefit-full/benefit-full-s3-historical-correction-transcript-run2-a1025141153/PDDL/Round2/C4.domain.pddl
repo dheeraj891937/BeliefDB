@@ -1,0 +1,33 @@
+(define (domain blocksworld-r2-c4)
+ (:requirements :strips :typing :negative-preconditions)
+ (:types block table crane)
+ (:predicates
+  (clear ?x - block)
+  (flagged ?t - table)
+  (handempty ?c - crane)
+  (heavy ?x - block)
+  (heavy-capable ?c - crane)
+  (marked ?x - block)
+  (on ?x - block ?y - block)
+  (ontable ?x - block ?t - table)
+  (sealed ?x - block)
+  (table-full ?t - table)
+  (holding ?c - crane ?x - block)
+ )
+ (:action pickup-from-table
+  :parameters (?c - crane ?b - block ?t - table)
+  :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (heavy ?b)))
+  :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)) (not (clear ?b)) (not (table-full ?t))))
+ (:action putdown-on-table
+  :parameters (?c - crane ?b - block ?t - table)
+  :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t)))
+  :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (clear ?b)))
+ (:action unstack
+  :parameters (?c - crane ?top - block ?bottom - block)
+  :precondition (and (handempty ?c) (clear ?top) (on ?top ?bottom) (not (heavy ?top)))
+  :effect (and (not (handempty ?c)) (holding ?c ?top) (not (on ?top ?bottom)) (not (clear ?top)) (clear ?bottom)))
+ (:action stack
+  :parameters (?c - crane ?top - block ?bottom - block)
+  :precondition (and (holding ?c ?top) (clear ?bottom) (not (marked ?bottom)) (not (sealed ?top)))
+  :effect (and (handempty ?c) (not (holding ?c ?top)) (on ?top ?bottom) (not (clear ?bottom)) (clear ?top)))
+)

@@ -1,0 +1,33 @@
+(define (domain blocks-crane-c1)
+(:requirements :strips :typing :negative-preconditions)
+(:types block crane table)
+(:predicates
+ (on ?b - block ?u - block)
+ (on-table ?b - block ?t - table)
+ (clear ?b - block)
+ (holding ?c - crane ?b - block)
+ (crane-empty ?c - crane)
+ (heavy ?b - block)
+ (light ?b - block)
+)
+(:action pick-up-from-table
+ :parameters (?c - crane ?b - block ?t - table)
+ :precondition (and (on-table ?b ?t) (clear ?b) (crane-empty ?c))
+ :effect (and (holding ?c ?b) (not (on-table ?b ?t)) (not (clear ?b)) (not (crane-empty ?c)))
+)
+(:action put-down-on-table
+ :parameters (?c - crane ?b - block ?t - table)
+ :precondition (holding ?c ?b)
+ :effect (and (on-table ?b ?t) (clear ?b) (crane-empty ?c) (not (holding ?c ?b)))
+)
+(:action pick-up-from-block
+ :parameters (?c - crane ?b - block ?u - block)
+ :precondition (and (on ?b ?u) (clear ?b) (crane-empty ?c))
+ :effect (and (holding ?c ?b) (clear ?u) (not (on ?b ?u)) (not (clear ?b)) (not (crane-empty ?c)))
+)
+(:action stack
+ :parameters (?c - crane ?b - block ?u - block)
+ :precondition (and (holding ?c ?b) (clear ?u))
+ :effect (and (on ?b ?u) (clear ?b) (crane-empty ?c) (not (holding ?c ?b)) (not (clear ?u)))
+)
+)

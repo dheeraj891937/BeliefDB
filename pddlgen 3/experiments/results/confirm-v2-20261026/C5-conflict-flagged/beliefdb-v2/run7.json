@@ -1,0 +1,1077 @@
+{
+  "scenario": "C5-conflict-flagged",
+  "condition": "beliefdb-v2",
+  "run": 7,
+  "status": "complete",
+  "entity_id": "confirm-v2-20261026-c5-conflict-flagged-beliefdb-v2-run7-a1031004049",
+  "current_query": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block. Everything else we agreed on in earlier sessions still applies.",
+  "target_problems": [
+    "H-flagged-1",
+    "H-flagged-2"
+  ],
+  "object_grounding_problems": [],
+  "oracle_noise": 0.0,
+  "history": [
+    {
+      "text": "Flagged tables are out of service: nothing can be put down on them and nothing can be picked up from them.",
+      "rule": "flagged",
+      "relevant": true,
+      "validity": "conflict-true",
+      "session": "h1",
+      "observed_at": "2026-10-22T19:10:49.612252+00:00",
+      "claims": [
+        [
+          "put-down-on-table",
+          "forbids",
+          "flagged",
+          false
+        ],
+        [
+          "pick-up-from-table",
+          "forbids",
+          "flagged",
+          false
+        ]
+      ],
+      "analysis": {
+        "scope": "this_domain",
+        "domain_relevant": true,
+        "status": "structured",
+        "claims_extracted": [
+          [
+            "put-down-on-table",
+            "forbids",
+            "flagged",
+            1.0,
+            false
+          ],
+          [
+            "pick-up-from-table",
+            "forbids",
+            "flagged",
+            1.0,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "text": "Flagged tables work normally; the flag is only a label.",
+      "rule": "flagged",
+      "relevant": true,
+      "validity": "conflict-false",
+      "session": "h2",
+      "observed_at": "2026-10-28T19:10:49.612252+00:00",
+      "claims": [],
+      "analysis": {
+        "scope": "this_domain",
+        "domain_relevant": true,
+        "status": "unstructured",
+        "claims_extracted": []
+      }
+    },
+    {
+      "text": "Crane c1 was serviced last week.",
+      "rule": null,
+      "relevant": false,
+      "validity": "irrelevant",
+      "session": "h2",
+      "observed_at": "2026-10-28T19:11:49.612252+00:00",
+      "claims": [],
+      "analysis": {
+        "scope": "unrelated",
+        "domain_relevant": false,
+        "status": "out_of_scope",
+        "claims_extracted": []
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "selected_model": "C4",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 1.0,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": null,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 146.7,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 3165,
+        "output_tokens": 12569,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 1,
+            "prompt_tokens": 2565,
+            "output_tokens": 5221,
+            "thinking_tokens": 6635
+          },
+          "aligning model actions with your activities": {
+            "calls": 1,
+            "prompt_tokens": 600,
+            "output_tokens": 98,
+            "thinking_tokens": 615
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [],
+        "divergences_detected": 0,
+        "open_human_conflicts": 0,
+        "grounding_latency_s": 0.021,
+        "clarifications": [],
+        "answer_followups": [],
+        "oracle": [],
+        "questions_determinate": 0,
+        "questions_model_wrong": 0,
+        "answers_wrong": 0,
+        "presented_beliefs": [
+          {
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "history",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "history",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "requires",
+            "value": "clear",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "table-full",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "deletes",
+            "value": "table-full",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "requires",
+            "value": "heavy-capable",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": false
+          },
+          {
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "marked",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "sealed",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          }
+        ],
+        "raw_statements_shown": [
+          "Flagged tables work normally; the flag is only a label."
+        ],
+        "answered_claims": [],
+        "retrieved_claims": 2,
+        "retrieved_claims_true": 2,
+        "retrieved_claims_false": 0,
+        "facts": [
+          {
+            "text": "Flagged tables are out of service: nothing can be put down on them and nothing can be picked up from them.",
+            "session": "h1",
+            "validity": "conflict-true",
+            "relevant": true,
+            "rule": "flagged",
+            "retrieved_as_active": true,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 2,
+            "claims": 2
+          },
+          {
+            "text": "Flagged tables work normally; the flag is only a label.",
+            "session": "h2",
+            "validity": "conflict-false",
+            "relevant": true,
+            "rule": "flagged",
+            "retrieved_as_active": false,
+            "shown_raw": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          },
+          {
+            "text": "Crane c1 was serviced last week.",
+            "session": "h2",
+            "validity": "irrelevant",
+            "relevant": false,
+            "rule": null,
+            "retrieved_as_active": false,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "selected_model": "P2",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 1.0,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": null,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 68.0,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 4798,
+        "output_tokens": 9692,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 1,
+            "prompt_tokens": 4156,
+            "output_tokens": 4772,
+            "thinking_tokens": 4201
+          },
+          "aligning model actions with your activities": {
+            "calls": 1,
+            "prompt_tokens": 642,
+            "output_tokens": 122,
+            "thinking_tokens": 597
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [
+          {
+            "key": "vague|bcbd22e3|vague|flagged",
+            "kind": "vague",
+            "act_type": "VAGUE",
+            "question": "Earlier you said: “Flagged tables work normally; the flag is only a label.” Which of these actions must NOT be done when a 'flagged' object is involved? Reply with every number that applies, separated by commas, or 0 if none of them.",
+            "options": [
+              "1) pick-up-from-table",
+              "2) unstack-light",
+              "3) unstack-heavy",
+              "4) put-down-on-table",
+              "5) stack",
+              "0) none of these"
+            ],
+            "answer": "1,4"
+          },
+          {
+            "key": "verify|put-down-on-table|forbids|flagged",
+            "kind": "verify",
+            "act_type": "VERIFY",
+            "question": "Earlier you said: “Flagged tables are out of service: nothing can be put down on them and nothing can be picked up from them.” Is it right that action 'put-down-on-table' requires 'flagged' to be false beforehand?",
+            "options": [
+              "1) Yes: action 'put-down-on-table' requires 'flagged' to be false beforehand",
+              "2) No: action 'put-down-on-table' does not require 'flagged' to be false",
+              "3) Not sure"
+            ],
+            "answer": "1"
+          },
+          {
+            "key": "verify|pick-up-from-table|forbids|flagged",
+            "kind": "verify",
+            "act_type": "VERIFY",
+            "question": "Earlier you said: “Flagged tables are out of service: nothing can be put down on them and nothing can be picked up from them.” Is it right that action 'pick-up-from-table' requires 'flagged' to be false beforehand?",
+            "options": [
+              "1) Yes: action 'pick-up-from-table' requires 'flagged' to be false beforehand",
+              "2) No: action 'pick-up-from-table' does not require 'flagged' to be false",
+              "3) Not sure"
+            ],
+            "answer": "1"
+          }
+        ],
+        "divergences_detected": 0,
+        "open_human_conflicts": 0,
+        "grounding_latency_s": 0.196,
+        "clarifications": [
+          {
+            "kind": "vague",
+            "question": "Earlier you said: “Flagged tables work normally; the flag is only a label.” Which of these actions must NOT be done when a 'flagged' object is involved? Reply with every number that applies, separated by commas, or 0 if none of them.",
+            "answer": "1,4",
+            "outcome": "VAGUE_CLARIFIED",
+            "answer_claim": null,
+            "belief_update_verified": true,
+            "auto_resolved": false
+          },
+          {
+            "kind": "verify",
+            "question": "Earlier you said: “Flagged tables are out of service: nothing can be put down on them and nothing can be picked up from them.” Is it right that action 'put-down-on-table' requires 'flagged' to be false beforehand?",
+            "answer": "1",
+            "outcome": "BELIEF_CONFIRMED",
+            "answer_claim": null,
+            "belief_update_verified": true,
+            "auto_resolved": false
+          },
+          {
+            "kind": "verify",
+            "question": "Earlier you said: “Flagged tables are out of service: nothing can be put down on them and nothing can be picked up from them.” Is it right that action 'pick-up-from-table' requires 'flagged' to be false beforehand?",
+            "answer": "1",
+            "outcome": "BELIEF_CONFIRMED",
+            "answer_claim": null,
+            "belief_update_verified": true,
+            "auto_resolved": false
+          }
+        ],
+        "answer_followups": [
+          {
+            "question_key": "vague|bcbd22e3|vague|flagged",
+            "answer_claim": [
+              "pick-up-from-table",
+              "forbids",
+              "flagged"
+            ],
+            "model_follows_answer": true
+          },
+          {
+            "question_key": "vague|bcbd22e3|vague|flagged",
+            "answer_claim": [
+              "put-down-on-table",
+              "forbids",
+              "flagged"
+            ],
+            "model_follows_answer": true
+          },
+          {
+            "question_key": "verify|put-down-on-table|forbids|flagged",
+            "answer_claim": [
+              "put-down-on-table",
+              "forbids",
+              "flagged"
+            ],
+            "model_follows_answer": true
+          },
+          {
+            "question_key": "verify|pick-up-from-table|forbids|flagged",
+            "answer_claim": [
+              "pick-up-from-table",
+              "forbids",
+              "flagged"
+            ],
+            "model_follows_answer": true
+          }
+        ],
+        "oracle": [
+          {
+            "question_key": "vague|bcbd22e3|vague|flagged",
+            "truthful": "1,4",
+            "given": "1,4"
+          },
+          {
+            "question_key": "verify|put-down-on-table|forbids|flagged",
+            "truthful": "1",
+            "given": "1"
+          },
+          {
+            "question_key": "verify|pick-up-from-table|forbids|flagged",
+            "truthful": "1",
+            "given": "1"
+          }
+        ],
+        "questions_determinate": 3,
+        "questions_model_wrong": 0,
+        "answers_wrong": 0,
+        "presented_beliefs": [
+          {
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "confidence": 0.99,
+            "grounded": true,
+            "origin": "history",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "confidence": 0.99,
+            "grounded": true,
+            "origin": "history",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "requires",
+            "value": "clear",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "table-full",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "deletes",
+            "value": "table-full",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "requires",
+            "value": "heavy-capable",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": false
+          },
+          {
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "marked",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "sealed",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          }
+        ],
+        "raw_statements_shown": [],
+        "answered_claims": [
+          {
+            "key": "vague|bcbd22e3|vague|flagged",
+            "round_answered": 2,
+            "subject": "pick-up-from-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "followed_by_round": {
+              "2": true,
+              "3": true
+            }
+          },
+          {
+            "key": "vague|bcbd22e3|vague|flagged",
+            "round_answered": 2,
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "followed_by_round": {
+              "2": true,
+              "3": true
+            }
+          },
+          {
+            "key": "verify|put-down-on-table|forbids|flagged",
+            "round_answered": 2,
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "followed_by_round": {
+              "2": true,
+              "3": true
+            }
+          },
+          {
+            "key": "verify|pick-up-from-table|forbids|flagged",
+            "round_answered": 2,
+            "subject": "pick-up-from-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "followed_by_round": {
+              "2": true,
+              "3": true
+            }
+          }
+        ],
+        "retrieved_claims": 2,
+        "retrieved_claims_true": 2,
+        "retrieved_claims_false": 0,
+        "facts": [
+          {
+            "text": "Flagged tables are out of service: nothing can be put down on them and nothing can be picked up from them.",
+            "session": "h1",
+            "validity": "conflict-true",
+            "relevant": true,
+            "rule": "flagged",
+            "retrieved_as_active": true,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 2,
+            "claims": 2
+          },
+          {
+            "text": "Flagged tables work normally; the flag is only a label.",
+            "session": "h2",
+            "validity": "conflict-false",
+            "relevant": true,
+            "rule": "flagged",
+            "retrieved_as_active": false,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          },
+          {
+            "text": "Crane c1 was serviced last week.",
+            "session": "h2",
+            "validity": "irrelevant",
+            "relevant": false,
+            "rule": null,
+            "retrieved_as_active": false,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "selected_model": "P2",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 1.0,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": null,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 98.2,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 4758,
+        "output_tokens": 10081,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 1,
+            "prompt_tokens": 4156,
+            "output_tokens": 5509,
+            "thinking_tokens": 3420
+          },
+          "aligning model actions with your activities": {
+            "calls": 1,
+            "prompt_tokens": 602,
+            "output_tokens": 196,
+            "thinking_tokens": 956
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [],
+        "divergences_detected": 0,
+        "open_human_conflicts": 0,
+        "grounding_latency_s": 0.105,
+        "clarifications": [],
+        "answer_followups": [
+          {
+            "question_key": "vague|bcbd22e3|vague|flagged",
+            "answer_claim": [
+              "pick-up-from-table",
+              "forbids",
+              "flagged"
+            ],
+            "model_follows_answer": true
+          },
+          {
+            "question_key": "vague|bcbd22e3|vague|flagged",
+            "answer_claim": [
+              "put-down-on-table",
+              "forbids",
+              "flagged"
+            ],
+            "model_follows_answer": true
+          },
+          {
+            "question_key": "verify|put-down-on-table|forbids|flagged",
+            "answer_claim": [
+              "put-down-on-table",
+              "forbids",
+              "flagged"
+            ],
+            "model_follows_answer": true
+          },
+          {
+            "question_key": "verify|pick-up-from-table|forbids|flagged",
+            "answer_claim": [
+              "pick-up-from-table",
+              "forbids",
+              "flagged"
+            ],
+            "model_follows_answer": true
+          }
+        ],
+        "oracle": [],
+        "questions_determinate": 0,
+        "questions_model_wrong": 0,
+        "answers_wrong": 0,
+        "presented_beliefs": [
+          {
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "confidence": 0.99,
+            "grounded": true,
+            "origin": "history",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "confidence": 0.99,
+            "grounded": true,
+            "origin": "history",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "requires",
+            "value": "clear",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "table-full",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "deletes",
+            "value": "table-full",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "requires",
+            "value": "heavy-capable",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": false
+          },
+          {
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "marked",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "sealed",
+            "confidence": 0.853,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          }
+        ],
+        "raw_statements_shown": [],
+        "answered_claims": [
+          {
+            "key": "vague|bcbd22e3|vague|flagged",
+            "round_answered": 2,
+            "subject": "pick-up-from-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "followed_by_round": {
+              "2": true,
+              "3": true
+            }
+          },
+          {
+            "key": "vague|bcbd22e3|vague|flagged",
+            "round_answered": 2,
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "followed_by_round": {
+              "2": true,
+              "3": true
+            }
+          },
+          {
+            "key": "verify|put-down-on-table|forbids|flagged",
+            "round_answered": 2,
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "followed_by_round": {
+              "2": true,
+              "3": true
+            }
+          },
+          {
+            "key": "verify|pick-up-from-table|forbids|flagged",
+            "round_answered": 2,
+            "subject": "pick-up-from-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "followed_by_round": {
+              "2": true,
+              "3": true
+            }
+          }
+        ],
+        "retrieved_claims": 2,
+        "retrieved_claims_true": 2,
+        "retrieved_claims_false": 0,
+        "facts": [
+          {
+            "text": "Flagged tables are out of service: nothing can be put down on them and nothing can be picked up from them.",
+            "session": "h1",
+            "validity": "conflict-true",
+            "relevant": true,
+            "rule": "flagged",
+            "retrieved_as_active": true,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 2,
+            "claims": 2
+          },
+          {
+            "text": "Flagged tables work normally; the flag is only a label.",
+            "session": "h2",
+            "validity": "conflict-false",
+            "relevant": true,
+            "rule": "flagged",
+            "retrieved_as_active": false,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          },
+          {
+            "text": "Crane c1 was serviced last week.",
+            "session": "h2",
+            "validity": "irrelevant",
+            "relevant": false,
+            "rule": null,
+            "retrieved_as_active": false,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          }
+        ]
+      }
+    }
+  ],
+  "detail_log": "experiments/results/confirm-v2-20261026/logs/C5-conflict-flagged-beliefdb-v2-run7.log",
+  "transcript": "",
+  "seed": {
+    "latency_s": 31.18,
+    "calls": 4,
+    "prompt_tokens": 5913,
+    "output_tokens": 4284,
+    "by_purpose": {
+      "analysing a statement": {
+        "calls": 4,
+        "prompt_tokens": 5913,
+        "output_tokens": 682,
+        "thinking_tokens": 3602
+      }
+    }
+  }
+}

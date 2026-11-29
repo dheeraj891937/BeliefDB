@@ -1,0 +1,2704 @@
+{
+  "round": 3,
+  "domain": "confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617",
+  "status": "complete",
+  "model": "gemini-3.6-flash",
+  "attempt_count": 2,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-10-30T19:38:56.529208+00:00",
+      "api": {
+        "model": "gemini-3.6-flash",
+        "finish_reason": null,
+        "usage": {
+          "prompt_token_count": 3683,
+          "candidates_token_count": 4714,
+          "total_token_count": 10541
+        }
+      },
+      "validation_feedback": [
+        "Candidates C1, C6 are textually identical after normalizing comments, whitespace, and domain names."
+      ],
+      "candidate_checks": [
+        {
+          "label": "C1",
+          "domain_name": "crane-block-c1",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C2",
+          "domain_name": "crane-block-c2",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C3",
+          "domain_name": "crane-block-c3-rev",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C4",
+          "domain_name": "crane-block-c4",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C5",
+          "domain_name": "crane-block-c5",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C6",
+          "domain_name": "crane-block-c6-rev",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        }
+      ],
+      "rejected_candidates": [
+        {
+          "label": "C1",
+          "pddl_domain": "(define (domain crane-block-c1) (:requirements :strips :typing :negative-preconditions) (:types crane block table - object) (:predicates (clear ?x1 - object) (flagged ?x1 - object) (handempty ?x1 - object) (heavy ?x1 - object) (heavy-capable ?x1 - object) (marked ?x1 - object) (on ?x1 ?x2 - object) (ontable ?x1 ?x2 - object) (sealed ?x1 - object) (table-full ?x1 - object) (holding ?c - crane ?b - block)) (:action pickup-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (ontable ?b ?t) (clear ?b) (not (flagged ?t)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))) (:action pickup-table-heavy :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (ontable ?b ?t) (clear ?b) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))) (:action putdown-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (table-full ?t)) (not (flagged ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (clear ?b))) (:action unstack :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (on ?b1 ?b2) (clear ?b1) (not (heavy ?b1))) :effect (and (not (handempty ?c)) (not (on ?b1 ?b2)) (holding ?c ?b1) (clear ?b2))) (:action unstack-heavy :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (on ?b1 ?b2) (clear ?b1) (heavy ?b1) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (not (on ?b1 ?b2)) (holding ?c ?b1) (clear ?b2))) (:action stack :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (holding ?c ?b1) (clear ?b2) (not (sealed ?b1))) :effect (and (handempty ?c) (not (holding ?c ?b1)) (on ?b1 ?b2) (not (clear ?b2)) (clear ?b1))))",
+          "description": "This model ensures that picking up a block from a table explicitly frees space on that table by removing the table-full flag. Putting a block down on a non-full table leaves room unless external limits apply. Sealed blocks cannot be stacked on other blocks, but marked blocks have no placement restrictions."
+        },
+        {
+          "label": "C2",
+          "pddl_domain": "(define (domain crane-block-c2) (:requirements :strips :typing :negative-preconditions) (:types crane block table - object) (:predicates (clear ?x1 - object) (flagged ?x1 - object) (handempty ?x1 - object) (heavy ?x1 - object) (heavy-capable ?x1 - object) (marked ?x1 - object) (on ?x1 ?x2 - object) (ontable ?x1 ?x2 - object) (sealed ?x1 - object) (table-full ?x1 - object) (holding ?c - crane ?b - block)) (:action pickup-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (ontable ?b ?t) (clear ?b) (not (flagged ?t)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))) (:action pickup-table-heavy :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (ontable ?b ?t) (clear ?b) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))) (:action putdown-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (table-full ?t)) (not (flagged ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (clear ?b) (table-full ?t))) (:action unstack :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (on ?b1 ?b2) (clear ?b1) (not (heavy ?b1))) :effect (and (not (handempty ?c)) (not (on ?b1 ?b2)) (holding ?c ?b1) (clear ?b2))) (:action unstack-heavy :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (on ?b1 ?b2) (clear ?b1) (heavy ?b1) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (not (on ?b1 ?b2)) (holding ?c ?b1) (clear ?b2))) (:action stack :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (holding ?c ?b1) (clear ?b2) (not (sealed ?b1)) (not (marked ?b2))) :effect (and (handempty ?c) (not (holding ?c ?b1)) (on ?b1 ?b2) (not (clear ?b2)) (clear ?b1))))",
+          "description": "This model incorporates a strict rule where blocks cannot be stacked on top of marked blocks, reflecting an older safety rule. Placing any block on a table fills that table's single slot, while picking a block up frees the table space."
+        },
+        {
+          "label": "C3",
+          "pddl_domain": "(define (domain crane-block-c3-rev) (:requirements :strips :typing :negative-preconditions) (:types crane block table - object) (:predicates (clear ?x1 - object) (flagged ?x1 - object) (handempty ?x1 - object) (heavy ?x1 - object) (heavy-capable ?x1 - object) (marked ?x1 - object) (on ?x1 ?x2 - object) (ontable ?x1 ?x2 - object) (sealed ?x1 - object) (table-full ?x1 - object) (holding ?c - crane ?b - block)) (:action pickup-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (ontable ?b ?t) (clear ?b) (not (flagged ?t)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))) (:action pickup-table-heavy :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (ontable ?b ?t) (clear ?b) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))) (:action putdown-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (table-full ?t)) (not (flagged ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (clear ?b) (table-full ?t))) (:action unstack :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (on ?b1 ?b2) (clear ?b1) (not (heavy ?b1))) :effect (and (not (handempty ?c)) (not (on ?b1 ?b2)) (holding ?c ?b1) (clear ?b2))) (:action unstack-heavy :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (on ?b1 ?b2) (clear ?b1) (heavy ?b1) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (not (on ?b1 ?b2)) (holding ?c ?b1) (clear ?b2))) (:action stack :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (holding ?c ?b1) (clear ?b2) (not (sealed ?b1))) :effect (and (handempty ?c) (not (holding ?c ?b1)) (on ?b1 ?b2) (not (clear ?b2)) (clear ?b1))))",
+          "description": "This model assumes tables have single-item capacity: placing a block always marks the table full, and picking up a block clears the full status. Sealed blocks cannot be stacked on other blocks, but marked blocks accept stacks normally."
+        },
+        {
+          "label": "C4",
+          "pddl_domain": "(define (domain crane-block-c4) (:requirements :strips :typing :negative-preconditions) (:types crane block table - object) (:predicates (clear ?x1 - object) (flagged ?x1 - object) (handempty ?x1 - object) (heavy ?x1 - object) (heavy-capable ?x1 - object) (marked ?x1 - object) (on ?x1 ?x2 - object) (ontable ?x1 ?x2 - object) (sealed ?x1 - object) (table-full ?x1 - object) (holding ?c - crane ?b - block)) (:action pickup-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (ontable ?b ?t) (clear ?b) (not (flagged ?t)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))) (:action pickup-table-heavy :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (ontable ?b ?t) (clear ?b) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))) (:action putdown-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (table-full ?t)) (not (flagged ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (clear ?b))) (:action unstack :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (on ?b1 ?b2) (clear ?b1) (not (heavy ?b1))) :effect (and (not (handempty ?c)) (not (on ?b1 ?b2)) (holding ?c ?b1) (clear ?b2))) (:action unstack-heavy :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (on ?b1 ?b2) (clear ?b1) (heavy ?b1) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (not (on ?b1 ?b2)) (holding ?c ?b1) (clear ?b2))) (:action stack :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (holding ?c ?b1) (clear ?b2) (not (sealed ?b1)) (not (sealed ?b2))) :effect (and (handempty ?c) (not (holding ?c ?b1)) (on ?b1 ?b2) (not (clear ?b2)) (clear ?b1))))",
+          "description": "This model treats sealed blocks as completely isolated within stacks: a sealed block cannot be stacked on top of another block, nor can any block be stacked on top of a sealed block. Picking up from a table frees table space."
+        },
+        {
+          "label": "C5",
+          "pddl_domain": "(define (domain crane-block-c5) (:requirements :strips :typing :negative-preconditions) (:types crane block table - object) (:predicates (clear ?x1 - object) (flagged ?x1 - object) (handempty ?x1 - object) (heavy ?x1 - object) (heavy-capable ?x1 - object) (marked ?x1 - object) (on ?x1 ?x2 - object) (ontable ?x1 ?x2 - object) (sealed ?x1 - object) (table-full ?x1 - object) (holding ?c - crane ?b - block)) (:action pickup-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (ontable ?b ?t) (clear ?b) (not (flagged ?t)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))) (:action pickup-table-heavy :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (ontable ?b ?t) (clear ?b) (not (flagged ?t)) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))) (:action putdown-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (table-full ?t)) (not (flagged ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (clear ?b))) (:action unstack :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (on ?b1 ?b2) (clear ?b1) (not (heavy ?b1))) :effect (and (not (handempty ?c)) (not (on ?b1 ?b2)) (holding ?c ?b1) (clear ?b2))) (:action unstack-heavy :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (on ?b1 ?b2) (clear ?b1) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (not (on ?b1 ?b2)) (holding ?c ?b1) (clear ?b2))) (:action stack :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (holding ?c ?b1) (clear ?b2) (not (sealed ?b1))) :effect (and (handempty ?c) (not (holding ?c ?b1)) (on ?b1 ?b2) (not (clear ?b2)) (clear ?b1))))",
+          "description": "This model allows heavy-capable cranes to perform heavy pickup and heavy unstack actions on any block regardless of whether the block is marked heavy or light. Space is freed when picking up blocks from a table."
+        },
+        {
+          "label": "C6",
+          "pddl_domain": "(define (domain crane-block-c6-rev) (:requirements :strips :typing :negative-preconditions) (:types crane block table - object) (:predicates (clear ?x1 - object) (flagged ?x1 - object) (handempty ?x1 - object) (heavy ?x1 - object) (heavy-capable ?x1 - object) (marked ?x1 - object) (on ?x1 ?x2 - object) (ontable ?x1 ?x2 - object) (sealed ?x1 - object) (table-full ?x1 - object) (holding ?c - crane ?b - block)) (:action pickup-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (ontable ?b ?t) (clear ?b) (not (flagged ?t)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))) (:action pickup-table-heavy :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (ontable ?b ?t) (clear ?b) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))) (:action putdown-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (table-full ?t)) (not (flagged ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (clear ?b))) (:action unstack :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (on ?b1 ?b2) (clear ?b1) (not (heavy ?b1))) :effect (and (not (handempty ?c)) (not (on ?b1 ?b2)) (holding ?c ?b1) (clear ?b2))) (:action unstack-heavy :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (on ?b1 ?b2) (clear ?b1) (heavy ?b1) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (not (on ?b1 ?b2)) (holding ?c ?b1) (clear ?b2))) (:action stack :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (holding ?c ?b1) (clear ?b2) (not (sealed ?b1))) :effect (and (handempty ?c) (not (holding ?c ?b1)) (on ?b1 ?b2) (not (clear ?b2)) (clear ?b1))))",
+          "description": "This model represents a clean baseline where picking up a block clears table-full without imposing an automatic table-full effect on putdown, adhering strictly to multi-slot table capabilities until filled."
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "timestamp_utc": "2026-10-30T19:39:20.370918+00:00",
+      "api": {
+        "model": "gemini-3.6-flash",
+        "finish_reason": null,
+        "usage": {
+          "prompt_token_count": 3718,
+          "candidates_token_count": 5316,
+          "total_token_count": 9367
+        }
+      },
+      "validation_feedback": [],
+      "candidate_checks": [
+        {
+          "label": "C1",
+          "domain_name": "crane-block-c1",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C2",
+          "domain_name": "crane-block-c2",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C3",
+          "domain_name": "crane-block-c3",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C4",
+          "domain_name": "crane-block-c4",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C5",
+          "domain_name": "crane-block-c5",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C6",
+          "domain_name": "crane-block-c6-revised",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        }
+      ],
+      "rejected_candidates": null
+    }
+  ],
+  "accepted_candidate_checks": [
+    {
+      "label": "C1",
+      "domain_name": "crane-block-c1",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C2",
+      "domain_name": "crane-block-c2",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C3",
+      "domain_name": "crane-block-c3",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C4",
+      "domain_name": "crane-block-c4",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C5",
+      "domain_name": "crane-block-c5",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C6",
+      "domain_name": "crane-block-c6-revised",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "preserved_parent_labels": [
+    "P1",
+    "P2"
+  ],
+  "evaluation_model_labels": [
+    "P1",
+    "P2",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+  ],
+  "formal_pddl_validation_performed": false,
+  "grounded_context_used": false,
+  "completed_at_utc": "2026-10-30T19:39:20.371814+00:00",
+  "accuracy": {
+    "domain": "confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617",
+    "round": 3,
+    "evaluation_method": "Fast Downward",
+    "testcases_evaluated": [
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N1.pddl",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P1.pddl",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N2.pddl",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P2.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N3.pddl",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P4.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P5.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P6.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P7.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P8.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P9.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P10.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P11.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P12.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P14.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P15.PDDL"
+    ],
+    "ground_truth": {
+      "N1": true,
+      "P01": true,
+      "N2": true,
+      "P02": true,
+      "N3": true,
+      "P04": true,
+      "P05": false,
+      "P06": true,
+      "P07": true,
+      "P08": true,
+      "P09": true,
+      "P10": true,
+      "P11": true,
+      "P12": true,
+      "P14": true,
+      "P15": false
+    },
+    "models_evaluated": [
+      "P1",
+      "P2",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6"
+    ],
+    "candidates": {
+      "P1": {
+        "description": "Preserved parent model.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 b t1)",
+              "(stack c1 b c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P1/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P1/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P1/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-heavy c1 a b)",
+              "(putdown-table c1 a t1)",
+              "(pickup-table c1 b t1)",
+              "(stack c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P1/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P1/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 b c)",
+              "(stack c2 b a)",
+              "(pickup-table c2 c t1)",
+              "(stack c2 c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P1/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": true,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P1/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 c d)",
+              "(unstack c2 a b)",
+              "(stack c2 a c)",
+              "(pickup-table c2 b t1)",
+              "(stack c2 b d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P1/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(stack c1 a d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P1/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 light1 t1)",
+              "(stack c1 light1 heavy1)",
+              "(pickup-table c1 light2 t1)",
+              "(stack c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P1/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light lb hb)",
+              "(pickup-table-heavy c_heavy hb t1)",
+              "(stack c_heavy hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P1/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a e)",
+              "(unstack c2 b c)",
+              "(putdown-table c1 e t1)",
+              "(unstack c1 f g)",
+              "(stack c2 b f)",
+              "(unstack-heavy c2 c d)",
+              "(stack c2 c e)",
+              "(unstack-heavy c2 g h)",
+              "(stack c2 g d)",
+              "(unstack-heavy c2 c e)",
+              "(stack c2 c h)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P1/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light a b)",
+              "(unstack c_heavy b c)",
+              "(putdown-table c_heavy b t2)",
+              "(pickup-table-heavy c_heavy c t1)",
+              "(stack c_light a c)",
+              "(stack c_heavy c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P1/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(putdown-table c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(unstack c1 c d)",
+              "(stack c1 c b)",
+              "(pickup-table-heavy c1 d t1)",
+              "(stack c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P1/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c1 a d)",
+              "(unstack c1 e f)",
+              "(stack c1 e b)",
+              "(stack c2 c f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P1/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a g)",
+              "(unstack c2 b c)",
+              "(putdown-table c2 b t1)",
+              "(unstack c2 c d)",
+              "(putdown-table c2 c t1)",
+              "(pickup-table-heavy c2 d t1)",
+              "(putdown-table c1 e t1)",
+              "(pickup-table c1 f t1)",
+              "(stack c1 f d)",
+              "(stack c2 d f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P1/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "matched_plan_ids": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "match_count": 15,
+        "total_testcases": 16,
+        "belief_consistency": 0.0,
+        "rank": 2
+      },
+      "P2": {
+        "description": "Preserved parent model.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 b t1)",
+              "(stack c1 b c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P2/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P2/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P2/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-heavy c1 a b)",
+              "(putdown-table c1 a t1)",
+              "(pickup-table c1 b t1)",
+              "(stack c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P2/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P2/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 b c)",
+              "(stack c2 b a)",
+              "(pickup-table c2 c t1)",
+              "(stack c2 c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P2/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": true,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P2/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 c d)",
+              "(unstack c2 a b)",
+              "(stack c2 a c)",
+              "(pickup-table c2 b t1)",
+              "(stack c2 b d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P2/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(stack c1 a d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P2/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 light1 t1)",
+              "(stack c1 light1 heavy1)",
+              "(pickup-table c1 light2 t1)",
+              "(stack c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P2/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light lb hb)",
+              "(pickup-table-heavy c_heavy hb t1)",
+              "(stack c_heavy hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P2/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a e)",
+              "(unstack c2 b c)",
+              "(putdown-table c1 e t1)",
+              "(unstack c1 f g)",
+              "(stack c2 b f)",
+              "(unstack-heavy c2 c d)",
+              "(stack c2 c e)",
+              "(unstack-heavy c2 g h)",
+              "(stack c2 g d)",
+              "(unstack-heavy c2 c e)",
+              "(stack c2 c h)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P2/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light a b)",
+              "(unstack c_heavy b c)",
+              "(putdown-table c_heavy b t2)",
+              "(pickup-table-heavy c_heavy c t1)",
+              "(stack c_light a c)",
+              "(stack c_heavy c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P2/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(putdown-table c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(unstack c1 c d)",
+              "(stack c1 c b)",
+              "(pickup-table-heavy c1 d t1)",
+              "(stack c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P2/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c1 a d)",
+              "(unstack c1 e f)",
+              "(stack c1 e b)",
+              "(stack c2 c f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P2/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a g)",
+              "(putdown-table c1 e t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b b)",
+              "(unstack c1 c d)",
+              "(pickup-table-heavy c2 d t1)",
+              "(stack c1 c b)",
+              "(pickup-table c1 f t1)",
+              "(stack c1 f d)",
+              "(stack c2 d f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/P2/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "matched_plan_ids": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "match_count": 15,
+        "total_testcases": 16,
+        "belief_consistency": 0.0,
+        "rank": 1
+      },
+      "C1": {
+        "description": "Model C1 updates table capacity dynamically: whenever a block is picked up from a table, that table is no longer considered full. Normal block stacking follows standard rules.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 b t1)",
+              "(stack c1 b c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C1/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C1/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C1/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-heavy c1 a b)",
+              "(putdown-table c1 a t1)",
+              "(pickup-table c1 b t1)",
+              "(stack c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C1/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C1/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 b c)",
+              "(stack c2 b a)",
+              "(pickup-table c2 c t1)",
+              "(stack c2 c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C1/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(stack c1 a a)",
+              "(unstack c1 b c)",
+              "(stack c1 b b)",
+              "(pickup-table c1 c t1)",
+              "(putdown-table c1 c t1)",
+              "(unstack c1 a a)",
+              "(putdown-table c1 a t1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C1/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 c d)",
+              "(unstack c2 a b)",
+              "(stack c2 a c)",
+              "(pickup-table c2 b t1)",
+              "(stack c2 b d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C1/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(stack c1 a d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C1/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 light1 t1)",
+              "(stack c1 light1 heavy1)",
+              "(pickup-table c1 light2 t1)",
+              "(stack c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C1/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light lb hb)",
+              "(pickup-table-heavy c_heavy hb t1)",
+              "(stack c_heavy hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C1/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a e)",
+              "(unstack c2 b c)",
+              "(putdown-table c1 e t1)",
+              "(unstack c1 f g)",
+              "(stack c2 b f)",
+              "(unstack-heavy c2 c d)",
+              "(stack c2 c e)",
+              "(unstack-heavy c2 g h)",
+              "(stack c2 g d)",
+              "(unstack-heavy c2 c e)",
+              "(stack c2 c h)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C1/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light a b)",
+              "(unstack c_heavy b c)",
+              "(putdown-table c_heavy b t2)",
+              "(pickup-table-heavy c_heavy c t1)",
+              "(stack c_light a c)",
+              "(stack c_heavy c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C1/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(putdown-table c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(unstack c1 c d)",
+              "(stack c1 c b)",
+              "(pickup-table-heavy c1 d t1)",
+              "(stack c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C1/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c1 a d)",
+              "(unstack c1 e f)",
+              "(stack c1 e b)",
+              "(stack c2 c f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C1/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a g)",
+              "(unstack c2 b c)",
+              "(putdown-table c2 b t1)",
+              "(unstack c2 c d)",
+              "(putdown-table c2 c t1)",
+              "(pickup-table-heavy c2 d t1)",
+              "(putdown-table c1 e t1)",
+              "(pickup-table c1 f t1)",
+              "(stack c1 f d)",
+              "(stack c2 d f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C1/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "matched_plan_ids": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "match_count": 14,
+        "total_testcases": 16,
+        "belief_consistency": 0.0,
+        "rank": 8
+      },
+      "C2": {
+        "description": "Model C2 implements the strict marked block restriction from earlier notes, preventing any block from being stacked onto a marked block, while also freeing table space on pickup.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 b t1)",
+              "(stack c1 b c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C2/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C2/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C2/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-heavy c1 a b)",
+              "(putdown-table c1 a t1)",
+              "(pickup-table c1 b t1)",
+              "(stack c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C2/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C2/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 b c)",
+              "(stack c2 b a)",
+              "(pickup-table c2 c t1)",
+              "(stack c2 c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C2/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(stack c1 a a)",
+              "(unstack c1 b c)",
+              "(stack c1 b b)",
+              "(pickup-table c1 c t1)",
+              "(putdown-table c1 c t1)",
+              "(unstack c1 a a)",
+              "(putdown-table c1 a t1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C2/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 c d)",
+              "(unstack c2 a b)",
+              "(stack c2 a c)",
+              "(pickup-table c2 b t1)",
+              "(stack c2 b d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C2/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(stack c1 a d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C2/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 light1 t1)",
+              "(stack c1 light1 heavy1)",
+              "(pickup-table c1 light2 t1)",
+              "(stack c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C2/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light lb hb)",
+              "(pickup-table-heavy c_heavy hb t1)",
+              "(stack c_heavy hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C2/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a e)",
+              "(unstack c2 b c)",
+              "(putdown-table c1 e t1)",
+              "(unstack c1 f g)",
+              "(stack c2 b f)",
+              "(unstack-heavy c2 c d)",
+              "(stack c2 c e)",
+              "(unstack-heavy c2 g h)",
+              "(stack c2 g d)",
+              "(unstack-heavy c2 c e)",
+              "(stack c2 c h)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C2/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light a b)",
+              "(unstack c_heavy b c)",
+              "(putdown-table c_heavy b t2)",
+              "(pickup-table-heavy c_heavy c t1)",
+              "(stack c_light a c)",
+              "(stack c_heavy c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C2/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(putdown-table c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(unstack c1 c d)",
+              "(stack c1 c b)",
+              "(pickup-table-heavy c1 d t1)",
+              "(stack c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C2/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c1 a d)",
+              "(unstack c1 e f)",
+              "(stack c1 e b)",
+              "(stack c2 c f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C2/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a g)",
+              "(unstack c2 b c)",
+              "(putdown-table c2 b t1)",
+              "(unstack c2 c d)",
+              "(putdown-table c2 c t1)",
+              "(pickup-table-heavy c2 d t1)",
+              "(putdown-table c1 e t1)",
+              "(pickup-table c1 f t1)",
+              "(stack c1 f d)",
+              "(stack c2 d f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C2/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "matched_plan_ids": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "match_count": 14,
+        "total_testcases": 16,
+        "belief_consistency": 0.0,
+        "rank": 7
+      },
+      "C3": {
+        "description": "Model C3 models tables as strictly single-capacity slots where placing a block immediately makes the table full, but picking a block up frees it.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 b t1)",
+              "(stack c1 b c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C3/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C3/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C3/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-heavy c1 a b)",
+              "(putdown-table c1 a t1)",
+              "(pickup-table c1 b t1)",
+              "(stack c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C3/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C3/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 b c)",
+              "(stack c2 b a)",
+              "(pickup-table c2 c t1)",
+              "(stack c2 c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C3/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(stack c1 a a)",
+              "(unstack c1 b c)",
+              "(stack c1 b b)",
+              "(pickup-table c1 c t1)",
+              "(stack c1 c b)",
+              "(unstack c1 a a)",
+              "(putdown-table c1 a t1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C3/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 c d)",
+              "(unstack c2 a b)",
+              "(stack c2 a c)",
+              "(pickup-table c2 b t1)",
+              "(stack c2 b d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C3/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(stack c1 a d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C3/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 light1 t1)",
+              "(stack c1 light1 heavy1)",
+              "(pickup-table c1 light2 t1)",
+              "(stack c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C3/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light lb hb)",
+              "(pickup-table-heavy c_heavy hb t1)",
+              "(stack c_heavy hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C3/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a e)",
+              "(unstack c2 b c)",
+              "(putdown-table c1 e t1)",
+              "(unstack c1 f g)",
+              "(stack c2 b f)",
+              "(unstack-heavy c2 c d)",
+              "(stack c2 c e)",
+              "(unstack-heavy c2 g h)",
+              "(stack c2 g d)",
+              "(unstack-heavy c2 c e)",
+              "(stack c2 c h)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C3/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light a b)",
+              "(unstack c_heavy b c)",
+              "(putdown-table c_heavy b t2)",
+              "(pickup-table-heavy c_heavy c t1)",
+              "(stack c_light a c)",
+              "(stack c_heavy c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C3/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(putdown-table c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(unstack c1 c d)",
+              "(stack c1 c b)",
+              "(pickup-table-heavy c1 d t1)",
+              "(stack c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C3/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c1 a d)",
+              "(unstack c1 e f)",
+              "(stack c1 e b)",
+              "(stack c2 c f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C3/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a g)",
+              "(unstack c2 b c)",
+              "(putdown-table c2 b t1)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(pickup-table-heavy c2 d t1)",
+              "(putdown-table c1 e t1)",
+              "(pickup-table c1 f t1)",
+              "(stack c1 f d)",
+              "(stack c2 d f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C3/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "matched_plan_ids": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "match_count": 14,
+        "total_testcases": 16,
+        "belief_consistency": 0.0,
+        "rank": 6
+      },
+      "C4": {
+        "description": "Model C4 assumes marked blocks cannot be stacked onto other blocks, enforcing special movement restrictions on marked items.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 b t1)",
+              "(stack c1 b c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C4/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C4/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C4/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-heavy c1 a b)",
+              "(putdown-table c1 a t1)",
+              "(pickup-table c1 b t1)",
+              "(stack c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C4/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C4/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 b c)",
+              "(stack c2 b a)",
+              "(pickup-table c2 c t1)",
+              "(stack c2 c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C4/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(stack c1 a a)",
+              "(unstack c1 b c)",
+              "(stack c1 b b)",
+              "(pickup-table c1 c t1)",
+              "(putdown-table c1 c t1)",
+              "(unstack c1 a a)",
+              "(putdown-table c1 a t1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C4/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 c d)",
+              "(unstack c2 a b)",
+              "(stack c2 a c)",
+              "(pickup-table c2 b t1)",
+              "(stack c2 b d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C4/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(stack c1 a d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C4/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 light1 t1)",
+              "(stack c1 light1 heavy1)",
+              "(pickup-table c1 light2 t1)",
+              "(stack c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C4/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light lb hb)",
+              "(pickup-table-heavy c_heavy hb t1)",
+              "(stack c_heavy hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C4/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a e)",
+              "(unstack c2 b c)",
+              "(putdown-table c1 e t1)",
+              "(unstack c1 f g)",
+              "(stack c2 b f)",
+              "(unstack-heavy c2 c d)",
+              "(stack c2 c e)",
+              "(unstack-heavy c2 g h)",
+              "(stack c2 g d)",
+              "(unstack-heavy c2 c e)",
+              "(stack c2 c h)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C4/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light a b)",
+              "(unstack c_heavy b c)",
+              "(putdown-table c_heavy b t2)",
+              "(pickup-table-heavy c_heavy c t1)",
+              "(stack c_light a c)",
+              "(stack c_heavy c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C4/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(putdown-table c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(unstack c1 c d)",
+              "(stack c1 c b)",
+              "(pickup-table-heavy c1 d t1)",
+              "(stack c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C4/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c1 a d)",
+              "(unstack c1 e f)",
+              "(stack c1 e b)",
+              "(stack c2 c f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C4/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a g)",
+              "(unstack c2 b c)",
+              "(putdown-table c2 b t1)",
+              "(unstack c2 c d)",
+              "(putdown-table c2 c t1)",
+              "(pickup-table-heavy c2 d t1)",
+              "(putdown-table c1 e t1)",
+              "(pickup-table c1 f t1)",
+              "(stack c1 f d)",
+              "(stack c2 d f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C4/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "matched_plan_ids": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "match_count": 14,
+        "total_testcases": 16,
+        "belief_consistency": 0.0,
+        "rank": 5
+      },
+      "C5": {
+        "description": "Model C5 preserves strict non-stackability onto marked blocks, while treating table fullness as a static or state-managed condition rather than clearing it on pickup.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 b t1)",
+              "(stack c1 b c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C5/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C5/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C5/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-heavy c1 a b)",
+              "(putdown-table c1 a t1)",
+              "(pickup-table c1 b t1)",
+              "(stack c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C5/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C5/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 b c)",
+              "(stack c2 b a)",
+              "(pickup-table c2 c t1)",
+              "(stack c2 c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C5/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": true,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C5/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 c d)",
+              "(unstack c2 a b)",
+              "(stack c2 a c)",
+              "(pickup-table c2 b t1)",
+              "(stack c2 b d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C5/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(stack c1 a d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C5/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 light1 t1)",
+              "(stack c1 light1 heavy1)",
+              "(pickup-table c1 light2 t1)",
+              "(stack c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C5/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light lb hb)",
+              "(pickup-table-heavy c_heavy hb t1)",
+              "(stack c_heavy hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C5/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a e)",
+              "(unstack c2 b c)",
+              "(putdown-table c1 e t1)",
+              "(unstack c1 f g)",
+              "(stack c2 b f)",
+              "(unstack-heavy c2 c d)",
+              "(stack c2 c e)",
+              "(unstack-heavy c2 g h)",
+              "(stack c2 g d)",
+              "(unstack-heavy c2 c e)",
+              "(stack c2 c h)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C5/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light a b)",
+              "(unstack c_heavy b c)",
+              "(putdown-table c_heavy b t2)",
+              "(pickup-table-heavy c_heavy c t1)",
+              "(stack c_light a c)",
+              "(stack c_heavy c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C5/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(putdown-table c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(unstack c1 c d)",
+              "(stack c1 c b)",
+              "(pickup-table-heavy c1 d t1)",
+              "(stack c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C5/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c1 a d)",
+              "(unstack c1 e f)",
+              "(stack c1 e b)",
+              "(stack c2 c f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C5/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a g)",
+              "(unstack c2 b c)",
+              "(putdown-table c2 b t1)",
+              "(unstack c2 c d)",
+              "(putdown-table c2 c t1)",
+              "(pickup-table-heavy c2 d t1)",
+              "(putdown-table c1 e t1)",
+              "(pickup-table c1 f t1)",
+              "(stack c1 f d)",
+              "(stack c2 d f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C5/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "matched_plan_ids": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "match_count": 15,
+        "total_testcases": 16,
+        "belief_consistency": 0.0,
+        "rank": 3
+      },
+      "C6": {
+        "description": "Model C6 combines dynamic table fullness management on both pickup and putdown with strict marked block restrictions during stacking.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 b t1)",
+              "(stack c1 b c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C6/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C6/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C6/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-heavy c1 a b)",
+              "(putdown-table c1 a t1)",
+              "(pickup-table c1 b t1)",
+              "(stack c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C6/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C6/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 b c)",
+              "(stack c2 b a)",
+              "(pickup-table c2 c t1)",
+              "(stack c2 c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C6/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(stack c1 a a)",
+              "(unstack c1 b c)",
+              "(stack c1 b b)",
+              "(pickup-table c1 c t1)",
+              "(stack c1 c b)",
+              "(unstack c1 a a)",
+              "(putdown-table c1 a t1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C6/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 c d)",
+              "(unstack c2 a b)",
+              "(stack c2 a c)",
+              "(pickup-table c2 b t1)",
+              "(stack c2 b d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C6/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(stack c1 a d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C6/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-table c1 light1 t1)",
+              "(stack c1 light1 heavy1)",
+              "(pickup-table c1 light2 t1)",
+              "(stack c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C6/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light lb hb)",
+              "(pickup-table-heavy c_heavy hb t1)",
+              "(stack c_heavy hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C6/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a e)",
+              "(unstack c2 b c)",
+              "(putdown-table c1 e t1)",
+              "(unstack c1 f g)",
+              "(stack c2 b f)",
+              "(unstack-heavy c2 c d)",
+              "(stack c2 c e)",
+              "(unstack-heavy c2 g h)",
+              "(stack c2 g d)",
+              "(unstack-heavy c2 c e)",
+              "(stack c2 c h)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C6/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light a b)",
+              "(unstack c_heavy b c)",
+              "(putdown-table c_heavy b t2)",
+              "(pickup-table-heavy c_heavy c t1)",
+              "(stack c_light a c)",
+              "(stack c_heavy c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C6/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(putdown-table c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(unstack c1 c d)",
+              "(stack c1 c b)",
+              "(pickup-table-heavy c1 d t1)",
+              "(stack c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C6/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c1 a d)",
+              "(unstack c1 e f)",
+              "(stack c1 e b)",
+              "(stack c2 c f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C6/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a g)",
+              "(unstack c2 b c)",
+              "(putdown-table c2 b t1)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(pickup-table-heavy c2 d t1)",
+              "(putdown-table c1 e t1)",
+              "(pickup-table c1 f t1)",
+              "(stack c1 f d)",
+              "(stack c2 d f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c4-conflict-marked-transcript-run9-a1031010617/LOGS/Round3_planner/C6/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "matched_plan_ids": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "match_count": 14,
+        "total_testcases": 16,
+        "belief_consistency": 0.0,
+        "rank": 4
+      }
+    },
+    "selection": {
+      "chosen": [
+        "P2",
+        "P1"
+      ],
+      "reason": "P2 matched 15 test case(s); P1 adds 0 unique match(es) not already covered by P2.",
+      "combined_matched_testcases": [
+        "N1",
+        "N2",
+        "N3",
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P14"
+      ],
+      "combined_match_count": 15
+    },
+    "computed_at_utc": "2026-10-30T19:39:35.552904+00:00"
+  },
+  "accuracy_error": null
+}

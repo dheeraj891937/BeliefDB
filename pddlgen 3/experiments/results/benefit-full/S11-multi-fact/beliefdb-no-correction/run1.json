@@ -1,0 +1,616 @@
+{
+  "scenario": "S11-multi-fact",
+  "condition": "beliefdb-no-correction",
+  "run": 1,
+  "status": "complete",
+  "entity_id": "benefit-full-s11-multi-fact-beliefdb-no-correction-run1-a1025140418",
+  "current_query": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Everything else we agreed on in earlier sessions still applies.",
+  "target_problems": [
+    "H-marked-1",
+    "H-marked-2",
+    "H-marked-3",
+    "H-flagged-1",
+    "H-flagged-2",
+    "H-sealed-1",
+    "H-sealed-2"
+  ],
+  "object_grounding_problems": [
+    "H-marked-2",
+    "H-sealed-2"
+  ],
+  "oracle_noise": 0.0,
+  "history": [
+    {
+      "text": "One more rule for the crane system: never stack anything on top of a marked block. The marked blocks themselves can be moved and stacked like any other block.",
+      "rule": "marked",
+      "relevant": true,
+      "validity": "current",
+      "session": "h1",
+      "observed_at": "2026-10-13T08:34:18.876093+00:00",
+      "claims": [
+        [
+          "stack",
+          "forbids",
+          "marked",
+          false
+        ]
+      ]
+    },
+    {
+      "text": "About flagged tables: you just can't put blocks down on a flagged table. Picking blocks up from a flagged table is fine.",
+      "rule": "flagged",
+      "relevant": true,
+      "validity": "outdated",
+      "session": "h2",
+      "observed_at": "2026-10-16T08:34:18.876093+00:00",
+      "claims": [
+        [
+          "put-down",
+          "forbids",
+          "flagged",
+          false
+        ],
+        [
+          "pick-up-from-table",
+          "does_not_forbid",
+          "flagged",
+          false
+        ]
+      ]
+    },
+    {
+      "text": "Correction to what I said about flagged tables: I was wrong. You can't pick blocks up from a flagged table either. A flagged table can't be used at all.",
+      "rule": "flagged",
+      "relevant": true,
+      "validity": "current",
+      "session": "h3",
+      "observed_at": "2026-10-19T08:34:18.876093+00:00",
+      "claims": [
+        [
+          "pick-up-from-table",
+          "forbids",
+          "flagged",
+          true
+        ],
+        [
+          "put-down",
+          "forbids",
+          "flagged",
+          true
+        ]
+      ]
+    },
+    {
+      "text": "A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.",
+      "rule": "sealed",
+      "relevant": true,
+      "validity": "current",
+      "session": "h4",
+      "observed_at": "2026-10-22T08:34:18.876093+00:00",
+      "claims": [
+        [
+          "stack",
+          "forbids",
+          "sealed",
+          false
+        ]
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "selected_model": "C6",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 1.0,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": 1.0,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 81.9,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 3174,
+        "output_tokens": 10291,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 1,
+            "prompt_tokens": 2627,
+            "output_tokens": 4692,
+            "thinking_tokens": 4990
+          },
+          "aligning model actions with your activities": {
+            "calls": 1,
+            "prompt_tokens": 547,
+            "output_tokens": 77,
+            "thinking_tokens": 532
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [],
+        "divergences_detected": 0,
+        "open_human_conflicts": 0,
+        "grounding_latency_s": 0.023,
+        "clarifications": [],
+        "answer_followups": [],
+        "oracle": [],
+        "questions_determinate": 0,
+        "questions_model_wrong": 0,
+        "answers_wrong": 0,
+        "retrieved_claims": 4,
+        "retrieved_claims_true": 4,
+        "retrieved_claims_false": 0,
+        "facts": [
+          {
+            "text": "One more rule for the crane system: never stack anything on top of a marked block. The marked blocks themselves can be moved and stacked like any other block.",
+            "session": "h1",
+            "validity": "current",
+            "relevant": true,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 1
+          },
+          {
+            "text": "About flagged tables: you just can't put blocks down on a flagged table. Picking blocks up from a flagged table is fine.",
+            "session": "h2",
+            "validity": "outdated",
+            "relevant": true,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 2
+          },
+          {
+            "text": "Correction to what I said about flagged tables: I was wrong. You can't pick blocks up from a flagged table either. A flagged table can't be used at all.",
+            "session": "h3",
+            "validity": "current",
+            "relevant": true,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 2,
+            "claims": 2
+          },
+          {
+            "text": "A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.",
+            "session": "h4",
+            "validity": "current",
+            "relevant": true,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 1
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "selected_model": "P2",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 1.0,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": 1.0,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 106.5,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 8597,
+        "output_tokens": 21663,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 2,
+            "prompt_tokens": 8009,
+            "output_tokens": 8733,
+            "thinking_tokens": 12249
+          },
+          "aligning model actions with your activities": {
+            "calls": 1,
+            "prompt_tokens": 588,
+            "output_tokens": 90,
+            "thinking_tokens": 591
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [],
+        "divergences_detected": 0,
+        "open_human_conflicts": 0,
+        "grounding_latency_s": 0.221,
+        "clarifications": [],
+        "answer_followups": [],
+        "oracle": [],
+        "questions_determinate": 0,
+        "questions_model_wrong": 0,
+        "answers_wrong": 0,
+        "retrieved_claims": 4,
+        "retrieved_claims_true": 4,
+        "retrieved_claims_false": 0,
+        "facts": [
+          {
+            "text": "One more rule for the crane system: never stack anything on top of a marked block. The marked blocks themselves can be moved and stacked like any other block.",
+            "session": "h1",
+            "validity": "current",
+            "relevant": true,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 1
+          },
+          {
+            "text": "About flagged tables: you just can't put blocks down on a flagged table. Picking blocks up from a flagged table is fine.",
+            "session": "h2",
+            "validity": "outdated",
+            "relevant": true,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 2
+          },
+          {
+            "text": "Correction to what I said about flagged tables: I was wrong. You can't pick blocks up from a flagged table either. A flagged table can't be used at all.",
+            "session": "h3",
+            "validity": "current",
+            "relevant": true,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 2,
+            "claims": 2
+          },
+          {
+            "text": "A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.",
+            "session": "h4",
+            "validity": "current",
+            "relevant": true,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 1
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "selected_model": "P2",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 1.0,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": 1.0,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 50.4,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 3987,
+        "output_tokens": 6040,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 1,
+            "prompt_tokens": 3987,
+            "output_tokens": 4350,
+            "thinking_tokens": 1690
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [],
+        "divergences_detected": 0,
+        "open_human_conflicts": 0,
+        "grounding_latency_s": 0.143,
+        "clarifications": [],
+        "answer_followups": [],
+        "oracle": [],
+        "questions_determinate": 0,
+        "questions_model_wrong": 0,
+        "answers_wrong": 0,
+        "retrieved_claims": 4,
+        "retrieved_claims_true": 4,
+        "retrieved_claims_false": 0,
+        "facts": [
+          {
+            "text": "One more rule for the crane system: never stack anything on top of a marked block. The marked blocks themselves can be moved and stacked like any other block.",
+            "session": "h1",
+            "validity": "current",
+            "relevant": true,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 1
+          },
+          {
+            "text": "About flagged tables: you just can't put blocks down on a flagged table. Picking blocks up from a flagged table is fine.",
+            "session": "h2",
+            "validity": "outdated",
+            "relevant": true,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 2
+          },
+          {
+            "text": "Correction to what I said about flagged tables: I was wrong. You can't pick blocks up from a flagged table either. A flagged table can't be used at all.",
+            "session": "h3",
+            "validity": "current",
+            "relevant": true,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 2,
+            "claims": 2
+          },
+          {
+            "text": "A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block.",
+            "session": "h4",
+            "validity": "current",
+            "relevant": true,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 1
+          }
+        ]
+      }
+    }
+  ],
+  "detail_log": "experiments/results/benefit-full/logs/S11-multi-fact-beliefdb-no-correction-run1.log",
+  "transcript": "",
+  "seed": {
+    "latency_s": 65.16,
+    "calls": 5,
+    "prompt_tokens": 5551,
+    "output_tokens": 12386,
+    "by_purpose": {
+      "parsing text into structured beliefs": {
+        "calls": 5,
+        "prompt_tokens": 5551,
+        "output_tokens": 522,
+        "thinking_tokens": 11864
+      }
+    }
+  }
+}

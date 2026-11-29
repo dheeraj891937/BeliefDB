@@ -1,0 +1,742 @@
+{
+  "scenario": "D2-vague-heavy",
+  "condition": "beliefdb",
+  "run": 4,
+  "status": "complete",
+  "entity_id": "dev-v2-main-d2-vague-heavy-beliefdb-run4-a1026022703",
+  "current_query": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A flagged table cannot be used at all: blocks can neither be put down on it nor picked up from it. A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block. Everything else we agreed on in earlier sessions still applies.",
+  "target_problems": [
+    "H-heavy-1",
+    "H-heavy-2"
+  ],
+  "object_grounding_problems": [],
+  "oracle_noise": 0.0,
+  "history": [
+    {
+      "text": "Heavy blocks are tricky because the cranes have their limits.",
+      "rule": "heavy",
+      "relevant": true,
+      "validity": "current",
+      "session": "h1",
+      "observed_at": "2026-10-20T20:57:03.658739+00:00",
+      "claims": [],
+      "analysis": {
+        "scope": null,
+        "domain_relevant": null,
+        "status": null,
+        "claims_extracted": []
+      }
+    },
+    {
+      "text": "Please keep the plans as short as you can.",
+      "rule": null,
+      "relevant": false,
+      "validity": "irrelevant",
+      "session": "h1",
+      "observed_at": "2026-10-20T20:58:03.658739+00:00",
+      "claims": [],
+      "analysis": {
+        "scope": null,
+        "domain_relevant": null,
+        "status": null,
+        "claims_extracted": []
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "selected_model": "C6",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "SOLVED",
+          "valid": true,
+          "match": false
+        },
+        "H-heavy-2": {
+          "expected_solvable": false,
+          "status": "SOLVED",
+          "valid": true,
+          "match": false
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 0.0,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": null,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 78.2,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 5496,
+        "output_tokens": 9301,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 2,
+            "prompt_tokens": 4943,
+            "output_tokens": 7089,
+            "thinking_tokens": 1071
+          },
+          "aligning model actions with your activities": {
+            "calls": 1,
+            "prompt_tokens": 553,
+            "output_tokens": 156,
+            "thinking_tokens": 985
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [],
+        "divergences_detected": 0,
+        "open_human_conflicts": 0,
+        "grounding_latency_s": 0.02,
+        "clarifications": [],
+        "answer_followups": [],
+        "oracle": [],
+        "questions_determinate": 0,
+        "questions_model_wrong": 0,
+        "answers_wrong": 0,
+        "presented_beliefs": [
+          {
+            "subject": "pick-up",
+            "relation": "requires",
+            "value": "handempty",
+            "confidence": 0.9,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up",
+            "relation": "requires",
+            "value": "clear",
+            "confidence": 0.95,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "table-full",
+            "confidence": 0.95,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "deletes",
+            "value": "table-full",
+            "confidence": 0.95,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "marked",
+            "confidence": 0.95,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "confidence": 0.95,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "confidence": 0.95,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "sealed",
+            "confidence": 0.95,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          }
+        ],
+        "raw_statements_shown": [],
+        "answered_claims": [],
+        "retrieved_claims": 0,
+        "retrieved_claims_true": 0,
+        "retrieved_claims_false": 0,
+        "facts": [
+          {
+            "text": "Heavy blocks are tricky because the cranes have their limits.",
+            "session": "h1",
+            "validity": "current",
+            "relevant": true,
+            "rule": "heavy",
+            "retrieved_as_active": false,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          },
+          {
+            "text": "Please keep the plans as short as you can.",
+            "session": "h1",
+            "validity": "irrelevant",
+            "relevant": false,
+            "rule": null,
+            "retrieved_as_active": false,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "selected_model": "P2",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "SOLVED",
+          "valid": true,
+          "match": false
+        },
+        "H-heavy-2": {
+          "expected_solvable": false,
+          "status": "SOLVED",
+          "valid": true,
+          "match": false
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 0.0,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": null,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 65.1,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 4149,
+        "output_tokens": 8165,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 1,
+            "prompt_tokens": 3633,
+            "output_tokens": 5465,
+            "thinking_tokens": 2008
+          },
+          "aligning model actions with your activities": {
+            "calls": 1,
+            "prompt_tokens": 516,
+            "output_tokens": 63,
+            "thinking_tokens": 629
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [],
+        "divergences_detected": 0,
+        "open_human_conflicts": 0,
+        "grounding_latency_s": 0.202,
+        "clarifications": [],
+        "answer_followups": [],
+        "oracle": [],
+        "questions_determinate": 0,
+        "questions_model_wrong": 0,
+        "answers_wrong": 0,
+        "presented_beliefs": [
+          {
+            "subject": "pick-up",
+            "relation": "requires",
+            "value": "handempty",
+            "confidence": 0.9,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up",
+            "relation": "requires",
+            "value": "clear",
+            "confidence": 0.95,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "table-full",
+            "confidence": 0.95,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "deletes",
+            "value": "table-full",
+            "confidence": 0.95,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "marked",
+            "confidence": 0.95,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "confidence": 0.95,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "confidence": 0.95,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "sealed",
+            "confidence": 0.95,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          }
+        ],
+        "raw_statements_shown": [],
+        "answered_claims": [],
+        "retrieved_claims": 0,
+        "retrieved_claims_true": 0,
+        "retrieved_claims_false": 0,
+        "facts": [
+          {
+            "text": "Heavy blocks are tricky because the cranes have their limits.",
+            "session": "h1",
+            "validity": "current",
+            "relevant": true,
+            "rule": "heavy",
+            "retrieved_as_active": false,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          },
+          {
+            "text": "Please keep the plans as short as you can.",
+            "session": "h1",
+            "validity": "irrelevant",
+            "relevant": false,
+            "rule": null,
+            "retrieved_as_active": false,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "selected_model": "P2",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "SOLVED",
+          "valid": true,
+          "match": false
+        },
+        "H-heavy-2": {
+          "expected_solvable": false,
+          "status": "SOLVED",
+          "valid": true,
+          "match": false
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 0.0,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": null,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 54.5,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 3633,
+        "output_tokens": 6094,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 1,
+            "prompt_tokens": 3633,
+            "output_tokens": 4092,
+            "thinking_tokens": 2002
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [],
+        "divergences_detected": 0,
+        "open_human_conflicts": 0,
+        "grounding_latency_s": 0.128,
+        "clarifications": [],
+        "answer_followups": [],
+        "oracle": [],
+        "questions_determinate": 0,
+        "questions_model_wrong": 0,
+        "answers_wrong": 0,
+        "presented_beliefs": [
+          {
+            "subject": "pick-up",
+            "relation": "requires",
+            "value": "handempty",
+            "confidence": 0.9,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up",
+            "relation": "requires",
+            "value": "clear",
+            "confidence": 0.95,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "table-full",
+            "confidence": 0.95,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "deletes",
+            "value": "table-full",
+            "confidence": 0.95,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "marked",
+            "confidence": 0.95,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "put-down-on-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "confidence": 0.95,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "pick-up-from-table",
+            "relation": "forbids",
+            "value": "flagged",
+            "confidence": 0.95,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          },
+          {
+            "subject": "stack",
+            "relation": "forbids",
+            "value": "sealed",
+            "confidence": 0.95,
+            "grounded": false,
+            "origin": "query",
+            "truth": true
+          }
+        ],
+        "raw_statements_shown": [],
+        "answered_claims": [],
+        "retrieved_claims": 0,
+        "retrieved_claims_true": 0,
+        "retrieved_claims_false": 0,
+        "facts": [
+          {
+            "text": "Heavy blocks are tricky because the cranes have their limits.",
+            "session": "h1",
+            "validity": "current",
+            "relevant": true,
+            "rule": "heavy",
+            "retrieved_as_active": false,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          },
+          {
+            "text": "Please keep the plans as short as you can.",
+            "session": "h1",
+            "validity": "irrelevant",
+            "relevant": false,
+            "rule": null,
+            "retrieved_as_active": false,
+            "shown_raw": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          }
+        ]
+      }
+    }
+  ],
+  "detail_log": "experiments/results/dev-v2-main/logs/D2-vague-heavy-beliefdb-run4.log",
+  "transcript": "",
+  "seed": {
+    "latency_s": 22.31,
+    "calls": 3,
+    "prompt_tokens": 3364,
+    "output_tokens": 2780,
+    "by_purpose": {
+      "parsing text into structured beliefs": {
+        "calls": 3,
+        "prompt_tokens": 3364,
+        "output_tokens": 462,
+        "thinking_tokens": 2318
+      }
+    }
+  }
+}

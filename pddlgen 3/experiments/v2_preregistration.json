@@ -1,0 +1,201 @@
+{
+  "id": "v2-prereg-20261026",
+  "spec": "experiments/memory_scenarios_v2_confirm.json",
+  "heldout_dir": "HeldoutConfirm",
+  "seed": 20261026,
+  "conditions": [
+    "transcript",
+    "beliefdb",
+    "beliefdb-v2"
+  ],
+  "rounds": 3,
+  "primary_outcome": "final-round (round 3) accuracy on the scenario's target held-out problems (HeldoutConfirm)",
+  "scoring": "completed run: final-round target accuracy; generation failure (no valid candidate batch): 0; infrastructure/network failure after retries: excluded and reported",
+  "decision_rule": {
+    "alpha": 0.05,
+    "min_relevant_diff": 0.15,
+    "test": "two-sided Monte-Carlo permutation test on the difference in means (unpaired), Holm over the primary superiority family; 95% bootstrap CI of the difference must exclude 0"
+  },
+  "non_inferiority_margin": 0.1,
+  "non_inferiority_rule": "95% bootstrap CI lower bound of (beliefdb-v2 - transcript) > -0.10; each control is a separate claim; 'non-inferior on all controls' requires all four (intersection-union, no adjustment)",
+  "superiority": [
+    {
+      "id": "H1",
+      "scenario": "C1-vague-marked",
+      "treatment": "beliefdb-v2",
+      "control": "transcript",
+      "direction": "+"
+    },
+    {
+      "id": "H2",
+      "scenario": "C2-vague-sealed",
+      "treatment": "beliefdb-v2",
+      "control": "transcript",
+      "direction": "+"
+    },
+    {
+      "id": "H3",
+      "scenario": "C4-conflict-marked",
+      "treatment": "beliefdb-v2",
+      "control": "transcript",
+      "direction": "+"
+    },
+    {
+      "id": "H4",
+      "scenario": "C5-conflict-flagged",
+      "treatment": "beliefdb-v2",
+      "control": "transcript",
+      "direction": "+"
+    }
+  ],
+  "non_inferiority": [
+    {
+      "id": "N1",
+      "scenario": "C3-long-history",
+      "treatment": "beliefdb-v2",
+      "control": "transcript"
+    },
+    {
+      "id": "N2",
+      "scenario": "C7-all-in-query",
+      "treatment": "beliefdb-v2",
+      "control": "transcript"
+    },
+    {
+      "id": "N3",
+      "scenario": "C8-irrelevant-history",
+      "treatment": "beliefdb-v2",
+      "control": "transcript"
+    },
+    {
+      "id": "N4",
+      "scenario": "C9-distractors-only",
+      "treatment": "beliefdb-v2",
+      "control": "transcript"
+    }
+  ],
+  "secondary": [
+    {
+      "id": "S1",
+      "scenario": "C1-vague-marked",
+      "treatment": "beliefdb-v2",
+      "control": "beliefdb",
+      "direction": "+"
+    },
+    {
+      "id": "S2",
+      "scenario": "C2-vague-sealed",
+      "treatment": "beliefdb-v2",
+      "control": "beliefdb",
+      "direction": "+"
+    },
+    {
+      "id": "S3",
+      "scenario": "C4-conflict-marked",
+      "treatment": "beliefdb-v2",
+      "control": "beliefdb",
+      "direction": "+"
+    },
+    {
+      "id": "S4",
+      "scenario": "C5-conflict-flagged",
+      "treatment": "beliefdb-v2",
+      "control": "beliefdb",
+      "direction": "+"
+    },
+    {
+      "id": "S5",
+      "scenario": "C3-long-history",
+      "treatment": "beliefdb-v2",
+      "control": "beliefdb",
+      "direction": "+"
+    },
+    {
+      "id": "S6",
+      "scenario": "C6-correction",
+      "treatment": "beliefdb-v2",
+      "control": "transcript",
+      "direction": "two-sided"
+    }
+  ],
+  "pooled": {
+    "treatment": "beliefdb-v2",
+    "control": "transcript",
+    "scenarios": [
+      "C1-vague-marked",
+      "C2-vague-sealed",
+      "C4-conflict-marked",
+      "C5-conflict-flagged"
+    ]
+  },
+  "belief_scenarios": [
+    "C1-vague-marked",
+    "C2-vague-sealed",
+    "C3-long-history",
+    "C4-conflict-marked",
+    "C5-conflict-flagged",
+    "C6-correction",
+    "C9-distractors-only"
+  ],
+  "belief_comparison": [
+    "beliefdb-v2",
+    "beliefdb"
+  ],
+  "runs_per_cell": {
+    "C1-vague-marked": {
+      "transcript": 20,
+      "beliefdb-v2": 20,
+      "beliefdb": 12
+    },
+    "C2-vague-sealed": {
+      "transcript": 20,
+      "beliefdb-v2": 20,
+      "beliefdb": 12
+    },
+    "C4-conflict-marked": {
+      "transcript": 20,
+      "beliefdb-v2": 20,
+      "beliefdb": 12
+    },
+    "C5-conflict-flagged": {
+      "transcript": 20,
+      "beliefdb-v2": 20,
+      "beliefdb": 12
+    },
+    "C3-long-history": {
+      "transcript": 15,
+      "beliefdb-v2": 15,
+      "beliefdb": 12
+    },
+    "C7-all-in-query": {
+      "transcript": 15,
+      "beliefdb-v2": 15,
+      "beliefdb": 8
+    },
+    "C8-irrelevant-history": {
+      "transcript": 15,
+      "beliefdb-v2": 15,
+      "beliefdb": 8
+    },
+    "C9-distractors-only": {
+      "transcript": 15,
+      "beliefdb-v2": 15,
+      "beliefdb": 8
+    },
+    "C6-correction": {
+      "transcript": 12,
+      "beliefdb-v2": 12,
+      "beliefdb": 12
+    }
+  },
+  "frozen_v2_configuration": [
+    "HYBRID",
+    "SCOPE",
+    "VAGUE",
+    "VERIFY",
+    "REVISION",
+    "CALIBRATE",
+    "SELECT"
+  ],
+  "calibration_file": "experiments/belief_calibration_v2.json"
+}

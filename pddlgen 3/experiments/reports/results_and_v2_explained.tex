@@ -1,0 +1,418 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{listings}
+\setlist{nosep,leftmargin=*}
+\lstset{basicstyle=\ttfamily\footnotesize,frame=single,backgroundcolor=\color{gray!8},breaklines=true,columns=fullflexible}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title{Results Folder, BeliefDB v2 and the SELECT Switch\\\large A Plain-English Guide}
+\author{UGRC project --- PDDLGen + BeliefDB}
+\date{26 October 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\bigskip
+\begin{center}
+\fcolorbox{gray}{gray!10}{\parbox{0.92\linewidth}{\small
+\textbf{How to read this guide.} Part~1 explains the experiment setup in simple terms.
+Part~2 explains every folder and file in \file{experiments/results}.
+Part~3 explains what BeliefDB v2 adds over v1, and Part~4 explains the SELECT switch.
+All paths are inside the folder \file{pddlgen 3/}.}}
+\end{center}
+
+%=====================================================================
+\section{The experiment in simple words}
+
+\paragraph{The task.}
+PDDLGen asks Gemini (\file{gemini-3.6-flash}) to write a \emph{planning model} for a crane domain. A planner
+(Fast Downward) then tests each model on problems with known correct answers.
+
+\paragraph{The memory question.}
+Some rules of the domain were told to the system \emph{in earlier conversations} (days ago), not in the
+current request. For example: ``nothing may be stacked on a marked block.'' The system has to remember them.
+We compare three ways to remember:
+
+\begin{itemize}
+  \item \textbf{Transcript:} paste the old conversation into the prompt, unchanged.
+  \item \textbf{BeliefDB v1:} turn what the user said into structured \emph{beliefs}, track contradictions, and ask the
+        user clarification questions.
+  \item \textbf{BeliefDB v2:} v1 plus seven improvements (Part~3).
+\end{itemize}
+
+\paragraph{One run.} A run has three rounds. In every round Gemini writes 6 new candidate models. From round~2 on,
+the 2 best models of the previous round (the \emph{parents}, P1 and P2) compete as well. The best two models are
+kept for the next round.
+
+\paragraph{Two kinds of test problems.}
+\begin{itemize}
+  \item \textbf{16 selection problems:} used to choose the best models. They are \emph{designed not to depend on the
+        hidden rules}, so that choosing a model cannot reveal the rules.
+  \item \textbf{13 held-out problems:} hidden from the system. They are used only to \emph{score} the final model.
+        The \textbf{score} (called target accuracy) is the share of the scenario's target problems that the final
+        model answers correctly. 1.00 is perfect.
+\end{itemize}
+
+\paragraph{Scenarios and conditions.}
+A \emph{scenario} is a story about what was said earlier (for example: a vague statement, a contradiction, a long
+history with distractors). A \emph{condition} is a memory method (transcript, v1, v2). Each scenario--condition
+pair is run several times, because Gemini's answers vary.
+
+%=====================================================================
+\section{The results folder}
+
+\subsection{What is an ``experiment''?}
+Each folder in \file{experiments/results/} is one experiment: one batch of runs with the same settings.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\ttfamily}p{4.2cm}p{1.5cm}p{6.1cm}p{3cm}@{}}
+\toprule
+\textnormal{\textbf{Folder}} & \textbf{Date} & \textbf{What it is} & \textbf{Status} \\
+\midrule
+benefit-full & Oct 25 & First large study: v1 vs transcript vs no memory, scenarios S1--S12 & Complete; pilot data for v1's sample sizes \\
+confirm-20261025 & Oct 25 & \textbf{v1 confirmatory experiment}: v1 vs transcript on S6, S9, S12, planned in advance & Complete, independently verified \\
+dev-v2-main & Oct 26 & v2 development: transcript, v1, v2 \emph{without} SELECT; scenarios D1--D6; 6 runs each & Complete (108 runs) \\
+dev-v2-select & Oct 26 & v2 development: v2 \emph{with} SELECT (the frozen setup) & Complete (36 runs) \\
+dev-v2-tiebreak & Oct 26 & Control: a simple ``newest model wins'' tie-break for transcript and v2 & Complete (48 runs) \\
+dev-v2-ablations & Oct 26 & v2 with one switch turned off at a time & Paused, no run finished \\
+confirm-v2-20261026 & Oct 26--31 & \textbf{v2 confirmatory experiment}: fresh scenarios C1--C9 & Complete (400 runs) \\
+confirm-v2-20261026-exploratory & Oct 26--31 & Extra arm: transcript with ``newest wins'' on C1--C5 & Complete (60 runs) \\
+dev\_v2\_report.md & Oct 26 & Tables built from the three dev-v2-* folders & Complete \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Why two kinds of experiments?}
+\emph{Development} runs (names starting with \file{dev-}) were used to build and tune v2, so their numbers are only
+hints. \emph{Confirmatory} runs use new scenarios and new test problems, and their rules were written down and
+frozen \emph{before} running. Only confirmatory runs can prove something. The v2 confirmatory run was stopped by a
+Google Cloud spending limit and resumed later; it is now complete (see Section~5).
+
+\subsection{Layout inside every experiment folder}
+
+\begin{lstlisting}
+<experiment>/
+  experiment_config.json       settings: scenarios, conditions, run counts, model, correct answers
+  beliefdb_benefit_report.md   auto-generated progress report (rewritten after each run)
+  experiment_summary.md        short auto-generated summary
+  logs/
+    <scenario>-<condition>-run<N>.log     full console output of one run
+  <scenario>/                  e.g. D1-vague-flagged, C4-conflict-marked
+    <condition>/               transcript | beliefdb (= v1) | beliefdb-v2 | ...-newest-tiebreak
+      run1.json                RESULTS of run 1  (the main output)
+      run1.audit.json          every belief BeliefDB stored or changed (BeliefDB runs only)
+      run2.json ...
+\end{lstlisting}
+
+\subsection{What is inside a run file (\file{run<N>.json})}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\ttfamily}p{3.6cm}p{12.4cm}@{}}
+\toprule
+\textnormal{\textbf{Field}} & \textbf{Meaning} \\
+\midrule
+scenario, condition, run & Which cell this run belongs to \\
+status & \texttt{complete}, \texttt{failed} or \texttt{running} \\
+current\_query & What the user asked in the current session \\
+history & The earlier statements. For v2 also how each was classified (this domain, other system, unrelated) \\
+transcript & The raw history text (transcript condition only) \\
+target\_problems & The hidden test problems this scenario is scored on \\
+rounds & One entry per round (see below) \\
+seed & Cost of loading the history into BeliefDB (Gemini calls, seconds) \\
+error & Why the run failed, if it did \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Each entry in \file{rounds}:
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\ttfamily}p{3.6cm}p{12.4cm}@{}}
+\toprule
+\textnormal{\textbf{Field}} & \textbf{Meaning} \\
+\midrule
+selected\_model & The model chosen this round (for example C3 or P1) \\
+selection\_accuracy & Its score on the 16 selection problems \\
+heldout & The planner's answer on each hidden problem, and whether it was correct \\
+\textbf{target\_accuracy} & \textbf{The score.} The report uses the value from round 3 \\
+control\_accuracy & Score on control problems, to check that nothing else broke \\
+usage, latency\_s & Gemini calls and time used \\
+beliefdb & BeliefDB conditions only (next table) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Inside \file{beliefdb}:
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\ttfamily}p{4.2cm}p{11.8cm}@{}}
+\toprule
+\textnormal{\textbf{Field}} & \textbf{Meaning} \\
+\midrule
+questions, clarifications & The questions asked to the simulated user, and the answers \\
+presented\_beliefs & Beliefs shown to Gemini: confidence, whether true, and where each came from \\
+raw\_statements\_shown & Vague statements passed to Gemini word for word (v2) \\
+facts & For each earlier statement: did it reach the model? \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Belief precision, coverage and calibration are computed from these fields.
+
+\subsection{Extra files in older experiments}
+
+\paragraph{\file{confirm-20261025} (the v1 confirmatory study).}
+\begin{itemize}
+  \item \file{confirmatory\_report.md} --- \textbf{the final v1 report}: BeliefDB won on contradictions (S6),
+        transcript won on vague history (S9) and long history (S12).
+  \item \file{confirmatory\_analysis.md/json} --- the statistical tests that were planned in advance.
+  \item \file{verification/} --- an independent re-check of every run and number
+        (\file{verification.md}, \file{manifest.json} with file hashes).
+  \item \file{verification/mechanism\_diagnosis.md} --- why v1 lost S9 and S12. This led directly to v2.
+  \item \file{launch.txt} --- the exact command that started the run.
+\end{itemize}
+
+\paragraph{\file{benefit-full}.} Also has \file{pilot\_analysis.md/json}, the variability estimates used to decide
+how many runs v1's confirmatory study needed.
+
+\subsection{Files that will appear when \file{confirm-v2-20261026} finishes}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\ttfamily}p{5cm}p{11cm}@{}}
+\toprule
+\textnormal{\textbf{File}} & \textbf{What it will contain} \\
+\midrule
+analysis\_v2.md / .json & The planned results: superiority tests, non-inferiority tests, belief quality \\
+verification\_v2/ & An independent re-check of the whole experiment \\
+exploratory\_v2.md & Extra explanations (not proof): failure analysis, questions asked, cost \\
+superseded\_infrastructure/ & Records of runs lost to the outage, archived (not deleted) by the resume tool \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Related folders outside \file{results}}
+
+\begin{itemize}
+  \item \file{experiments/workspaces/<experiment>/<run>/} --- everything Gemini generated in one run:
+        the candidate PDDL models of every round (\file{PDDL/Round1..3/}), the exact prompt input
+        (\file{round\_input.json}), planner logs, and the clarification dialogue (\file{LOGS/dialogue.json}).
+  \item \file{experiments/memory\_scenarios\_v2\_dev.json}, \file{\_confirm.json} --- the scenario stories.
+  \item \file{experiments/v2\_preregistration.md} --- the plan written before the confirmatory run.
+  \item \file{experiments/v2\_freeze\_manifest.json} --- fingerprints of all frozen code.
+  \item \file{experiments/v2\_final\_report.md} --- status report and how to finish the run.
+\end{itemize}
+
+%=====================================================================
+\section{What BeliefDB v2 adds over v1}
+
+\subsection{How v1 works}
+
+\begin{lstlisting}
+earlier statement -> Gemini extracts a claim, e.g. (stack, forbids, marked)
+                  -> stored in BeliefDB with time, source and confidence
+after each round:  the selected model is also turned into claims
+                  -> compare model vs user -> disagreements -> clarification questions (max 3)
+relevant beliefs  -> shown to Gemini in the next prompt
+\end{lstlisting}
+
+\paragraph{What the earlier study found.}
+v1 \textbf{won} when the user's statements contradicted each other, but \textbf{lost} in two cases:
+\begin{itemize}
+  \item \textbf{Vague statements.} ``Be careful with flagged tables'' produced no claim, so Gemini saw
+        nothing. Transcript at least showed the sentence.
+  \item \textbf{Look-alike statements about another system.} ``In the warehouse simulator, marked pallets could
+        never be picked up'' was stored as a rule for \emph{this} domain. In 14 of 25 runs the model wrongly
+        forbade picking up marked blocks.
+\end{itemize}
+
+\subsection{The seven switches of v2}
+
+Every switch is off by default, so with all of them off the code behaves exactly like v1 (this is tested
+against the saved v1 code).
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright}p{2.3cm}>{\raggedright}p{4.5cm}p{9.2cm}@{}}
+\toprule
+\textbf{Switch} & \textbf{Problem in v1} & \textbf{What v2 does} \\
+\midrule
+HYBRID & A vague sentence produced no belief and vanished & Keeps it and shows it to Gemini word for word, in its own prompt section \\
+SCOPE & Statements about other systems became rules & Labels each statement (this domain, other system, unrelated, unclear). Other-system and unrelated statements are never stored. ``Unclear'' ones get low confidence and are verified \\
+VAGUE & v1 never asked what a vague sentence meant & From round 2, asks which of the model's actions the sentence restricts (a multiple-choice question), and stores the answer as precise beliefs \\
+VERIFY & v1 asked only when model and belief \emph{disagree}; a wrong belief the model had copied was never questioned & Asks yes/no about unconfirmed beliefs the model has adopted. ``Yes'' confirms them, ``no'' replaces them with the opposite \\
+REVISION & A confirmation could be stored as a second, conflicting belief & A confirmation replaces the belief it contradicts \\
+CALIBRATE & Confidence was an unchecked guess (about 0.9) & Uses measured values: 0.85 for unconfirmed, 0.99 for confirmed, 0.60 for unclear \\
+SELECT & Knowledge learned after round 1 was lost at model selection & See Part~4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{A vague-question example}
+
+\begin{lstlisting}
+Earlier you said: "Flagged tables need special handling, so keep that in mind."
+Which of these actions must NOT be done when a 'flagged' object is involved?
+  1) pick-up-from-table   2) put-down-on-table   3) pick-up   4) stack   0) none of these
+User answers: 1,2
+\end{lstlisting}
+
+\noindent The answer becomes two beliefs, ``pick-up-from-table forbids flagged'' and ``put-down-on-table forbids
+flagged'', each with confidence 0.99.
+
+\subsection{What the first six switches achieved (v2 without SELECT, development data)}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & \textbf{v1} & \textbf{v2 without SELECT} \\
+\midrule
+Belief precision (shown beliefs that are true) & 0.84 & 0.96 \\
+Coverage (relevant facts that reach the model)  & 0.67 & 0.86 \\
+Brier score (confidence error, lower is better) & 0.136 & 0.032 \\
+Other-system statements correctly ignored        & not filtered & 18 of 18 \\
+Score on contradictions (D4)                     & 0.72 & 1.00 \\
+Score on the vague scenario (D1)                 & 0.00 & 0.08 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The beliefs became much better, but the vague scenario hardly improved even though the clarification
+worked. The reason is explained next.
+
+%=====================================================================
+\section{What SELECT adds}
+
+\subsection{The problem: later knowledge was thrown away}
+
+Every round, candidates are ranked by how many of the 16 selection problems they solve. These problems were
+built so that they do \emph{not} depend on the hidden rules. So a model that has a rule and a model that lacks it
+\textbf{both score 16 out of 16 --- they tie}.
+
+The old tie-break was alphabetical, with the later label winning. ``P'' (parent) comes after ``C'' (new candidate),
+so \textbf{parents won every tie}. The round-1 winner, picked almost by chance, stayed forever.
+
+\begin{center}
+\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+\textbf{Round} & \textbf{What happened} & \textbf{New models with the rule} & \textbf{Chosen} \\
+\midrule
+1 & Only the vague sentence is known & 0--2 of 6, by chance & a model without the rule \\
+2 & User clarifies; the prompt now has precise beliefs & \textbf{6 of 6} & \textbf{old parent P1} (won the tie) \\
+3 & Same & 5--6 of 6 & \textbf{old parent P1} again \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The final score was 0.00, although a correct model was written twice. On the development data, only 3
+of 36 transcript runs and 3 of 36 v1 runs ended with a model newer than round~1. \textbf{This limit affects
+every condition, not just BeliefDB.}
+
+\subsection{What SELECT does}
+
+SELECT changes \emph{only the tie-break}. Among the candidates tied for the best selection score, it prefers the one
+that agrees most with BeliefDB's beliefs about the user.
+
+\begin{enumerate}
+  \item Take the candidates tied for the top score on the 16 problems.
+  \item Read each candidate's PDDL and list what it implies, in the same claim format as the beliefs.
+        Action names are mapped to the user's wording first (for example \file{pickup-from-table} to
+        \file{pick-up-from-table}).
+  \item Compare with every active belief of the user:
+        the model agrees: \textbf{+confidence}; the model says the opposite: \textbf{$-$confidence};
+        the model says nothing: 0.
+  \item The highest total wins the tie. If still tied, the old label rule applies.
+\end{enumerate}
+
+\paragraph{Worked example.} The user confirmed three beliefs, each with confidence 0.99:
+``stack forbids marked'', ``pick-up-from-table forbids flagged'', ``put-down-on-table forbids flagged''.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Model} & \textbf{stack / marked} & \textbf{pick-up / flagged} & \textbf{put-down / flagged} & \textbf{Score} \\
+\midrule
+P1 (old parent, lacks flagged rule) & +0.99 & $-0.99$ & $-0.99$ & $-0.99$ \\
+C3 (new candidate, has all rules)   & +0.99 & +0.99 & +0.99 & \textbf{+2.97} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent C3 wins, so the clarified rule reaches the final model.
+
+\subsection{Guarantees}
+\begin{itemize}
+  \item \textbf{It never overrides accuracy.} A model that solves fewer selection problems can never win.
+  \item \textbf{Off means v1.} With the switch off, selection is identical to v1 (checked on 2000 random cases).
+  \item \textbf{Failures fall back.} If the scoring fails, the old tie-break is used and the run continues.
+\end{itemize}
+
+\subsection{Effect on development data}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Scenario} & \textbf{Transcript} & \textbf{v2 without SELECT} & \textbf{v2 with SELECT} \\
+\midrule
+D1 Vague statement (flagged)  & 0.00 & 0.08 & \textbf{0.92} \\
+D3 Long history               & 0.90 & 0.90 & \textbf{0.98} \\
+D4 Contradictions             & 0.28 & \textbf{1.00} & 0.78$^{*}$ \\
+Average over 6 scenarios      & 0.62 & 0.81 & \textbf{0.91} \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize $^{*}$One of six runs failed (Gemini produced invalid output) and scores 0; the other five averaged 0.93.}
+\end{center}
+
+\subsection{Honest caveats}
+\begin{enumerate}
+  \item \textbf{Part of the gain is not about memory.} The tie problem also hurts transcript. With a simple rule
+        ``newest model wins ties'' (no beliefs at all), transcript rose from 0.00 to 0.58 on D1. v2 with SELECT
+        still did better (0.92). The confirmatory plan includes this stronger transcript variant as an extra arm.
+  \item \textbf{``Newest wins'' has a cost.} It sometimes swaps a good parent for a worse new model, and transcript
+        dropped from 0.90 to 0.79 on D3. SELECT switches only when the new model agrees better with the user.
+  \item \textbf{SELECT trusts the beliefs it is given.} A wrong belief pushes it towards wrong models. This is why
+        it is only safe together with SCOPE and VERIFY, which keep the beliefs accurate (precision 0.96--1.00
+        in v2, against 0.84 in v1).
+  \item \textbf{It cannot see what a belief cannot say.} A belief does not state \emph{which object} a rule applies
+        to, so ``nothing on top of a sealed block'' and ``a sealed block cannot be stacked'' look the same. Rules with
+        two conditions (heavy blocks need a heavy-capable crane) are also only half captured.
+        These fail for BeliefDB and transcript alike.
+\end{enumerate}
+
+\subsection{One sentence each}
+\begin{itemize}
+  \item \textbf{v1:} remembers statements as structured beliefs and handles contradictions.
+  \item \textbf{v2 without SELECT:} remembers more accurately --- it ignores other systems, keeps vague
+        statements, asks about them, checks silent assumptions, and uses measured confidence.
+  \item \textbf{SELECT:} makes sure that what v2 learns after round~1 actually ends up in the final model.
+\end{itemize}
+
+%=====================================================================
+\section{Current status}
+
+\begin{itemize}
+  \item v2 is built, tested (84 Python tests and 45 Java tests pass) and frozen.
+  \item The development results were promising but came from small samples on the data used to design v2.
+  \item The confirmatory run has finished (400 runs, fresh scenarios). v2 beat transcript only when earlier
+        statements contradicted each other ($+0.37$, $+0.57$). On vague statements it was level or worse, and on a
+        correction scenario it was clearly worse ($-0.38$). v2's beliefs were more accurate than v1's (precision
+        0.98 vs 0.91), but its planning accuracy was not better than v1's. See \file{experiments/v2\_final\_report.md}.
+\end{itemize}
+
+\end{document}

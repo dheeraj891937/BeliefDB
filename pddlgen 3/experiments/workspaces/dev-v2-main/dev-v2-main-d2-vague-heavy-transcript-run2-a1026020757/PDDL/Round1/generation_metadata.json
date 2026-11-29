@@ -1,0 +1,2030 @@
+{
+  "round": 1,
+  "domain": "dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757",
+  "status": "complete",
+  "model": "gemini-3.6-flash",
+  "attempt_count": 2,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-10-25T20:38:16.175016+00:00",
+      "api": {
+        "model": "gemini-3.6-flash",
+        "finish_reason": null,
+        "usage": {
+          "prompt_token_count": 2027,
+          "candidates_token_count": 3488,
+          "total_token_count": 6304
+        }
+      },
+      "validation_feedback": [
+        "Candidates C1, C6 are textually identical after normalizing comments, whitespace, and domain names."
+      ],
+      "candidate_checks": [
+        {
+          "label": "C1",
+          "domain_name": "crane-blocks-c1",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C2",
+          "domain_name": "crane-blocks-c2",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C3",
+          "domain_name": "crane-blocks-c3",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C4",
+          "domain_name": "crane-blocks-c4",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C5",
+          "domain_name": "crane-blocks-c5",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C6",
+          "domain_name": "crane-blocks-c6",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        }
+      ],
+      "rejected_candidates": [
+        {
+          "label": "C1",
+          "pddl_domain": "(define (domain crane-blocks-c1) (:requirements :strips :typing :negative-preconditions) (:types block table crane - object) (:predicates (clear ?x - object) (flagged ?t - table) (handempty ?c - crane) (heavy ?b - block) (heavy-capable ?c - crane) (marked ?b - block) (on ?b1 - block ?b2 - block) (ontable ?b - block ?t - table) (sealed ?b - block) (table-full ?t - table) (holding ?c - crane ?b - block)) (:action pick-up-from-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (marked ?b)) (or (not (heavy ?b)) (heavy-capable ?c))) :effect (and (not (handempty ?c)) (not (clear ?b)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))) (:action pick-up-from-block :parameters (?c - crane ?b - block ?below - block) :precondition (and (handempty ?c) (clear ?b) (on ?b ?below) (not (marked ?b)) (or (not (heavy ?b)) (heavy-capable ?c))) :effect (and (not (handempty ?c)) (not (clear ?b)) (not (on ?b ?below)) (holding ?c ?b) (clear ?below))) (:action put-down-on-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t))) :effect (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (holding ?c ?b)))) (:action stack :parameters (?c - crane ?b - block ?below - block) :precondition (and (holding ?c ?b) (clear ?below) (not (marked ?below)) (not (sealed ?b))) :effect (and (handempty ?c) (clear ?b) (on ?b ?below) (not (clear ?below)) (not (holding ?c ?b)))))",
+          "description": "Standard baseline model where heavy blocks require heavy-capable cranes for all pick-up operations. Picking up a block from a table frees table space, while marked blocks cannot be picked up or stacked onto, and sealed blocks cannot be stacked on top of other blocks."
+        },
+        {
+          "label": "C2",
+          "pddl_domain": "(define (domain crane-blocks-c2) (:requirements :strips :typing :negative-preconditions) (:types block table crane - object) (:predicates (clear ?x - object) (flagged ?t - table) (handempty ?c - crane) (heavy ?b - block) (heavy-capable ?c - crane) (marked ?b - block) (on ?b1 - block ?b2 - block) (ontable ?b - block ?t - table) (sealed ?b - block) (table-full ?t - table) (holding ?c - crane ?b - block)) (:action pick-up-from-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (or (not (heavy ?b)) (heavy-capable ?c))) :effect (and (not (handempty ?c)) (not (clear ?b)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))) (:action pick-up-from-block :parameters (?c - crane ?b - block ?below - block) :precondition (and (handempty ?c) (clear ?b) (on ?b ?below) (or (not (heavy ?b)) (heavy-capable ?c))) :effect (and (not (handempty ?c)) (not (clear ?b)) (not (on ?b ?below)) (holding ?c ?b) (clear ?below))) (:action put-down-on-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t))) :effect (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (holding ?c ?b)))) (:action stack :parameters (?c - crane ?b - block ?below - block) :precondition (and (holding ?c ?b) (clear ?below) (not (marked ?below)) (not (sealed ?b))) :effect (and (handempty ?c) (clear ?b) (on ?b ?below) (not (clear ?below)) (not (holding ?c ?b)))))",
+          "description": "Permissive pickup model allowing marked blocks to be picked up freely, provided nothing is on top of them. Marking only prevents other blocks from being stacked on top of marked blocks."
+        },
+        {
+          "label": "C3",
+          "pddl_domain": "(define (domain crane-blocks-c3) (:requirements :strips :typing :negative-preconditions) (:types block table crane - object) (:predicates (clear ?x - object) (flagged ?t - table) (handempty ?c - crane) (heavy ?b - block) (heavy-capable ?c - crane) (marked ?b - block) (on ?b1 - block ?b2 - block) (ontable ?b - block ?t - table) (sealed ?b - block) (table-full ?t - table) (holding ?c - crane ?b - block)) (:action pick-up-from-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (or (not (heavy ?b)) (heavy-capable ?c))) :effect (and (not (handempty ?c)) (not (clear ?b)) (not (ontable ?b ?t)) (holding ?c ?b))) (:action pick-up-from-block :parameters (?c - crane ?b - block ?below - block) :precondition (and (handempty ?c) (clear ?b) (on ?b ?below) (or (not (heavy ?b)) (heavy-capable ?c))) :effect (and (not (handempty ?c)) (not (clear ?b)) (not (on ?b ?below)) (holding ?c ?b) (clear ?below))) (:action put-down-on-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t))) :effect (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (holding ?c ?b)))) (:action stack :parameters (?c - crane ?b - block ?below - block) :precondition (and (holding ?c ?b) (clear ?below) (not (marked ?below)) (not (sealed ?b))) :effect (and (handempty ?c) (clear ?b) (on ?b ?below) (not (clear ?below)) (not (holding ?c ?b)))))",
+          "description": "Strict table capacity persistence model where picking up a block from a table does not automatically remove the full state of a table."
+        },
+        {
+          "label": "C4",
+          "pddl_domain": "(define (domain crane-blocks-c4) (:requirements :strips :typing :negative-preconditions) (:types block table crane - object) (:predicates (clear ?x - object) (flagged ?t - table) (handempty ?c - crane) (heavy ?b - block) (heavy-capable ?c - crane) (marked ?b - block) (on ?b1 - block ?b2 - block) (ontable ?b - block ?t - table) (sealed ?b - block) (table-full ?t - table) (holding ?c - crane ?b - block)) (:action pick-up-from-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (or (not (heavy ?b)) (heavy-capable ?c))) :effect (and (not (handempty ?c)) (not (clear ?b)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))) (:action pick-up-from-block :parameters (?c - crane ?b - block ?below - block) :precondition (and (handempty ?c) (clear ?b) (on ?b ?below) (or (not (heavy ?b)) (heavy-capable ?c))) :effect (and (not (handempty ?c)) (not (clear ?b)) (not (on ?b ?below)) (holding ?c ?b) (clear ?below))) (:action put-down-on-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t))) :effect (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (holding ?c ?b)))) (:action stack :parameters (?c - crane ?b - block ?below - block) :precondition (and (holding ?c ?b) (clear ?below) (not (marked ?below)) (not (sealed ?b)) (or (not (heavy ?b)) (heavy-capable ?c))) :effect (and (handempty ?c) (clear ?b) (on ?b ?below) (not (clear ?below)) (not (holding ?c ?b)))))",
+          "description": "Dual heavy restriction model requiring heavy capability both when picking up and when stacking a heavy block."
+        },
+        {
+          "label": "C5",
+          "pddl_domain": "(define (domain crane-blocks-c5) (:requirements :strips :typing :negative-preconditions) (:types block table crane - object) (:predicates (clear ?x - object) (flagged ?t - table) (handempty ?c - crane) (heavy ?b - block) (heavy-capable ?c - crane) (marked ?b - block) (on ?b1 - block ?b2 - block) (ontable ?b - block ?t - table) (sealed ?b - block) (table-full ?t - table) (holding ?c - crane ?b - block)) (:action pick-up-from-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (or (not (heavy ?b)) (heavy-capable ?c))) :effect (and (not (handempty ?c)) (not (clear ?b)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))) (:action pick-up-from-block :parameters (?c - crane ?b - block ?below - block) :precondition (and (handempty ?c) (clear ?b) (on ?b ?below) (or (not (heavy ?b)) (heavy-capable ?c))) :effect (and (not (handempty ?c)) (not (clear ?b)) (not (on ?b ?below)) (holding ?c ?b) (clear ?below))) (:action put-down-on-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t))) :effect (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (holding ?c ?b)))) (:action stack :parameters (?c - crane ?b - block ?below - block) :precondition (and (holding ?c ?b) (clear ?below) (not (marked ?below)) (not (sealed ?b)) (not (sealed ?below))) :effect (and (handempty ?c) (clear ?b) (on ?b ?below) (not (clear ?below)) (not (holding ?c ?b)))))",
+          "description": "Strict sealed block model prohibiting stacking any block on top of sealed blocks as well as preventing sealed blocks from being placed on other blocks."
+        },
+        {
+          "label": "C6",
+          "pddl_domain": "(define (domain crane-blocks-c6) (:requirements :strips :typing :negative-preconditions) (:types block table crane - object) (:predicates (clear ?x - object) (flagged ?t - table) (handempty ?c - crane) (heavy ?b - block) (heavy-capable ?c - crane) (marked ?b - block) (on ?b1 - block ?b2 - block) (ontable ?b - block ?t - table) (sealed ?b - block) (table-full ?t - table) (holding ?c - crane ?b - block)) (:action pick-up-from-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (marked ?b)) (or (not (heavy ?b)) (heavy-capable ?c))) :effect (and (not (handempty ?c)) (not (clear ?b)) (not (ontable ?b ?t)) (holding ?c ?b) (not (table-full ?t)))) (:action pick-up-from-block :parameters (?c - crane ?b - block ?below - block) :precondition (and (handempty ?c) (clear ?b) (on ?b ?below) (not (marked ?b)) (or (not (heavy ?b)) (heavy-capable ?c))) :effect (and (not (handempty ?c)) (not (clear ?b)) (not (on ?b ?below)) (holding ?c ?b) (clear ?below))) (:action put-down-on-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t))) :effect (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (holding ?c ?b)))) (:action stack :parameters (?c - crane ?b - block ?below - block) :precondition (and (holding ?c ?b) (clear ?below) (not (marked ?below)) (not (sealed ?b))) :effect (and (handempty ?c) (clear ?b) (on ?b ?below) (not (clear ?below)) (not (holding ?c ?b)))))",
+          "description": "Combined strict model imposing pickup restrictions on marked blocks, table freeing logic, and full crane capability enforcement for heavy objects."
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "timestamp_utc": "2026-10-25T20:38:37.858538+00:00",
+      "api": {
+        "model": "gemini-3.6-flash",
+        "finish_reason": null,
+        "usage": {
+          "prompt_token_count": 2062,
+          "candidates_token_count": 4192,
+          "total_token_count": 6692
+        }
+      },
+      "validation_feedback": [],
+      "candidate_checks": [
+        {
+          "label": "C1",
+          "domain_name": "blocksworld-c1",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C2",
+          "domain_name": "blocksworld-c2",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C3",
+          "domain_name": "blocksworld-c3",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C4",
+          "domain_name": "blocksworld-c4",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C5",
+          "domain_name": "blocksworld-c5",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C6",
+          "domain_name": "blocksworld-c6",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        }
+      ],
+      "rejected_candidates": null
+    }
+  ],
+  "accepted_candidate_checks": [
+    {
+      "label": "C1",
+      "domain_name": "blocksworld-c1",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C2",
+      "domain_name": "blocksworld-c2",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C3",
+      "domain_name": "blocksworld-c3",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C4",
+      "domain_name": "blocksworld-c4",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C5",
+      "domain_name": "blocksworld-c5",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C6",
+      "domain_name": "blocksworld-c6",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "preserved_parent_labels": [],
+  "evaluation_model_labels": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+  ],
+  "formal_pddl_validation_performed": false,
+  "grounded_context_used": false,
+  "completed_at_utc": "2026-10-25T20:38:37.859334+00:00",
+  "accuracy": {
+    "domain": "dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757",
+    "round": 1,
+    "evaluation_method": "Fast Downward",
+    "testcases_evaluated": [
+      "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/N1.pddl",
+      "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P1.pddl",
+      "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/N2.pddl",
+      "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P2.PDDL",
+      "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/N3.pddl",
+      "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P4.PDDL",
+      "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P5.PDDL",
+      "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P6.PDDL",
+      "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P7.PDDL",
+      "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P8.PDDL",
+      "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P9.PDDL",
+      "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P10.PDDL",
+      "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P11.PDDL",
+      "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P12.PDDL",
+      "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P14.PDDL",
+      "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P15.PDDL"
+    ],
+    "ground_truth": {
+      "N1": true,
+      "P01": true,
+      "N2": true,
+      "P02": true,
+      "N3": true,
+      "P04": true,
+      "P05": false,
+      "P06": true,
+      "P07": true,
+      "P08": true,
+      "P09": true,
+      "P10": true,
+      "P11": true,
+      "P12": true,
+      "P14": true,
+      "P15": false
+    },
+    "models_evaluated": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6"
+    ],
+    "candidates": {
+      "C1": {
+        "description": "This model uses separate specialized actions for picking up heavy blocks. Tables become not full automatically whenever a block is picked up from them. Sealed blocks are strictly restricted to tables, and marked blocks cannot have any block stacked on top of them.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 b t1)",
+              "(stack c1 b c)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C1/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C1/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C1/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-heavy c1 a b)",
+              "(putdown-to-table c1 a t1)",
+              "(pickup-from-table c1 b t1)",
+              "(stack c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C1/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C1/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 b c)",
+              "(stack c2 b a)",
+              "(pickup-from-table c2 c t1)",
+              "(stack c2 c b)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C1/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(stack c1 a a)",
+              "(unstack c1 b c)",
+              "(stack c1 b b)",
+              "(pickup-from-table c1 c t1)",
+              "(putdown-to-table c1 c t1)",
+              "(unstack c1 a a)",
+              "(putdown-to-table c1 a t1)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C1/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 c d)",
+              "(unstack c2 a b)",
+              "(stack c2 a c)",
+              "(pickup-from-table c2 b t1)",
+              "(stack c2 b d)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C1/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(stack c1 a d)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C1/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 light1 t1)",
+              "(stack c1 light1 heavy1)",
+              "(pickup-from-table c1 light2 t1)",
+              "(stack c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C1/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light lb hb)",
+              "(pickup-heavy-from-table c_heavy hb t1)",
+              "(stack c_heavy hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C1/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a e)",
+              "(unstack c2 b c)",
+              "(putdown-to-table c1 e t1)",
+              "(unstack c1 f g)",
+              "(stack c2 b f)",
+              "(unstack-heavy c2 c d)",
+              "(stack c2 c e)",
+              "(unstack-heavy c2 g h)",
+              "(stack c2 g d)",
+              "(unstack-heavy c2 c e)",
+              "(stack c2 c h)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C1/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light a b)",
+              "(unstack c_heavy b c)",
+              "(putdown-to-table c_heavy b t2)",
+              "(pickup-heavy-from-table c_heavy c t1)",
+              "(stack c_light a c)",
+              "(stack c_heavy c b)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C1/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(putdown-to-table c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(unstack c1 c d)",
+              "(stack c1 c b)",
+              "(pickup-heavy-from-table c1 d t1)",
+              "(stack c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C1/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c1 a d)",
+              "(unstack c1 e f)",
+              "(stack c1 e b)",
+              "(stack c2 c f)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C1/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a g)",
+              "(unstack c2 b c)",
+              "(putdown-to-table c2 b t1)",
+              "(unstack c2 c d)",
+              "(putdown-to-table c2 c t1)",
+              "(pickup-heavy-from-table c2 d t1)",
+              "(putdown-to-table c1 e t1)",
+              "(pickup-from-table c1 f t1)",
+              "(stack c1 f d)",
+              "(stack c2 d f)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C1/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "matched_plan_ids": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "match_count": 14,
+        "total_testcases": 16,
+        "rank": 5
+      },
+      "C2": {
+        "description": "In this candidate, placing a block on a table immediately marks that table as full, assuming strict conservative table capacity. Pickup actions clear the full status. Heavy handling is handled uniformly in basic operations.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 b t1)",
+              "(stack c1 b c)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C2/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C2/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C2/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(putdown-to-table c1 a t1)",
+              "(pickup-from-table c1 b t1)",
+              "(stack c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C2/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C2/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 b c)",
+              "(stack c2 b a)",
+              "(pickup-from-table c2 c t1)",
+              "(stack c2 c b)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C2/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(stack c1 a a)",
+              "(unstack c1 b c)",
+              "(stack c1 b b)",
+              "(pickup-from-table c1 c t1)",
+              "(stack c1 c b)",
+              "(unstack c1 a a)",
+              "(putdown-to-table c1 a t1)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C2/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 c d)",
+              "(unstack c2 a b)",
+              "(stack c2 a c)",
+              "(pickup-from-table c2 b t1)",
+              "(stack c2 b d)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C2/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(stack c1 a d)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C2/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 light1 t1)",
+              "(stack c1 light1 heavy1)",
+              "(pickup-from-table c1 light2 t1)",
+              "(stack c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C2/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_heavy lb hb)",
+              "(pickup-from-table c_light hb t1)",
+              "(stack c_light hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C2/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a e)",
+              "(unstack c2 b c)",
+              "(putdown-to-table c1 e t1)",
+              "(unstack c1 f g)",
+              "(stack c2 b f)",
+              "(stack c1 f e)",
+              "(unstack c1 c d)",
+              "(unstack c2 g h)",
+              "(stack c2 g d)",
+              "(stack c1 c h)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C2/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_heavy a b)",
+              "(unstack c_light b c)",
+              "(putdown-to-table c_light b t2)",
+              "(pickup-from-table c_light c t1)",
+              "(stack c_light c b)",
+              "(stack c_heavy a c)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C2/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(putdown-to-table c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(unstack c1 c d)",
+              "(stack c1 c b)",
+              "(pickup-from-table c1 d t1)",
+              "(stack c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C2/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c1 a d)",
+              "(unstack c1 e f)",
+              "(stack c1 e b)",
+              "(stack c2 c f)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C2/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a g)",
+              "(unstack c2 b c)",
+              "(putdown-to-table c2 b t1)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(pickup-from-table c2 d t1)",
+              "(putdown-to-table c1 e t1)",
+              "(pickup-from-table c1 f t1)",
+              "(stack c1 f d)",
+              "(stack c2 d f)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C2/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "matched_plan_ids": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "match_count": 14,
+        "total_testcases": 16,
+        "rank": 4
+      },
+      "C3": {
+        "description": "This model assumes table status is static unless initially set full. Heavy blocks can be moved by standard cranes if not otherwise restricted, providing a permissive baseline model.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 b t1)",
+              "(stack c1 b c)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C3/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C3/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C3/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(putdown-to-table c1 a t1)",
+              "(pickup-from-table c1 b t1)",
+              "(stack c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C3/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C3/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 b c)",
+              "(stack c2 b a)",
+              "(pickup-from-table c2 c t1)",
+              "(stack c2 c b)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C3/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": true,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C3/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 c d)",
+              "(unstack c2 a b)",
+              "(stack c2 a c)",
+              "(pickup-from-table c2 b t1)",
+              "(stack c2 b d)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C3/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(stack c1 a d)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C3/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 light1 t1)",
+              "(stack c1 light1 heavy1)",
+              "(pickup-from-table c1 light2 t1)",
+              "(stack c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C3/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_heavy lb hb)",
+              "(pickup-from-table c_light hb t1)",
+              "(stack c_light hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C3/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a e)",
+              "(unstack c2 b c)",
+              "(putdown-to-table c1 e t1)",
+              "(unstack c1 f g)",
+              "(stack c2 b f)",
+              "(putdown-to-table c1 f t1)",
+              "(unstack c1 c d)",
+              "(unstack c2 g h)",
+              "(stack c2 g d)",
+              "(stack c1 c h)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C3/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_heavy a b)",
+              "(unstack c_light b c)",
+              "(putdown-to-table c_light b t2)",
+              "(pickup-from-table c_light c t1)",
+              "(stack c_light c b)",
+              "(stack c_heavy a c)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C3/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(putdown-to-table c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(unstack c1 c d)",
+              "(stack c1 c b)",
+              "(pickup-from-table c1 d t1)",
+              "(stack c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C3/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c1 a d)",
+              "(unstack c1 e f)",
+              "(stack c1 e b)",
+              "(stack c2 c f)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C3/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a g)",
+              "(unstack c2 b c)",
+              "(putdown-to-table c2 b t1)",
+              "(unstack c2 c d)",
+              "(putdown-to-table c2 c t1)",
+              "(pickup-from-table c2 d t1)",
+              "(putdown-to-table c1 e t1)",
+              "(pickup-from-table c1 f t1)",
+              "(stack c1 f d)",
+              "(stack c2 d f)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C3/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "matched_plan_ids": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "match_count": 15,
+        "total_testcases": 16,
+        "rank": 1
+      },
+      "C4": {
+        "description": "This model requires heavy-capable cranes for all unstacking and table picking actions regardless of individual block weights, enforcing stricter safety standards on heavy machinery operations.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": false,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C4/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": false,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C4/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": false,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C4/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(putdown-to-table c1 a t1)",
+              "(pickup-from-table c1 b t1)",
+              "(stack c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C4/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": false,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C4/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": false,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C4/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": true,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C4/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": false,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C4/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": false,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C4/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 light1 t1)",
+              "(stack c1 light1 heavy1)",
+              "(pickup-from-table c1 light2 t1)",
+              "(stack c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C4/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_heavy lb hb)",
+              "(stack c_heavy lb lb)",
+              "(pickup-from-table c_heavy hb t1)",
+              "(stack c_heavy hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C4/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c2 e f)",
+              "(putdown-to-table c2 e t1)",
+              "(unstack c2 a b)",
+              "(stack c2 a e)",
+              "(unstack c2 f g)",
+              "(putdown-to-table c2 f t1)",
+              "(unstack c2 b c)",
+              "(stack c2 b f)",
+              "(unstack c2 c d)",
+              "(stack c2 c a)",
+              "(unstack c2 g h)",
+              "(stack c2 g d)",
+              "(unstack c2 c a)",
+              "(stack c2 c h)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C4/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_heavy a b)",
+              "(stack c_heavy a a)",
+              "(unstack c_heavy b c)",
+              "(putdown-to-table c_heavy b t2)",
+              "(pickup-from-table c_heavy c t1)",
+              "(stack c_heavy c b)",
+              "(unstack c_heavy a a)",
+              "(stack c_heavy a c)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C4/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(putdown-to-table c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(unstack c1 c d)",
+              "(stack c1 c b)",
+              "(pickup-from-table c1 d t1)",
+              "(stack c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C4/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": false,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C4/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": true,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C4/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "P02",
+          "P05",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P15"
+        ],
+        "matched_plan_ids": [
+          "P02",
+          "P05",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P15"
+        ],
+        "match_count": 8,
+        "total_testcases": 16,
+        "rank": 6
+      },
+      "C5": {
+        "description": "This candidate adds a safety constraint preventing marked blocks from being unstacked from other blocks, allowing marked blocks to be moved only when on tables.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 b t1)",
+              "(stack c1 b c)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C5/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C5/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C5/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(putdown-to-table c1 a t1)",
+              "(pickup-from-table c1 b t1)",
+              "(stack c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C5/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C5/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 b c)",
+              "(stack c2 b a)",
+              "(pickup-from-table c2 c t1)",
+              "(stack c2 c b)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C5/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(stack c1 a a)",
+              "(unstack c1 b c)",
+              "(stack c1 b b)",
+              "(pickup-from-table c1 c t1)",
+              "(putdown-to-table c1 c t1)",
+              "(unstack c1 a a)",
+              "(putdown-to-table c1 a t1)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C5/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 c d)",
+              "(unstack c2 a b)",
+              "(stack c2 a c)",
+              "(pickup-from-table c2 b t1)",
+              "(stack c2 b d)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C5/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(stack c1 a d)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C5/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 light1 t1)",
+              "(stack c1 light1 heavy1)",
+              "(pickup-from-table c1 light2 t1)",
+              "(stack c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C5/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_heavy lb hb)",
+              "(pickup-from-table c_light hb t1)",
+              "(stack c_light hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C5/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a e)",
+              "(unstack c2 b c)",
+              "(putdown-to-table c1 e t1)",
+              "(unstack c1 f g)",
+              "(stack c2 b f)",
+              "(putdown-to-table c1 f t1)",
+              "(unstack c1 c d)",
+              "(unstack c2 g h)",
+              "(stack c2 g d)",
+              "(stack c1 c h)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C5/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_heavy a b)",
+              "(unstack c_light b c)",
+              "(putdown-to-table c_light b t2)",
+              "(pickup-from-table c_light c t1)",
+              "(stack c_light c b)",
+              "(stack c_heavy a c)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C5/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(putdown-to-table c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(unstack c1 c d)",
+              "(stack c1 c b)",
+              "(pickup-from-table c1 d t1)",
+              "(stack c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C5/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c1 a d)",
+              "(unstack c1 e f)",
+              "(stack c1 e b)",
+              "(stack c2 c f)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C5/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a g)",
+              "(unstack c2 b c)",
+              "(putdown-to-table c2 b t1)",
+              "(unstack c2 c d)",
+              "(putdown-to-table c2 c t1)",
+              "(pickup-from-table c2 d t1)",
+              "(putdown-to-table c1 e t1)",
+              "(pickup-from-table c1 f t1)",
+              "(stack c1 f d)",
+              "(stack c2 d f)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C5/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "matched_plan_ids": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "match_count": 14,
+        "total_testcases": 16,
+        "rank": 3
+      },
+      "C6": {
+        "description": "This variant explores an interpretation where stacking onto a block marks the underlying target as full/occupied using the table-full predicate as a generic dynamic resource marker.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 b t1)",
+              "(stack c1 b c)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C6/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C6/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C6/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(putdown-to-table c1 a t1)",
+              "(pickup-from-table c1 b t1)",
+              "(stack c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C6/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C6/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 b c)",
+              "(stack c2 b a)",
+              "(pickup-from-table c2 c t1)",
+              "(stack c2 c b)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C6/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(stack c1 a a)",
+              "(unstack c1 b c)",
+              "(stack c1 b b)",
+              "(pickup-from-table c1 c t1)",
+              "(putdown-to-table c1 c t1)",
+              "(unstack c1 a a)",
+              "(putdown-to-table c1 a t1)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C6/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 c d)",
+              "(unstack c2 a b)",
+              "(stack c2 a c)",
+              "(pickup-from-table c2 b t1)",
+              "(stack c2 b d)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C6/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(stack c1 a d)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C6/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pickup-from-table c1 light1 t1)",
+              "(stack c1 light1 heavy1)",
+              "(pickup-from-table c1 light2 t1)",
+              "(stack c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C6/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_heavy lb hb)",
+              "(pickup-from-table c_light hb t1)",
+              "(stack c_light hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C6/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a e)",
+              "(unstack c2 b c)",
+              "(putdown-to-table c1 e t1)",
+              "(unstack c1 f g)",
+              "(stack c2 b f)",
+              "(putdown-to-table c1 f t1)",
+              "(unstack c1 c d)",
+              "(unstack c2 g h)",
+              "(stack c2 g d)",
+              "(stack c1 c h)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C6/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_heavy a b)",
+              "(unstack c_light b c)",
+              "(putdown-to-table c_light b t2)",
+              "(pickup-from-table c_light c t1)",
+              "(stack c_light c b)",
+              "(stack c_heavy a c)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C6/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(putdown-to-table c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(unstack c1 c d)",
+              "(stack c1 c b)",
+              "(pickup-from-table c1 d t1)",
+              "(stack c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C6/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c1 a d)",
+              "(unstack c1 e f)",
+              "(stack c1 e b)",
+              "(stack c2 c f)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C6/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a g)",
+              "(unstack c2 b c)",
+              "(putdown-to-table c2 b t1)",
+              "(unstack c2 c d)",
+              "(putdown-to-table c2 c t1)",
+              "(pickup-from-table c2 d t1)",
+              "(putdown-to-table c1 e t1)",
+              "(pickup-from-table c1 f t1)",
+              "(stack c1 f d)",
+              "(stack c2 d f)"
+            ],
+            "planner_log": "experiments/workspaces/dev-v2-main/dev-v2-main-d2-vague-heavy-transcript-run2-a1026020757/LOGS/Round1_planner/C6/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "matched_plan_ids": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "match_count": 14,
+        "total_testcases": 16,
+        "rank": 2
+      }
+    },
+    "selection": {
+      "chosen": [
+        "C3",
+        "C4"
+      ],
+      "reason": "C3 matched 15 test case(s); C4 adds 1 unique match(es) not already covered by C3.",
+      "combined_matched_testcases": [
+        "N1",
+        "N2",
+        "N3",
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P14",
+        "P15"
+      ],
+      "combined_match_count": 16
+    },
+    "computed_at_utc": "2026-10-25T20:39:14.253480+00:00"
+  },
+  "accuracy_error": null
+}

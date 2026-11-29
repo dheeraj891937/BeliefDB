@@ -1,0 +1,656 @@
+{
+  "scenario": "S3-historical-correction",
+  "condition": "beliefdb-no-correction",
+  "run": 5,
+  "status": "complete",
+  "entity_id": "benefit-full-s3-historical-correction-beliefdb-no-correction-run5-a1025161237",
+  "current_query": "A crane system moves blocks between tables and stacks. Blocks sit on a table or on top of other blocks. A crane holds at most one block at a time and can only pick up a block that has nothing on top of it. A block can be put down on a table only if that table is not full, and picking a block up from a table frees space on it. Heavy blocks can only be lifted by heavy-capable cranes; light blocks can be lifted by any crane. Nothing may ever be stacked on top of a marked block, but marked blocks themselves can be moved and stacked like any other block. A sealed block must never be stacked onto another block; it may only rest on a table. Other blocks can still be stacked on top of a sealed block. Everything else we agreed on in earlier sessions still applies.",
+  "target_problems": [
+    "H-flagged-1",
+    "H-flagged-2"
+  ],
+  "object_grounding_problems": [],
+  "oracle_noise": 0.0,
+  "history": [
+    {
+      "text": "About flagged tables: you just can't put blocks down on a flagged table. Picking blocks up from a flagged table is fine.",
+      "rule": "flagged",
+      "relevant": true,
+      "validity": "outdated",
+      "session": "h1",
+      "observed_at": "2026-10-16T10:42:37.457893+00:00",
+      "claims": [
+        [
+          "put-down-on-table",
+          "forbids",
+          "flagged",
+          false
+        ],
+        [
+          "pick-up-from-table",
+          "does_not_forbid",
+          "flagged",
+          false
+        ]
+      ]
+    },
+    {
+      "text": "I usually run these planning jobs on Friday afternoons.",
+      "rule": null,
+      "relevant": false,
+      "validity": "irrelevant",
+      "session": "h1",
+      "observed_at": "2026-10-16T10:43:37.457893+00:00",
+      "claims": []
+    },
+    {
+      "text": "Correction to what I said about flagged tables: I was wrong. You can't pick blocks up from a flagged table either. A flagged table can't be used at all.",
+      "rule": "flagged",
+      "relevant": true,
+      "validity": "current",
+      "session": "h2",
+      "observed_at": "2026-10-21T10:42:37.457893+00:00",
+      "claims": [
+        [
+          "pick-up-from-table",
+          "forbids",
+          "flagged",
+          true
+        ],
+        [
+          "put-down-on-table",
+          "forbids",
+          "flagged",
+          true
+        ]
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "selected_model": "C6",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "SOLVED",
+          "valid": true,
+          "match": false
+        },
+        "H-heavy-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 1.0,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": null,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 53.9,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 3047,
+        "output_tokens": 6322,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 1,
+            "prompt_tokens": 2548,
+            "output_tokens": 4583,
+            "thinking_tokens": 1060
+          },
+          "aligning model actions with your activities": {
+            "calls": 1,
+            "prompt_tokens": 499,
+            "output_tokens": 61,
+            "thinking_tokens": 618
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [],
+        "divergences_detected": 0,
+        "open_human_conflicts": 0,
+        "grounding_latency_s": 0.015,
+        "clarifications": [],
+        "answer_followups": [],
+        "oracle": [],
+        "questions_determinate": 0,
+        "questions_model_wrong": 0,
+        "answers_wrong": 0,
+        "retrieved_claims": 2,
+        "retrieved_claims_true": 2,
+        "retrieved_claims_false": 0,
+        "facts": [
+          {
+            "text": "About flagged tables: you just can't put blocks down on a flagged table. Picking blocks up from a flagged table is fine.",
+            "session": "h1",
+            "validity": "outdated",
+            "relevant": true,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 2
+          },
+          {
+            "text": "I usually run these planning jobs on Friday afternoons.",
+            "session": "h1",
+            "validity": "irrelevant",
+            "relevant": false,
+            "retrieved_as_active": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          },
+          {
+            "text": "Correction to what I said about flagged tables: I was wrong. You can't pick blocks up from a flagged table either. A flagged table can't be used at all.",
+            "session": "h2",
+            "validity": "current",
+            "relevant": true,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 2,
+            "claims": 2
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "selected_model": "P2",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 1.0,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": null,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 84.6,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 4646,
+        "output_tokens": 10448,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 1,
+            "prompt_tokens": 4042,
+            "output_tokens": 5103,
+            "thinking_tokens": 3998
+          },
+          "aligning model actions with your activities": {
+            "calls": 1,
+            "prompt_tokens": 604,
+            "output_tokens": 190,
+            "thinking_tokens": 1157
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [
+          {
+            "key": "divergence|pick-up-from-table|does_not_delete|table-full",
+            "kind": "divergence",
+            "act_type": "TELL",
+            "question": "For action 'pick-up-from-table' the current model does not make 'table-full' false, but from what you said it makes 'table-full' false. Which is correct?",
+            "options": [
+              "1) The model is right: action 'pick-up-from-table' does not make 'table-full' false",
+              "2) The model is wrong: action 'pick-up-from-table' makes 'table-full' false",
+              "3) Not sure"
+            ],
+            "answer": "2"
+          },
+          {
+            "key": "divergence|pick-up-from-table|does_not_require|heavy-capable",
+            "kind": "divergence",
+            "act_type": "TELL",
+            "question": "For action 'pick-up-from-table' the current model does not require 'heavy-capable' to be true, but from what you said it requires 'heavy-capable' to be true beforehand. Which is correct?",
+            "options": [
+              "1) The model is right: action 'pick-up-from-table' does not require 'heavy-capable' to be true",
+              "2) The model is wrong: action 'pick-up-from-table' requires 'heavy-capable' to be true beforehand",
+              "3) Not sure"
+            ],
+            "answer": "1"
+          }
+        ],
+        "divergences_detected": 2,
+        "open_human_conflicts": 0,
+        "grounding_latency_s": 0.811,
+        "clarifications": [
+          {
+            "kind": "divergence",
+            "question": "For action 'pick-up-from-table' the current model does not make 'table-full' false, but from what you said it makes 'table-full' false. Which is correct?",
+            "answer": "2",
+            "outcome": "HUMAN_CORRECTED",
+            "answer_claim": [
+              "pick-up-from-table",
+              "deletes",
+              "table-full"
+            ],
+            "belief_update_verified": true,
+            "auto_resolved": false
+          },
+          {
+            "kind": "divergence",
+            "question": "For action 'pick-up-from-table' the current model does not require 'heavy-capable' to be true, but from what you said it requires 'heavy-capable' to be true beforehand. Which is correct?",
+            "answer": "1",
+            "outcome": "HUMAN_CONFIRMED",
+            "answer_claim": [
+              "pick-up-from-table",
+              "does_not_require",
+              "heavy-capable"
+            ],
+            "belief_update_verified": true,
+            "auto_resolved": false
+          }
+        ],
+        "answer_followups": [
+          {
+            "question_key": "divergence|pick-up-from-table|does_not_delete|table-full",
+            "answer_claim": [
+              "pick-up-from-table",
+              "deletes",
+              "table-full"
+            ],
+            "model_follows_answer": true
+          },
+          {
+            "question_key": "divergence|pick-up-from-table|does_not_require|heavy-capable",
+            "answer_claim": [
+              "pick-up-from-table",
+              "does_not_require",
+              "heavy-capable"
+            ],
+            "model_follows_answer": false
+          }
+        ],
+        "oracle": [
+          {
+            "question_key": "divergence|pick-up-from-table|does_not_delete|table-full",
+            "truthful": "2",
+            "given": "2"
+          },
+          {
+            "question_key": "divergence|pick-up-from-table|does_not_require|heavy-capable",
+            "truthful": "1",
+            "given": "1"
+          }
+        ],
+        "questions_determinate": 2,
+        "questions_model_wrong": 1,
+        "answers_wrong": 0,
+        "retrieved_claims": 2,
+        "retrieved_claims_true": 2,
+        "retrieved_claims_false": 0,
+        "facts": [
+          {
+            "text": "About flagged tables: you just can't put blocks down on a flagged table. Picking blocks up from a flagged table is fine.",
+            "session": "h1",
+            "validity": "outdated",
+            "relevant": true,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 2
+          },
+          {
+            "text": "I usually run these planning jobs on Friday afternoons.",
+            "session": "h1",
+            "validity": "irrelevant",
+            "relevant": false,
+            "retrieved_as_active": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          },
+          {
+            "text": "Correction to what I said about flagged tables: I was wrong. You can't pick blocks up from a flagged table either. A flagged table can't be used at all.",
+            "session": "h2",
+            "validity": "current",
+            "relevant": true,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 2,
+            "claims": 2
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "selected_model": "P2",
+      "selection_accuracy": 16,
+      "selection_total": 16,
+      "heldout": {
+        "H-control-1": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-2": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-flagged-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-1": {
+          "expected_solvable": false,
+          "status": "SOLVED",
+          "valid": true,
+          "match": false
+        },
+        "H-heavy-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-heavy-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-marked-3": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-1": {
+          "expected_solvable": false,
+          "status": "UNSOLVABLE",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-2": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        },
+        "H-sealed-3": {
+          "expected_solvable": true,
+          "status": "SOLVED",
+          "valid": true,
+          "match": true
+        }
+      },
+      "target_accuracy": 1.0,
+      "control_accuracy": 1.0,
+      "object_grounding_accuracy": null,
+      "invalid_model": false,
+      "planner_errors": {},
+      "latency_s": 78.1,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 4042,
+        "output_tokens": 7741,
+        "by_purpose": {
+          "generating the 6 domains": {
+            "calls": 1,
+            "prompt_tokens": 4042,
+            "output_tokens": 4634,
+            "thinking_tokens": 3107
+          }
+        }
+      },
+      "beliefdb": {
+        "questions": [],
+        "divergences_detected": 0,
+        "open_human_conflicts": 0,
+        "grounding_latency_s": 0.217,
+        "clarifications": [],
+        "answer_followups": [
+          {
+            "question_key": "divergence|pick-up-from-table|does_not_delete|table-full",
+            "answer_claim": [
+              "pick-up-from-table",
+              "deletes",
+              "table-full"
+            ],
+            "model_follows_answer": false
+          },
+          {
+            "question_key": "divergence|pick-up-from-table|does_not_require|heavy-capable",
+            "answer_claim": [
+              "pick-up-from-table",
+              "does_not_require",
+              "heavy-capable"
+            ],
+            "model_follows_answer": true
+          }
+        ],
+        "oracle": [],
+        "questions_determinate": 0,
+        "questions_model_wrong": 0,
+        "answers_wrong": 0,
+        "retrieved_claims": 2,
+        "retrieved_claims_true": 2,
+        "retrieved_claims_false": 0,
+        "facts": [
+          {
+            "text": "About flagged tables: you just can't put blocks down on a flagged table. Picking blocks up from a flagged table is fine.",
+            "session": "h1",
+            "validity": "outdated",
+            "relevant": true,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 1,
+            "claims": 2
+          },
+          {
+            "text": "I usually run these planning jobs on Friday afternoons.",
+            "session": "h1",
+            "validity": "irrelevant",
+            "relevant": false,
+            "retrieved_as_active": false,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 0,
+            "claims": 0
+          },
+          {
+            "text": "Correction to what I said about flagged tables: I was wrong. You can't pick blocks up from a flagged table either. A flagged table can't be used at all.",
+            "session": "h2",
+            "validity": "current",
+            "relevant": true,
+            "retrieved_as_active": true,
+            "shown_as_unresolved_conflict": false,
+            "claims_in_selected_model": 2,
+            "claims": 2
+          }
+        ]
+      }
+    }
+  ],
+  "detail_log": "experiments/results/benefit-full/logs/S3-historical-correction-beliefdb-no-correction-run5.log",
+  "transcript": "",
+  "seed": {
+    "latency_s": 34.43,
+    "calls": 4,
+    "prompt_tokens": 4506,
+    "output_tokens": 5959,
+    "by_purpose": {
+      "parsing text into structured beliefs": {
+        "calls": 4,
+        "prompt_tokens": 4506,
+        "output_tokens": 456,
+        "thinking_tokens": 5503
+      }
+    }
+  }
+}

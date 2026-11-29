@@ -1,0 +1,32 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We compared structured belief memory with the raw transcript for LLM-generated PDDL models. \bdb{} gives a clear,
+confirmed advantage when the user's earlier statements contradict each other, and \vtwo{} makes its beliefs
+more precise and calibrated. It does not improve planning over \vone{}, does not help on vague statements, and is worse when a rule
+applies to one specific object or must be corrected. \bdb{} is therefore \emph{not} generally better than the transcript; it is better
+where tracking and resolving contradictions matters, and no better where the exact wording of a rule matters.
+
+\paragraph{Limitations.}
+One synthetic domain with four hidden rules; a simulated user who always answers correctly; per-switch ablations were not run, so each
+switch's contribution is not measured; and the explanation in Section~\ref{sec:failure} is untested.
+
+\section{Future Directions}
+\label{sec:future}
+
+The study points to concrete extensions, in rough order of value:
+\begin{enumerate}[nosep]
+  \item \textbf{Test the object-role explanation.} First reword the vague question to name the role (``the block being
+        moved'' vs.\ ``the block being stacked onto''); then make beliefs \emph{role-aware}, e.g.\ a parameter field in each belief,
+        which also sharpens the selection score.
+  \item \textbf{Hybrid memory.} Give the generator the structured beliefs \emph{and} the full dated transcript, with
+        conflicts flagged, to keep \bdb{}'s contradiction handling and the transcript's exact wording.
+  \item \textbf{Fix corrections.} Diagnose why \vtwo{} is worst on the correction scenario (polarity, parameter, or which belief is superseded).
+  \item \textbf{Trustworthy selection.} Weight verified beliefs above unverified ones, and give the transcript a
+        comparable selection aid so memory methods are compared fairly.
+  \item \textbf{Measure each switch.} Run the planned ablations (turn off one switch at a time).
+  \item \textbf{Broader evidence.} More domains and rule shapes (conditional and two-predicate rules), noisy
+        users, real transcripts, and cost per question (\bdb{} used about 10 Gemini calls per run against 3.4 for the transcript).
+  \item \textbf{Better study design.} Hold out whole \emph{rule types} for confirmation, include known hard cases in development,
+        build belief-free controls into the pre-registration, and size runs from honest variance estimates.
+\end{enumerate}

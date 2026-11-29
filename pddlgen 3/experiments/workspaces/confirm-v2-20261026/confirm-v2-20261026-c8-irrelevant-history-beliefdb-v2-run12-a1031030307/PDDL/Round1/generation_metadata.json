@@ -1,0 +1,2109 @@
+{
+  "round": 1,
+  "domain": "confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307",
+  "status": "complete",
+  "model": "gemini-3.6-flash",
+  "attempt_count": 3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-10-30T21:34:29.162244+00:00",
+      "api": {
+        "model": "gemini-3.6-flash",
+        "finish_reason": null,
+        "usage": {
+          "prompt_token_count": 2422,
+          "candidates_token_count": 5571,
+          "total_token_count": 16712
+        }
+      },
+      "validation_feedback": [
+        "C5: The (:types ...) section must declare crane, table, block: the test-case problems use these object types."
+      ],
+      "candidate_checks": [
+        {
+          "label": "C1",
+          "domain_name": "crane-blocksworld-c1",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C2",
+          "domain_name": "crane-blocksworld-c2",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C3",
+          "domain_name": "crane-blocksworld-c3",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C4",
+          "domain_name": "crane-blocksworld-c4",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C5",
+          "domain_name": "crane-blocksworld-c5",
+          "valid": false,
+          "errors": [
+            "The (:types ...) section must declare crane, table, block: the test-case problems use these object types."
+          ],
+          "warnings": []
+        },
+        {
+          "label": "C6",
+          "domain_name": "crane-blocksworld-c6",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        }
+      ],
+      "rejected_candidates": [
+        {
+          "label": "C1",
+          "pddl_domain": "(define (domain crane-blocksworld-c1)\n  (:requirements :strips :typing :negative-preconditions)\n  (:types crane block table - object)\n  (:predicates\n    (clear ?b - block)\n    (flagged ?t - table)\n    (handempty ?c - crane)\n    (heavy ?b - block)\n    (heavy-capable ?c - crane)\n    (marked ?b - block)\n    (on ?b1 - block ?b2 - block)\n    (ontable ?b - block ?t - table)\n    (sealed ?b - block)\n    (table-full ?t - table)\n    (holding ?c - crane ?b - block)\n  )\n\n  (:action pickup-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (not (flagged ?t)) (not (heavy ?b)))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action pickup-heavy-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action putdown-on-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t)))\n    :effect (and (not (holding ?c ?b)) (handempty ?c) (ontable ?b ?t) (clear ?b) (table-full ?t))\n  )\n\n  (:action unstack\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (not (heavy ?b)))\n    :effect (and (not (on ?b ?under)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (clear ?under))\n  )\n\n  (:action unstack-heavy\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (heavy ?b) (heavy-capable ?c))\n    :effect (and (not (on ?b ?under)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (clear ?under))\n  )\n\n  (:action stack\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (holding ?c ?b) (clear ?under) (not (marked ?under)) (not (sealed ?b)))\n    :effect (and (not (holding ?c ?b)) (handempty ?c) (on ?b ?under) (clear ?b) (not (clear ?under)))\n  )\n)",
+          "description": "Candidate C1 assumes strict single-block capacity for tables. Placing any block on a table fills it (table-full becomes true), while picking a block up frees the table space (table-full becomes false). Lifting operations are explicitly separated into regular and heavy-capable variants for light vs. heavy blocks. Sealed blocks cannot be stacked on top of other blocks, and marked blocks cannot receive stacked blocks."
+        },
+        {
+          "label": "C2",
+          "pddl_domain": "(define (domain crane-blocksworld-c2)\n  (:requirements :strips :typing :negative-preconditions)\n  (:types crane block table - object)\n  (:predicates\n    (clear ?b - block)\n    (flagged ?t - table)\n    (handempty ?c - crane)\n    (heavy ?b - block)\n    (heavy-capable ?c - crane)\n    (marked ?b - block)\n    (on ?b1 - block ?b2 - block)\n    (ontable ?b - block ?t - table)\n    (sealed ?b - block)\n    (table-full ?t - table)\n    (holding ?c - crane ?b - block)\n  )\n\n  (:action pickup-light-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (not (flagged ?t)) (not (heavy ?b)))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action pickup-heavy-capable-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (not (flagged ?t)) (heavy-capable ?c))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action putdown-on-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t)))\n    :effect (and (not (holding ?c ?b)) (handempty ?c) (ontable ?b ?t) (clear ?b))\n  )\n\n  (:action unstack-light\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (not (heavy ?b)))\n    :effect (and (not (on ?b ?under)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (clear ?under))\n  )\n\n  (:action unstack-heavy-capable\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (heavy-capable ?c))\n    :effect (and (not (on ?b ?under)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (clear ?under))\n  )\n\n  (:action stack\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (holding ?c ?b) (clear ?under) (not (marked ?under)) (not (sealed ?b)))\n    :effect (and (not (holding ?c ?b)) (handempty ?c) (on ?b ?under) (clear ?b) (not (clear ?under)))\n  )\n)",
+          "description": "Candidate C2 treats heavy capability as a general skill permitting a heavy-capable crane to pick up any block (light or heavy). Placing a block on a table requires the table not to be full, but placing a block down does not automatically set table-full to true, supporting multi-block table capacity assumptions."
+        },
+        {
+          "label": "C3",
+          "pddl_domain": "(define (domain crane-blocksworld-c3)\n  (:requirements :strips :typing :negative-preconditions)\n  (:types crane block table - object)\n  (:predicates\n    (clear ?b - block)\n    (flagged ?t - table)\n    (handempty ?c - crane)\n    (heavy ?b - block)\n    (heavy-capable ?c - crane)\n    (marked ?b - block)\n    (on ?b1 - block ?b2 - block)\n    (ontable ?b - block ?t - table)\n    (sealed ?b - block)\n    (table-full ?t - table)\n    (holding ?c - crane ?b - block)\n  )\n\n  (:action pickup-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (not (flagged ?t)) (not (heavy ?b)) (not (marked ?b)))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action pickup-heavy-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c) (not (marked ?b)))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action putdown-on-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t)))\n    :effect (and (not (holding ?c ?b)) (handempty ?c) (ontable ?b ?t) (clear ?b) (table-full ?t))\n  )\n\n  (:action unstack\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (not (heavy ?b)) (not (marked ?b)))\n    :effect (and (not (on ?b ?under)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (clear ?under))\n  )\n\n  (:action unstack-heavy\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (heavy ?b) (heavy-capable ?c) (not (marked ?b)))\n    :effect (and (not (on ?b ?under)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (clear ?under))\n  )\n\n  (:action stack\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (holding ?c ?b) (clear ?under) (not (marked ?under)) (not (sealed ?b)))\n    :effect (and (not (holding ?c ?b)) (handempty ?c) (on ?b ?under) (clear ?b) (not (clear ?under)))\n  )\n)",
+          "description": "Candidate C3 adopts a stricter interpretation of marked blocks: marked blocks are completely fixed in place and can neither be picked up nor unstacked, in addition to forbidding other blocks from being stacked on top of them."
+        },
+        {
+          "label": "C4",
+          "pddl_domain": "(define (domain crane-blocksworld-c4)\n  (:requirements :strips :typing :negative-preconditions)\n  (:types crane block table - object)\n  (:predicates\n    (clear ?b - block)\n    (flagged ?t - table)\n    (handempty ?c - crane)\n    (heavy ?b - block)\n    (heavy-capable ?c - crane)\n    (marked ?b - block)\n    (on ?b1 - block ?b2 - block)\n    (ontable ?b - block ?t - table)\n    (sealed ?b - block)\n    (table-full ?t - table)\n    (holding ?c - crane ?b - block)\n  )\n\n  (:action pickup-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (not (flagged ?t)) (not (heavy ?b)))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b))\n  )\n\n  (:action pickup-heavy-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b))\n  )\n\n  (:action putdown-on-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t)))\n    :effect (and (not (holding ?c ?b)) (handempty ?c) (ontable ?b ?t) (clear ?b) (table-full ?t))\n  )\n\n  (:action unstack\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (not (heavy ?b)))\n    :effect (and (not (on ?b ?under)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (clear ?under))\n  )\n\n  (:action unstack-heavy\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (heavy ?b) (heavy-capable ?c))\n    :effect (and (not (on ?b ?under)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (clear ?under))\n  )\n\n  (:action stack\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (holding ?c ?b) (clear ?under) (not (marked ?under)) (not (sealed ?b)))\n    :effect (and (not (holding ?c ?b)) (handempty ?c) (on ?b ?under) (clear ?b) (not (clear ?under)))\n  )\n)",
+          "description": "Candidate C4 assumes monotonic table consumption: putting a block down fills the table, but picking up a block from a table does not reset table-full to false (assuming table capacity must be managed via separate mechanisms or remains permanently marked as used)."
+        },
+        {
+          "label": "C5",
+          "pddl_domain": "(define (domain crane-blocksworld-c5)\n  (:requirements :strips :typing :negative-preconditions)\n  (:types object)\n  (:predicates\n    (clear ?x1 - object)\n    (flagged ?x1 - object)\n    (handempty ?x1 - object)\n    (heavy ?x1 - object)\n    (heavy-capable ?x1 - object)\n    (marked ?x1 - object)\n    (on ?x1 - object ?x2 - object)\n    (ontable ?x1 - object ?x2 - object)\n    (sealed ?x1 - object)\n    (table-full ?x1 - object)\n    (holding ?c - object ?b - object)\n  )\n\n  (:action pickup-from-table\n    :parameters (?c - object ?b - object ?t - object)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (not (flagged ?t)) (not (heavy ?b)))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action pickup-heavy-from-table\n    :parameters (?c - object ?b - object ?t - object)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action putdown-on-table\n    :parameters (?c - object ?b - object ?t - object)\n    :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t)))\n    :effect (and (not (holding ?c ?b)) (handempty ?c) (ontable ?b ?t) (clear ?b) (table-full ?t))\n  )\n\n  (:action unstack\n    :parameters (?c - object ?b - object ?under - object)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (not (heavy ?b)))\n    :effect (and (not (on ?b ?under)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (clear ?under))\n  )\n\n  (:action unstack-heavy\n    :parameters (?c - object ?b - object ?under - object)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (heavy ?b) (heavy-capable ?c))\n    :effect (and (not (on ?b ?under)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (clear ?under))\n  )\n\n  (:action stack\n    :parameters (?c - object ?b - object ?under - object)\n    :precondition (and (holding ?c ?b) (clear ?under) (not (marked ?under)) (not (sealed ?b)))\n    :effect (and (not (holding ?c ?b)) (handempty ?c) (on ?b ?under) (clear ?b) (not (clear ?under)))\n  )\n)",
+          "description": "Candidate C5 uses a unifies untyped hierarchy where all entities (cranes, blocks, tables) belong to a single generic object type. Domain rules and relations are enforced purely through predicate structure rather than explicit type hierarchies."
+        },
+        {
+          "label": "C6",
+          "pddl_domain": "(define (domain crane-blocksworld-c6)\n  (:requirements :strips :typing :negative-preconditions)\n  (:types crane block table - object)\n  (:predicates\n    (clear ?b - block)\n    (flagged ?t - table)\n    (handempty ?c - crane)\n    (heavy ?b - block)\n    (heavy-capable ?c - crane)\n    (marked ?b - block)\n    (on ?b1 - block ?b2 - block)\n    (ontable ?b - block ?t - table)\n    (sealed ?b - block)\n    (table-full ?t - table)\n    (holding ?c - crane ?b - block)\n  )\n\n  (:action pickup-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (not (flagged ?t)) (not (heavy ?b)))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action pickup-heavy-from-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c))\n    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (not (table-full ?t)))\n  )\n\n  (:action putdown-on-table\n    :parameters (?c - crane ?b - block ?t - table)\n    :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t)))\n    :effect (and (not (holding ?c ?b)) (handempty ?c) (ontable ?b ?t) (clear ?b))\n  )\n\n  (:action unstack\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (not (heavy ?b)))\n    :effect (and (not (on ?b ?under)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (clear ?under))\n  )\n\n  (:action unstack-heavy\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (clear ?b) (on ?b ?under) (handempty ?c) (heavy ?b) (heavy-capable ?c))\n    :effect (and (not (on ?b ?under)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (clear ?under))\n  )\n\n  (:action stack\n    :parameters (?c - crane ?b - block ?under - block)\n    :precondition (and (holding ?c ?b) (clear ?under) (not (marked ?under)) (not (sealed ?b)))\n    :effect (and (not (holding ?c ?b)) (handempty ?c) (on ?b ?under) (clear ?b) (not (clear ?under)))\n  )\n)",
+          "description": "Candidate C6 models asymmetrical table state transitions: picking up a block always clears table-full (freeing space), but putting a block down does not automatically set table-full, allowing flexible table capacities unless explicitly flagged as full."
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "timestamp_utc": "2026-10-30T21:35:12.399219+00:00",
+      "api": {
+        "model": "gemini-3.6-flash",
+        "finish_reason": null,
+        "usage": {
+          "prompt_token_count": 2463,
+          "candidates_token_count": 4786,
+          "total_token_count": 12788
+        }
+      },
+      "validation_feedback": [
+        "Candidates C1, C5 are textually identical after normalizing comments, whitespace, and domain names."
+      ],
+      "candidate_checks": [
+        {
+          "label": "C1",
+          "domain_name": "crane-domain-c1",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C2",
+          "domain_name": "crane-domain-c2",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C3",
+          "domain_name": "crane-domain-c3",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C4",
+          "domain_name": "crane-domain-c4",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C5",
+          "domain_name": "crane-domain-c5",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C6",
+          "domain_name": "crane-domain-c6",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        }
+      ],
+      "rejected_candidates": [
+        {
+          "label": "C1",
+          "pddl_domain": "(define (domain crane-domain-c1) (:requirements :strips :typing :negative-preconditions) (:types crane table block - object) (:predicates (clear ?b - block) (flagged ?t - table) (handempty ?c - crane) (heavy ?b - block) (heavy-capable ?c - crane) (marked ?b - block) (on ?b1 - block ?b2 - block) (ontable ?b - block ?t - table) (sealed ?b - block) (table-full ?t - table) (holding ?c - crane ?b - block)) (:action pick-up-from-table-light :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)) (not (table-full ?t)))) (:action pick-up-from-table-heavy :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)) (not (table-full ?t)))) (:action put-down-on-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (table-full ?t)) (not (flagged ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (clear ?b) (table-full ?t))) (:action unstack-light :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (not (heavy ?b1))) :effect (and (not (handempty ?c)) (holding ?c ?b1) (not (on ?b1 ?b2)) (clear ?b2))) (:action unstack-heavy :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (heavy ?b1) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (holding ?c ?b1) (not (on ?b1 ?b2)) (clear ?b2))) (:action stack :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (holding ?c ?b1) (clear ?b2) (not (marked ?b2)) (not (sealed ?b1))) :effect (and (handempty ?c) (not (holding ?c ?b1)) (on ?b1 ?b2) (clear ?b1) (not (clear ?b2)))))",
+          "description": "Standard baseline model where placing any block on an unflagged, non-full table fills the table capacity, while picking up a block frees table capacity. Heavy blocks require heavy-capable cranes, marked blocks block stacking on top, and sealed blocks can only rest on tables."
+        },
+        {
+          "label": "C2",
+          "pddl_domain": "(define (domain crane-domain-c2) (:requirements :strips :typing :negative-preconditions) (:types crane table block - object) (:predicates (clear ?b - block) (flagged ?t - table) (handempty ?c - crane) (heavy ?b - block) (heavy-capable ?c - crane) (marked ?b - block) (on ?b1 - block ?b2 - block) (ontable ?b - block ?t - table) (sealed ?b - block) (table-full ?t - table) (holding ?c - crane ?b - block)) (:action pick-up-from-table-light :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)) (not (table-full ?t)))) (:action pick-up-from-table-heavy :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)) (not (table-full ?t)))) (:action put-down-on-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (table-full ?t)) (not (flagged ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (clear ?b))) (:action unstack-light :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (not (heavy ?b1))) :effect (and (not (handempty ?c)) (holding ?c ?b1) (not (on ?b1 ?b2)) (clear ?b2))) (:action unstack-heavy :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (heavy ?b1) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (holding ?c ?b1) (not (on ?b1 ?b2)) (clear ?b2))) (:action stack :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (holding ?c ?b1) (clear ?b2) (not (marked ?b2)) (not (sealed ?b1))) :effect (and (handempty ?c) (not (holding ?c ?b1)) (on ?b1 ?b2) (clear ?b1) (not (clear ?b2)))))",
+          "description": "Permissive table capacity model where putting a block down on a table requires the table not to be full, but placing a block does not automatically mark the table as full, allowing multiple blocks per table until table capacity is explicitly constrained."
+        },
+        {
+          "label": "C3",
+          "pddl_domain": "(define (domain crane-domain-c3) (:requirements :strips :typing :negative-preconditions) (:types crane table block - object) (:predicates (clear ?b - block) (flagged ?t - table) (handempty ?c - crane) (heavy ?b - block) (heavy-capable ?c - crane) (marked ?b - block) (on ?b1 - block ?b2 - block) (ontable ?b - block ?t - table) (sealed ?b - block) (table-full ?t - table) (holding ?c - crane ?b - block)) (:action pick-up-from-table-light :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)) (not (table-full ?t)))) (:action pick-up-from-table-heavy :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)) (not (table-full ?t)))) (:action put-down-on-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (table-full ?t)) (not (flagged ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (clear ?b) (table-full ?t))) (:action unstack-light :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (not (heavy ?b1))) :effect (and (not (handempty ?c)) (holding ?c ?b1) (not (on ?b1 ?b2)) (clear ?b2))) (:action unstack-heavy :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (heavy ?b1) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (holding ?c ?b1) (not (on ?b1 ?b2)) (clear ?b2))) (:action stack :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (holding ?c ?b1) (clear ?b2) (not (marked ?b2)) (not (sealed ?b1)) (not (marked ?b1))) :effect (and (handempty ?c) (not (holding ?c ?b1)) (on ?b1 ?b2) (clear ?b1) (not (clear ?b2)))))",
+          "description": "Strict block restriction model where marked blocks cannot be stacked onto other blocks either, ensuring marked blocks only reside directly on tables or at the top of stacks."
+        },
+        {
+          "label": "C4",
+          "pddl_domain": "(define (domain crane-domain-c4) (:requirements :strips :typing :negative-preconditions) (:types crane table block - object) (:predicates (clear ?b - block) (flagged ?t - table) (handempty ?c - crane) (heavy ?b - block) (heavy-capable ?c - crane) (marked ?b - block) (on ?b1 - block ?b2 - block) (ontable ?b - block ?t - table) (sealed ?b - block) (table-full ?t - table) (holding ?c - crane ?b - block)) (:action pick-up-from-table-light :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)))) (:action pick-up-from-table-heavy :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)))) (:action put-down-on-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (table-full ?t)) (not (flagged ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (clear ?b) (table-full ?t))) (:action unstack-light :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (not (heavy ?b1))) :effect (and (not (handempty ?c)) (holding ?c ?b1) (not (on ?b1 ?b2)) (clear ?b2))) (:action unstack-heavy :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (heavy ?b1) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (holding ?c ?b1) (not (on ?b1 ?b2)) (clear ?b2))) (:action stack :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (holding ?c ?b1) (clear ?b2) (not (marked ?b2)) (not (sealed ?b1))) :effect (and (handempty ?c) (not (holding ?c ?b1)) (on ?b1 ?b2) (clear ?b1) (not (clear ?b2)))))",
+          "description": "Static table-full model where picking up a block from a table does not automatically clear the table-full status, assuming table space must be freed by external table maintenance actions."
+        },
+        {
+          "label": "C5",
+          "pddl_domain": "(define (domain crane-domain-c5) (:requirements :strips :typing :negative-preconditions) (:types crane table block - object) (:predicates (clear ?b - block) (flagged ?t - table) (handempty ?c - crane) (heavy ?b - block) (heavy-capable ?c - crane) (marked ?b - block) (on ?b1 - block ?b2 - block) (ontable ?b - block ?t - table) (sealed ?b - block) (table-full ?t - table) (holding ?c - crane ?b - block)) (:action pick-up-from-table-light :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)) (not (table-full ?t)))) (:action pick-up-from-table-heavy :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)) (not (table-full ?t)))) (:action put-down-on-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (table-full ?t)) (not (flagged ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (clear ?b) (table-full ?t))) (:action unstack-light :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (not (heavy ?b1))) :effect (and (not (handempty ?c)) (holding ?c ?b1) (not (on ?b1 ?b2)) (clear ?b2))) (:action unstack-heavy :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (heavy ?b1) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (holding ?c ?b1) (not (on ?b1 ?b2)) (clear ?b2))) (:action stack :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (holding ?c ?b1) (clear ?b2) (not (marked ?b2)) (not (sealed ?b1))) :effect (and (handempty ?c) (not (holding ?c ?b1)) (on ?b1 ?b2) (clear ?b1) (not (clear ?b2)))))",
+          "description": "Standard typed domain declaration explicitly defining crane, table, and block types as sub-types of object, enforcing complete compatibility with standard test problems and strictly enforcing all heavy, sealed, marked, and table constraints."
+        },
+        {
+          "label": "C6",
+          "pddl_domain": "(define (domain crane-domain-c6) (:requirements :strips :typing :negative-preconditions) (:types crane table block - object) (:predicates (clear ?b - block) (flagged ?t - table) (handempty ?c - crane) (heavy ?b - block) (heavy-capable ?c - crane) (marked ?b - block) (on ?b1 - block ?b2 - block) (ontable ?b - block ?t - table) (sealed ?b - block) (table-full ?t - table) (holding ?c - crane ?b - block)) (:action pick-up-from-table-light :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (heavy ?b))) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)) (not (table-full ?t)))) (:action pick-up-from-table-heavy :parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (heavy ?b) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)) (not (table-full ?t)))) (:action put-down-on-table :parameters (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (table-full ?t)) (not (flagged ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (clear ?b) (table-full ?t))) (:action unstack-light :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (not (heavy ?b1))) :effect (and (not (handempty ?c)) (holding ?c ?b1) (not (on ?b1 ?b2)) (clear ?b2))) (:action unstack-heavy :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (handempty ?c) (clear ?b1) (on ?b1 ?b2) (heavy ?b1) (heavy-capable ?c)) :effect (and (not (handempty ?c)) (holding ?c ?b1) (not (on ?b1 ?b2)) (clear ?b2))) (:action stack :parameters (?c - crane ?b1 - block ?b2 - block) :precondition (and (holding ?c ?b1) (clear ?b2) (not (marked ?b2)) (not (sealed ?b1)) (not (sealed ?b2))) :effect (and (handempty ?c) (not (holding ?c ?b1)) (on ?b1 ?b2) (clear ?b1) (not (clear ?b2)))))",
+          "description": "Conservative sealed block model assuming sealed blocks can neither be stacked on top of other blocks nor have other blocks stacked on top of them once sealed."
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "timestamp_utc": "2026-10-30T21:36:22.358154+00:00",
+      "api": {
+        "model": "gemini-3.6-flash",
+        "finish_reason": null,
+        "usage": {
+          "prompt_token_count": 2457,
+          "candidates_token_count": 4589,
+          "total_token_count": 13934
+        }
+      },
+      "validation_feedback": [],
+      "candidate_checks": [
+        {
+          "label": "C1",
+          "domain_name": "crane-blocksworld-c1",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C2",
+          "domain_name": "crane-blocksworld-c2",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C3",
+          "domain_name": "crane-blocksworld-c3",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C4",
+          "domain_name": "crane-blocksworld-c4",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C5",
+          "domain_name": "crane-blocksworld-c5",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "label": "C6",
+          "domain_name": "crane-blocksworld-c6",
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        }
+      ],
+      "rejected_candidates": null
+    }
+  ],
+  "accepted_candidate_checks": [
+    {
+      "label": "C1",
+      "domain_name": "crane-blocksworld-c1",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C2",
+      "domain_name": "crane-blocksworld-c2",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C3",
+      "domain_name": "crane-blocksworld-c3",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C4",
+      "domain_name": "crane-blocksworld-c4",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C5",
+      "domain_name": "crane-blocksworld-c5",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C6",
+      "domain_name": "crane-blocksworld-c6",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "preserved_parent_labels": [],
+  "evaluation_model_labels": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+  ],
+  "formal_pddl_validation_performed": false,
+  "grounded_context_used": true,
+  "completed_at_utc": "2026-10-30T21:36:22.358757+00:00",
+  "accuracy": {
+    "domain": "confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307",
+    "round": 1,
+    "evaluation_method": "Fast Downward",
+    "testcases_evaluated": [
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/N1.pddl",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P1.pddl",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/N2.pddl",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P2.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/N3.pddl",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P4.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P5.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P6.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P7.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P8.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P9.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P10.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P11.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P12.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P14.PDDL",
+      "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P15.PDDL"
+    ],
+    "ground_truth": {
+      "N1": true,
+      "P01": true,
+      "N2": true,
+      "P02": true,
+      "N3": true,
+      "P04": true,
+      "P05": false,
+      "P06": true,
+      "P07": true,
+      "P08": true,
+      "P09": true,
+      "P10": true,
+      "P11": true,
+      "P12": true,
+      "P14": true,
+      "P15": false
+    },
+    "models_evaluated": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6"
+    ],
+    "candidates": {
+      "C1": {
+        "description": "Model C1 separates block picking into light and heavy block actions. Heavy blocks require a heavy-capable crane. Moving a block off a table frees space on the table, while placing a block on a block prevents stacking onto marked blocks or using sealed blocks as top blocks.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-from-table c1 b t1)",
+              "(stack c1 b c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C1/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C1/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C1/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-heavy c1 a b)",
+              "(put-down-on-table c1 a t1)",
+              "(pick-up-from-table c1 b t1)",
+              "(stack c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C1/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C1/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 b c)",
+              "(stack c2 b a)",
+              "(pick-up-from-table c2 c t1)",
+              "(stack c2 c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C1/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(stack c1 a a)",
+              "(unstack c1 b c)",
+              "(stack c1 b b)",
+              "(pick-up-from-table c1 c t1)",
+              "(put-down-on-table c1 c t1)",
+              "(unstack c1 a a)",
+              "(put-down-on-table c1 a t1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C1/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 c d)",
+              "(unstack c2 a b)",
+              "(stack c2 a c)",
+              "(pick-up-from-table c2 b t1)",
+              "(stack c2 b d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C1/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(stack c1 a d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C1/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-from-table c1 light1 t1)",
+              "(stack c1 light1 heavy1)",
+              "(pick-up-from-table c1 light2 t1)",
+              "(stack c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C1/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light lb hb)",
+              "(pick-up-heavy-from-table c_heavy hb t1)",
+              "(stack c_heavy hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C1/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a e)",
+              "(unstack c2 b c)",
+              "(put-down-on-table c1 e t1)",
+              "(unstack c1 f g)",
+              "(stack c2 b f)",
+              "(unstack-heavy c2 c d)",
+              "(stack c2 c e)",
+              "(unstack-heavy c2 g h)",
+              "(stack c2 g d)",
+              "(unstack-heavy c2 c e)",
+              "(stack c2 c h)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C1/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light a b)",
+              "(unstack c_heavy b c)",
+              "(put-down-on-table c_heavy b t2)",
+              "(pick-up-heavy-from-table c_heavy c t1)",
+              "(stack c_light a c)",
+              "(stack c_heavy c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C1/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(put-down-on-table c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(unstack c1 c d)",
+              "(stack c1 c b)",
+              "(pick-up-heavy-from-table c1 d t1)",
+              "(stack c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C1/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c1 a d)",
+              "(unstack c1 e f)",
+              "(stack c1 e b)",
+              "(stack c2 c f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C1/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a g)",
+              "(unstack c2 b c)",
+              "(put-down-on-table c2 b t1)",
+              "(unstack c2 c d)",
+              "(put-down-on-table c2 c t1)",
+              "(pick-up-heavy-from-table c2 d t1)",
+              "(put-down-on-table c1 e t1)",
+              "(pick-up-from-table c1 f t1)",
+              "(stack c1 f d)",
+              "(stack c2 d f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C1/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "matched_plan_ids": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "match_count": 14,
+        "total_testcases": 16,
+        "belief_consistency": 5.971,
+        "rank": 5
+      },
+      "C2": {
+        "description": "Model C2 assumes that putting any block down on a table immediately marks that table as full, requiring subsequent table operations to wait until space is freed.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-from-table c1 b t1)",
+              "(stack c1 b c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C2/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C2/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C2/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-heavy c1 a b)",
+              "(put-down-on-table c1 a t1)",
+              "(pick-up-from-table c1 b t1)",
+              "(stack c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C2/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C2/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 b c)",
+              "(stack c2 b a)",
+              "(pick-up-from-table c2 c t1)",
+              "(stack c2 c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C2/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(stack c1 a a)",
+              "(unstack c1 b c)",
+              "(stack c1 b b)",
+              "(pick-up-from-table c1 c t1)",
+              "(stack c1 c b)",
+              "(unstack c1 a a)",
+              "(put-down-on-table c1 a t1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C2/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 c d)",
+              "(unstack c2 a b)",
+              "(stack c2 a c)",
+              "(pick-up-from-table c2 b t1)",
+              "(stack c2 b d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C2/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(stack c1 a d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C2/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-from-table c1 light1 t1)",
+              "(stack c1 light1 heavy1)",
+              "(pick-up-from-table c1 light2 t1)",
+              "(stack c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C2/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light lb hb)",
+              "(pick-up-heavy-from-table c_heavy hb t1)",
+              "(stack c_heavy hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C2/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a e)",
+              "(unstack c2 b c)",
+              "(put-down-on-table c1 e t1)",
+              "(unstack c1 f g)",
+              "(stack c2 b f)",
+              "(unstack-heavy c2 c d)",
+              "(stack c2 c e)",
+              "(unstack-heavy c2 g h)",
+              "(stack c2 g d)",
+              "(unstack-heavy c2 c e)",
+              "(stack c2 c h)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C2/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light a b)",
+              "(unstack c_heavy b c)",
+              "(put-down-on-table c_heavy b t2)",
+              "(pick-up-heavy-from-table c_heavy c t1)",
+              "(stack c_light a c)",
+              "(stack c_heavy c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C2/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(put-down-on-table c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(unstack c1 c d)",
+              "(stack c1 c b)",
+              "(pick-up-heavy-from-table c1 d t1)",
+              "(stack c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C2/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c1 a d)",
+              "(unstack c1 e f)",
+              "(stack c1 e b)",
+              "(stack c2 c f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C2/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a g)",
+              "(unstack c2 b c)",
+              "(put-down-on-table c2 b t1)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(pick-up-heavy-from-table c2 d t1)",
+              "(put-down-on-table c1 e t1)",
+              "(pick-up-from-table c1 f t1)",
+              "(stack c1 f d)",
+              "(stack c2 d f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C2/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "matched_plan_ids": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "match_count": 14,
+        "total_testcases": 16,
+        "belief_consistency": 5.971,
+        "rank": 4
+      },
+      "C3": {
+        "description": "Model C3 uses only the base predicates without any extra helper holding predicate. Crane state is tracked strictly by whether the crane hand is empty and which block remains clear.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-from-table c1 a t1)",
+              "(stack c1 b c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C3/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C3/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C3/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-heavy c1 a b)",
+              "(put-down-on-table c1 a t1)",
+              "(pick-up-from-table c1 b t1)",
+              "(stack c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C3/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C3/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 b c)",
+              "(stack c1 b a)",
+              "(stack c2 c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C3/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(stack c1 b a)",
+              "(unstack c1 b c)",
+              "(stack c1 c b)",
+              "(pick-up-from-table c1 c t1)",
+              "(put-down-on-table c1 c t1)",
+              "(unstack c1 c b)",
+              "(put-down-on-table c1 b t1)",
+              "(unstack c1 b a)",
+              "(put-down-on-table c1 a t1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C3/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c1 a c)",
+              "(stack c2 b d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C3/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(stack c1 c b)",
+              "(unstack c1 c d)",
+              "(stack c1 a d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C3/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-heavy-from-table c1 heavy1 t1)",
+              "(stack c1 light1 heavy1)",
+              "(pick-up-from-table c1 light1 t1)",
+              "(stack c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C3/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light lb hb)",
+              "(stack c_light hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C3/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 e f)",
+              "(stack c1 a e)",
+              "(unstack c1 f g)",
+              "(stack c2 b f)",
+              "(stack c1 b a)",
+              "(unstack c1 b c)",
+              "(unstack-heavy c2 c d)",
+              "(stack c2 g d)",
+              "(unstack-heavy c2 g h)",
+              "(stack c1 c h)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C3/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light a b)",
+              "(put-down-on-table c_light b t2)",
+              "(unstack c_light b c)",
+              "(pick-up-heavy-from-table c_heavy c t1)",
+              "(stack c_light c b)",
+              "(stack c_heavy a c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C3/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(stack c1 b a)",
+              "(unstack c1 b c)",
+              "(stack c1 c b)",
+              "(unstack c1 c d)",
+              "(stack c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C3/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c1 a d)",
+              "(unstack c1 e f)",
+              "(stack c1 c f)",
+              "(stack c2 e b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C3/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": false,
+            "planner_status": "TIMEOUT",
+            "matches_ground_truth": false,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C3/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "matched_plan_ids": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "match_count": 14,
+        "total_testcases": 16,
+        "belief_consistency": 5.971,
+        "rank": 3
+      },
+      "C4": {
+        "description": "Model C4 interprets marked blocks strictly by preventing them from being moved at all, blocking both pick-up and unstack operations on any marked block.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-from-table c1 b t1)",
+              "(stack c1 b c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C4/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C4/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C4/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-heavy c1 a b)",
+              "(put-down-on-table c1 a t1)",
+              "(pick-up-from-table c1 b t1)",
+              "(stack c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C4/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C4/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 b c)",
+              "(stack c2 b a)",
+              "(pick-up-from-table c2 c t1)",
+              "(stack c2 c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C4/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(stack c1 a a)",
+              "(unstack c1 b c)",
+              "(stack c1 b b)",
+              "(pick-up-from-table c1 c t1)",
+              "(put-down-on-table c1 c t1)",
+              "(unstack c1 a a)",
+              "(put-down-on-table c1 a t1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C4/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 c d)",
+              "(unstack c2 a b)",
+              "(stack c2 a c)",
+              "(pick-up-from-table c2 b t1)",
+              "(stack c2 b d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C4/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(stack c1 a d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C4/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-from-table c1 light1 t1)",
+              "(stack c1 light1 heavy1)",
+              "(pick-up-from-table c1 light2 t1)",
+              "(stack c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C4/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light lb hb)",
+              "(pick-up-heavy-from-table c_heavy hb t1)",
+              "(stack c_heavy hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C4/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a e)",
+              "(unstack c2 b c)",
+              "(put-down-on-table c1 e t1)",
+              "(unstack c1 f g)",
+              "(stack c2 b f)",
+              "(unstack-heavy c2 c d)",
+              "(stack c2 c e)",
+              "(unstack-heavy c2 g h)",
+              "(stack c2 g d)",
+              "(unstack-heavy c2 c e)",
+              "(stack c2 c h)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C4/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light a b)",
+              "(unstack c_heavy b c)",
+              "(put-down-on-table c_heavy b t2)",
+              "(pick-up-heavy-from-table c_heavy c t1)",
+              "(stack c_light a c)",
+              "(stack c_heavy c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C4/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(put-down-on-table c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(unstack c1 c d)",
+              "(stack c1 c b)",
+              "(pick-up-heavy-from-table c1 d t1)",
+              "(stack c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C4/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c1 a d)",
+              "(unstack c1 e f)",
+              "(stack c1 e b)",
+              "(stack c2 c f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C4/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a g)",
+              "(unstack c2 b c)",
+              "(put-down-on-table c2 b t1)",
+              "(unstack c2 c d)",
+              "(put-down-on-table c2 c t1)",
+              "(pick-up-heavy-from-table c2 d t1)",
+              "(put-down-on-table c1 e t1)",
+              "(pick-up-from-table c1 f t1)",
+              "(stack c1 f d)",
+              "(stack c2 d f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C4/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "matched_plan_ids": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "match_count": 14,
+        "total_testcases": 16,
+        "belief_consistency": 5.971,
+        "rank": 2
+      },
+      "C5": {
+        "description": "Model C5 enforces the invariant that sealed blocks can never be unstacked from another block, ensuring sealed blocks must remain exclusively on tables throughout domain execution.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-from-table c1 b t1)",
+              "(stack c1 b c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C5/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C5/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C5/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack-heavy c1 a b)",
+              "(put-down-on-table c1 a t1)",
+              "(pick-up-from-table c1 b t1)",
+              "(stack c1 b a)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C5/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-from-table c1 a t1)",
+              "(stack c1 a b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C5/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 b c)",
+              "(stack c2 b a)",
+              "(pick-up-from-table c2 c t1)",
+              "(stack c2 c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C5/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(stack c1 a a)",
+              "(unstack c1 b c)",
+              "(stack c1 b b)",
+              "(pick-up-from-table c1 c t1)",
+              "(put-down-on-table c1 c t1)",
+              "(unstack c1 a a)",
+              "(put-down-on-table c1 a t1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C5/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 c d)",
+              "(unstack c2 a b)",
+              "(stack c2 a c)",
+              "(pick-up-from-table c2 b t1)",
+              "(stack c2 b d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C5/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c2 c b)",
+              "(stack c1 a d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C5/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(pick-up-from-table c1 light1 t1)",
+              "(stack c1 light1 heavy1)",
+              "(pick-up-from-table c1 light2 t1)",
+              "(stack c1 light2 light1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C5/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light lb hb)",
+              "(pick-up-heavy-from-table c_heavy hb t1)",
+              "(stack c_heavy hb lb)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C5/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a e)",
+              "(unstack c2 b c)",
+              "(put-down-on-table c1 e t1)",
+              "(unstack c1 f g)",
+              "(stack c2 b f)",
+              "(unstack-heavy c2 c d)",
+              "(stack c2 c e)",
+              "(unstack-heavy c2 g h)",
+              "(stack c2 g d)",
+              "(unstack-heavy c2 c e)",
+              "(stack c2 c h)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C5/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c_light a b)",
+              "(unstack c_heavy b c)",
+              "(put-down-on-table c_heavy b t2)",
+              "(pick-up-heavy-from-table c_heavy c t1)",
+              "(stack c_light a c)",
+              "(stack c_heavy c b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C5/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(put-down-on-table c1 a t1)",
+              "(unstack c1 b c)",
+              "(stack c1 b a)",
+              "(unstack c1 c d)",
+              "(stack c1 c b)",
+              "(pick-up-heavy-from-table c1 d t1)",
+              "(stack c1 d c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C5/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(unstack c1 a b)",
+              "(unstack c2 c d)",
+              "(stack c1 a d)",
+              "(unstack c1 e f)",
+              "(stack c1 e b)",
+              "(stack c2 c f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C5/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": false,
+            "candidate_plan": [
+              "(unstack c1 e f)",
+              "(unstack c2 a b)",
+              "(stack c2 a g)",
+              "(unstack c2 b c)",
+              "(put-down-on-table c2 b t1)",
+              "(unstack c2 c d)",
+              "(put-down-on-table c2 c t1)",
+              "(pick-up-heavy-from-table c2 d t1)",
+              "(put-down-on-table c1 e t1)",
+              "(pick-up-from-table c1 f t1)",
+              "(stack c1 f d)",
+              "(stack c2 d f)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C5/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "matched_plan_ids": [
+          "N1",
+          "P01",
+          "N2",
+          "P02",
+          "N3",
+          "P04",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P14"
+        ],
+        "match_count": 14,
+        "total_testcases": 16,
+        "belief_consistency": 5.971,
+        "rank": 1
+      },
+      "C6": {
+        "description": "Model C6 uses atomic direct relocation actions between locations without an intermediate crane holding state step, carrying out moves in a single step whenever crane constraints are met.",
+        "testcases": [
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/N1.pddl",
+            "problem_id": "N1",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(move-table-to-block c1 b t1 c)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C6/N1.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P1.pddl",
+            "problem_id": "P01",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(move-table-to-block c1 a t1 b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C6/P01.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/N2.pddl",
+            "problem_id": "N2",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(move-table-to-block c1 a t1 b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C6/N2.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P2.PDDL",
+            "problem_id": "P02",
+            "expected_solvable": true,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": false,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C6/P02.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/N3.pddl",
+            "problem_id": "N3",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(move-table-to-block c1 a t1 b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C6/N3.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P4.PDDL",
+            "problem_id": "P04",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(move-block-to-table c1 a b t1)",
+              "(move-block-to-block c1 b c a)",
+              "(move-table-to-block c1 c t1 b)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C6/P04.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P5.PDDL",
+            "problem_id": "P05",
+            "expected_solvable": false,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": true,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C6/P05.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P6.PDDL",
+            "problem_id": "P06",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(move-block-to-table c1 c d t1)",
+              "(move-block-to-block c1 a b c)",
+              "(move-table-to-block c1 b t1 d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C6/P06.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P7.PDDL",
+            "problem_id": "P07",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(move-block-to-table c1 a b t1)",
+              "(move-block-to-block c1 c d b)",
+              "(move-table-to-block c1 a t1 d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C6/P07.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P8.PDDL",
+            "problem_id": "P08",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(move-table-to-block c1 light1 t1 heavy1)",
+              "(move-table-to-block c1 light2 t1 light1)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C6/P08.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P9.PDDL",
+            "problem_id": "P09",
+            "expected_solvable": true,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": false,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C6/P09.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P10.PDDL",
+            "problem_id": "P10",
+            "expected_solvable": true,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": false,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C6/P10.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P11.PDDL",
+            "problem_id": "P11",
+            "expected_solvable": true,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": false,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C6/P11.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P12.PDDL",
+            "problem_id": "P12",
+            "expected_solvable": true,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": false,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C6/P12.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P14.PDDL",
+            "problem_id": "P14",
+            "expected_solvable": true,
+            "candidate_solvable": true,
+            "planner_status": "SOLVED",
+            "matches_ground_truth": true,
+            "candidate_plan": [
+              "(move-block-to-table c1 a b t1)",
+              "(move-block-to-block c1 e f b)",
+              "(move-block-to-block c1 c d f)",
+              "(move-table-to-block c1 a t1 d)"
+            ],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C6/P14.log"
+          },
+          {
+            "problem_file": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/Testcase/P15.PDDL",
+            "problem_id": "P15",
+            "expected_solvable": false,
+            "candidate_solvable": false,
+            "planner_status": "UNSOLVABLE",
+            "matches_ground_truth": true,
+            "candidate_plan": [],
+            "planner_log": "experiments/workspaces/confirm-v2-20261026/confirm-v2-20261026-c8-irrelevant-history-beliefdb-v2-run12-a1031030307/LOGS/Round1_planner/C6/P15.log"
+          }
+        ],
+        "matched_testcases": [
+          "N1",
+          "P01",
+          "N2",
+          "N3",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P14",
+          "P15"
+        ],
+        "matched_plan_ids": [
+          "N1",
+          "P01",
+          "N2",
+          "N3",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P14",
+          "P15"
+        ],
+        "match_count": 11,
+        "total_testcases": 16,
+        "belief_consistency": 0.0,
+        "rank": 6
+      }
+    },
+    "selection": {
+      "chosen": [
+        "C5",
+        "C6"
+      ],
+      "reason": "C5 matched 14 test case(s); C6 adds 2 unique match(es) not already covered by C5.",
+      "combined_matched_testcases": [
+        "N1",
+        "N2",
+        "N3",
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P14",
+        "P15"
+      ],
+      "combined_match_count": 16
+    },
+    "computed_at_utc": "2026-10-30T21:37:43.969849+00:00"
+  },
+  "accuracy_error": null
+}

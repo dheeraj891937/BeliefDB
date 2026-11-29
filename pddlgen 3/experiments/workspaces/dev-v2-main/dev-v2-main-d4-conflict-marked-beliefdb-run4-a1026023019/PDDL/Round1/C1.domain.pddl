@@ -1,0 +1,41 @@
+(define (domain blocksworld-c1)
+  (:requirements :strips :typing :negative-preconditions)
+  (:types block table crane - object)
+  (:predicates
+    (clear ?x - object)
+    (flagged ?x - table)
+    (handempty ?c - crane)
+    (heavy ?b - block)
+    (heavy-capable ?c - crane)
+    (marked ?b - block)
+    (on ?b1 - block ?b2 - block)
+    (ontable ?b - block ?t - table)
+    (sealed ?b - block)
+    (table-full ?t - table)
+    (holding ?c - crane ?b - block)
+  )
+
+  (:action pick-up-from-table
+    :parameters (?c - crane ?b - block ?t - table)
+    :precondition (and (clear ?b) (ontable ?b ?t) (handempty ?c) (not (flagged ?t)) (or (heavy-capable ?c) (not (heavy ?b))))
+    :effect (and (not (ontable ?b ?t)) (not (clear ?b)) (not (handempty ?c)) (holding ?c ?b) (not (table-full ?t)))
+  )
+
+  (:action put-down-on-table
+    :parameters (?c - crane ?b - block ?t - table)
+    :precondition (and (holding ?c ?b) (not (table-full ?t)) (not (flagged ?t)))
+    :effect (and (not (holding ?c ?b)) (handempty ?c) (clear ?b) (ontable ?b ?t))
+  )
+
+  (:action stack
+    :parameters (?c - crane ?b1 - block ?b2 - block)
+    :precondition (and (holding ?c ?b1) (clear ?b2) (not (sealed ?b1)) (not (marked ?b2)))
+    :effect (and (not (holding ?c ?b1)) (handempty ?c) (clear ?b1) (not (clear ?b2)) (on ?b1 ?b2))
+  )
+
+  (:action unstack
+    :parameters (?c - crane ?b1 - block ?b2 - block)
+    :precondition (and (on ?b1 ?b2) (clear ?b1) (handempty ?c) (or (heavy-capable ?c) (not (heavy ?b1))))
+    :effect (and (not (on ?b1 ?b2)) (not (clear ?b1)) (clear ?b2) (not (handempty ?c)) (holding ?c ?b1))
+  )
+)

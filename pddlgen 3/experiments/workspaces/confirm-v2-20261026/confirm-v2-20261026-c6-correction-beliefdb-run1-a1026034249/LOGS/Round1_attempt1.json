@@ -1,0 +1,111 @@
+{
+  "attempt": 1,
+  "timestamp_utc": "2026-10-25T22:13:20.487507+00:00",
+  "api": {
+    "model": "gemini-3.6-flash",
+    "finish_reason": null,
+    "usage": {
+      "prompt_token_count": 2523,
+      "candidates_token_count": 1810,
+      "total_token_count": 4617
+    }
+  },
+  "validation_feedback": [
+    "Candidate labels/order must be exactly ['C1', 'C2', 'C3', 'C4', 'C5', 'C6']; received ['C1', 'C1', 'C2', 'C3', 'C4', 'C5'].",
+    "C1: Parentheses are unbalanced.",
+    "C1: The domain uses an imply condition, which is not allowed.",
+    "C1 and C1 use the same domain name 'blocksworld-cranes-c1'; all 6 domain names must be unique.",
+    "C2: Parentheses are unbalanced.",
+    "C3: Parentheses are unbalanced.",
+    "C4: Parentheses are unbalanced.",
+    "C5: Parentheses are unbalanced.",
+    "Candidates C4, C5 are textually identical after normalizing comments, whitespace, and domain names."
+  ],
+  "candidate_checks": [
+    {
+      "label": "C1",
+      "domain_name": "blocksworld-cranes-c1",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "label": "C1",
+      "domain_name": "blocksworld-cranes-c1",
+      "valid": false,
+      "errors": [
+        "Parentheses are unbalanced.",
+        "The domain uses an imply condition, which is not allowed."
+      ],
+      "warnings": []
+    },
+    {
+      "label": "C2",
+      "domain_name": "blocksworld-cranes-c2",
+      "valid": false,
+      "errors": [
+        "Parentheses are unbalanced."
+      ],
+      "warnings": []
+    },
+    {
+      "label": "C3",
+      "domain_name": "blocksworld-cranes-c3",
+      "valid": false,
+      "errors": [
+        "Parentheses are unbalanced."
+      ],
+      "warnings": []
+    },
+    {
+      "label": "C4",
+      "domain_name": "blocksworld-cranes-c4",
+      "valid": false,
+      "errors": [
+        "Parentheses are unbalanced."
+      ],
+      "warnings": []
+    },
+    {
+      "label": "C5",
+      "domain_name": "blocksworld-cranes-c5",
+      "valid": false,
+      "errors": [
+        "Parentheses are unbalanced."
+      ],
+      "warnings": []
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "label": "C1",
+      "pddl_domain": "(define (domain blocksworld-cranes-c1) (:requirements :strips :typing :negative-preconditions) (:types crane block table) (:predicates (clear ?x - (either block table)) (flagged ?t - table) (handempty ?c - crane) (heavy ?b - block) (heavy-capable ?c - crane) (marked ?b - block) (on ?b1 - block ?b2 - block) (ontable ?b - block ?t - table) (sealed ?b - block) (table-full ?t - table) (holding ?c - crane ?b - block)) (:action pick-up-stack (xpr (?c - crane ?b - block ?under - block) :precondition (and (handempty ?c) (clear ?b) (on ?b ?under) (not (sealed ?b)) (or (not (heavy ?b)) (heavy-capable ?c))) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (clear ?b)) (not (on ?b ?under)) (clear ?under)))) (:action unstack (xpr (?c - crane ?b - block ?under - block) :precondition (and (handempty ?c) (clear ?b) (on ?b ?under) (or (not (heavy ?b)) (heavy-capable ?c))) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (on ?b ?under)) (clear ?under)))) (:action pick-up-table (xpr (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (or (not (heavy ?b)) (heavy-capable ?c))) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)) (not (table-full ?t))))) (:action put-down-table (xpr (?c - crane ?b - block ?t - table) :precondition (and (holding ?c ?b) (not (flagged ?t)) (not (table-full ?t))) :effect (and (handempty ?c) (not (holding ?c ?b)) (ontable ?b ?t) (clear ?b)))) (:action stack (xpr (?c - crane ?b - block ?under - block) :precondition (and (holding ?c ?b) (clear ?under) (not (marked ?under)) (not (sealed ?b)) (not (sealed ?under))) :effect (and (handempty ?c) (not (holding ?c ?b)) (on ?b ?under) (not (clear ?under)) (clear ?b)))))",
+      "description": "Standard crane blocks domain enforcing strict checks on sealed/marked blocks, heavy weight lifting rules, and flagged/full table constraints."
+    },
+    {
+      "label": "C1",
+      "pddl_domain": "(define (domain blocksworld-cranes-c1) (:requirements :strips :typing :negative-preconditions) (:types crane block table) (:predicates (clear ?x) (flagged ?x) (handempty ?x) (heavy ?x) (heavy-capable ?x) (marked ?x) (on ?x1 ?x2) (ontable ?x1 ?x2) (sealed ?x1) (table-full ?x1) (holding ?c ?b)) (:action pick-up-from-table (:parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t)) (not (sealed ?b)) (imply (heavy ?b) (heavy-capable ?c))) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)) (not (table-full ?t)))))",
+      "description": "Placeholder"
+    },
+    {
+      "label": "C2",
+      "pddl_domain": "(define (domain blocksworld-cranes-c2) (:requirements :strips :typing :negative-preconditions) (:types crane block table) (:predicates (clear ?x) (flagged ?x) (handempty ?x) (heavy ?x) (heavy-capable ?x) (marked ?x) (on ?x1 ?x2) (ontable ?x1 ?x2) (sealed ?x1) (table-full ?x1) (holding ?c ?b)) (:action pick-up-from-table (:parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t) (not (flagged ?t))) :effect (and (not (handempty ?c)) (holding ?c ?b) (not (ontable ?b ?t)))))",
+      "description": "Placeholder"
+    },
+    {
+      "label": "C3",
+      "pddl_domain": "(define (domain blocksworld-cranes-c3) (:requirements :strips :typing :negative-preconditions) (:types crane block table) (:predicates (clear ?x) (flagged ?x) (handempty ?x) (heavy ?x) (heavy-capable ?x) (marked ?x) (on ?x1 ?x2) (ontable ?x1 ?x2) (sealed ?x1) (table-full ?x1) (holding ?c ?b)) (:action pick-up-from-table (:parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b) (ontable ?b ?t)) :effect (and (not (handempty ?c)) (holding ?c ?b))))",
+      "description": "Placeholder"
+    },
+    {
+      "label": "C4",
+      "pddl_domain": "(define (domain blocksworld-cranes-c4) (:requirements :strips :typing :negative-preconditions) (:types crane block table) (:predicates (clear ?x) (flagged ?x) (handempty ?x) (heavy ?x) (heavy-capable ?x) (marked ?x) (on ?x1 ?x2) (ontable ?x1 ?x2) (sealed ?x1) (table-full ?x1) (holding ?c ?b)) (:action pick-up-from-table (:parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b)) :effect (and (not (handempty ?c)) (holding ?c ?b))))",
+      "description": "Placeholder"
+    },
+    {
+      "label": "C5",
+      "pddl_domain": "(define (domain blocksworld-cranes-c5) (:requirements :strips :typing :negative-preconditions) (:types crane block table) (:predicates (clear ?x) (flagged ?x) (handempty ?x) (heavy ?x) (heavy-capable ?x) (marked ?x) (on ?x1 ?x2) (ontable ?x1 ?x2) (sealed ?x1) (table-full ?x1) (holding ?c ?b)) (:action pick-up-from-table (:parameters (?c - crane ?b - block ?t - table) :precondition (and (handempty ?c) (clear ?b)) :effect (and (not (handempty ?c)) (holding ?c ?b))))",
+      "description": "Placeholder"
+    }
+  ]
+}
